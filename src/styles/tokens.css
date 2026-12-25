@@ -1,0 +1,108 @@
+/* 奇珍藏馆 · 设计令牌
+ * 十个主色为冻结值；同伴组件的行内样式直接引用这些变量名，请勿改名。 */
+:root {
+  color-scheme: dark;
+
+  /* 冻结主色（v1.3 提亮暗底象牙与次要文字以提升可读性，保留变量名兼容） */
+  --ebony: #14100D;       /* 展厅暗底 */
+  --cabinet: #211913;     /* 柜体 */
+  --brass-line: #5A4630;  /* 黄铜细线 */
+  --ivory: #F5ECDA;       /* 正文（更透亮） */
+  --dust: #CEBFA4;        /* 次要文字（提亮 12%，小字不发灰） */
+  --muted: #A1927A;       /* 低阶注脚 / 元信息 */
+  --brass: #D9A441;       /* 黄铜高光 */
+  --wax: #8E2B25;         /* 火漆 */
+  --verdigris: #5FA38E;   /* 铜绿：仅表示「已通关 / 已收」 */
+  --paper: #E4D3AE;       /* 泛黄纸卡背 */
+  --ink: #2A1D14;         /* 纸上墨字 */
+
+  /* 派生色：只为对比度与层次服务 */
+  --cabinet-raised: #2B2119;
+  --cabinet-sunk: #1A1410;
+  --wax-lit: #A93A31;
+  --wax-text: #EC9886;        /* 暗底上的红色文字，提亮保证 AA 清晰度 */
+  --verdigris-deep: #2F5F52;  /* 铜绿实底，承托象牙字 */
+  --paper-shade: #D3BE92;
+  --ink-soft: #543E2B;
+  --brass-wash: rgba(217, 164, 65, 0.14);
+  --brass-bright: #F5C76B;
+  --scrim: rgba(10, 7, 5, 0.82);
+
+  /* 词条关键词语义高亮色（v1.4 原汁原味 Dota 2 七类 · 暗底 + 泛黄纸背双套高对比） */
+  --hl-crit: #FF7A6B;
+  --hl-phys: #7FE8AC;
+  --hl-magic: #68CCFF;
+  --hl-status: #E4A8FF;
+  --hl-ctrl: #E4A8FF;
+  --hl-sustain: #5EEAD4;
+  --hl-summon: #C4B5FD;
+  --hl-num: #F8CE74;
+  --hl-tag-bg: #162B26;
+  --hl-tag-fg: #96EBD2;
+  --hl-tag-bd: rgba(217, 164, 65, 0.52);
+
+  --hl-paper-crit: #A61C1C;
+  --hl-paper-phys: #166534;
+  --hl-paper-magic: #1D4ED8;
+  --hl-paper-status: #6D28D9;
+  --hl-paper-ctrl: #6D28D9;
+  --hl-paper-sustain: #0F766E;
+  --hl-paper-summon: #4338CA;
+  --hl-paper-num: #8B2D16;
+  --hl-paper-tag-bg: #2A1D14;
+  --hl-paper-tag-fg: #F5ECDA;
+
+  /* 蚀刻黄铜顶边高光 */
+  --etched-top: inset 0 1px 0 rgba(241, 230, 207, 0.08);
+  --etched-brass: inset 0 1px 0 rgba(245, 214, 152, 0.16);
+  --collected-glow: 0 0 0 1px rgba(217, 164, 65, 0.18), 0 4px 12px rgba(0, 0, 0, 0.36);
+
+  /* 状态圆点 */
+  --dot-fresh: #4ADE80;
+  --dot-stale: #F59E0B;
+
+  /* 字体：零外链，离线单文件可用；优先锐利中文字形渲染 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: var(--font-sans);
+  --font-display: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 12px;
+  --text-sm: 12.5px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --seal-shape: 47% 53% 51% 49% / 52% 48% 53% 47%;
+
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.42);
+  --shadow-panel: 0 18px 48px rgba(0, 0, 0, 0.58);
+
+  /* 动效 */
+  --stamp-ms: 310ms;
+  --flip-ms: 460ms;
+  --ease-press: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --ease-turn: cubic-bezier(0.45, 0.05, 0.25, 1);
+
+  /* 版面 */
+  --nav-w: 208px;
+  --desk-w: 360px;
+  --gutter: 16px;
+  --tap: 44px;
+
+  /* 层级：手机底栏 900、撤销条 1100、瞬搜 1200、快捷键 1250 由各组件行内样式固定，
+     鉴赏台与英雄抽屉须盖过底栏，弹窗须盖过两者 */
+  --z-desk: 920;
+  --z-drawer: 950;
+  --z-modal: 1100;
+
+  /* 噪点：单张 SVG，约 0.3 KB */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .85 0 0 0 0 .65 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 719px) {
+  :root { --gutter: 12px; }
+}

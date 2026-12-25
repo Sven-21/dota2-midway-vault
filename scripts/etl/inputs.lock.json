@@ -1,0 +1,23 @@
+{
+  "sourceSha256": {
+    "dc_items_custom.txt": "c714a52b5b8c68c05544efca1b39281b25cbb9db00632858e0098870960d3f16",
+    "dc_npc_items_relics.txt": "e9e4f3340619e6f00d6cd9a096214bac5e2bf60741e4243cd8071ed71065b128",
+    "dc_addon_english.txt": "357c2ca1686dd3912c2973260154abbe5aef0a711614abe759f9880751d20302",
+    "dota_items.txt": "22f9bf224ef0ac556925daa7127108f606e50a7b47ba7dc46ed730250f751111",
+    "valve_herolist_zh.json": "ecc69146f1e76cbabe6d2415a3e3abb61f6a501ea963ea026d21a75f2694bb32",
+    "valve_itemlist_zh.json": "9779c9922631043e8ee2fd832ccb074b39c328ef5264b10ebb7d14b0b0ed5931",
+    "odota_item_ids.json": "66d5f7f954ada2b10dd6dfd48f91de33e632c1ccd2db2ffdbc398bf4263412d6",
+    "odota_items.json": "5fb7acb11c25d907963742ffa8509b33930da8a2cd77ded35b4a5053383f9946",
+    "imbios_midway_data.json": "1752ca7d04b34754ae3d7930b1b9935eec61b775afcd645b9365423cc7ebbb58",
+    "joa0o_hero_meta.py": "33b751ace5c65bd11b1f64f6d4171c1b8b7908a1cd3d246b8a9c1bc3e1c28f7d",
+    "dota_steam.inf": "74d839b86e7f449465d5ce396ef8bd5ad2500e50bd1f86083b73786e1c7c5a6a"
+  },
+  "assetSha256": {
+    "scripts/etl/sprite_manifest.json": "c961230b389d1733e9512b48b420829528f8348c498b58c11b46dc96393df05f",
+    "data/recognizer_templates.json": "b672e231709a7e20cb179598c5d5976dfed30fbb2ef9aed4b10a2e5e6db5abf1",
+    "public/sprites/antiques.webp": "1f3347c0497b163040314d9f99b1cdfef41ae6d5b2ccd9384d43e86a543bbc0c",
+    "public/sprites/heroes.webp": "c20993ca3603125ddb4aaafb0de30b27c39e908b4b2a00af68f44fc13e6b89fc",
+    "public/sprites/items.webp": "01c7be44976e10e7776a8fa3e4e926d0a96e4289f8c0cc6c333122922f842c72",
+    "public/sprites/souvenirs.webp": "6c8bb6ede2f6f230b1d18f840ee6df0fa1b06c90c6fa183d4e561f974fcf2731"
+  }
+}

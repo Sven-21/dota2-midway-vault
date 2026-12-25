@@ -1,0 +1,2884 @@
+{
+  "sheets": {
+    "heroes": {
+      "file": "sprites/heroes.webp",
+      "width": 768,
+      "height": 216
+    },
+    "antiques": {
+      "file": "sprites/antiques.webp",
+      "width": 512,
+      "height": 256
+    },
+    "souvenirs": {
+      "file": "sprites/souvenirs.webp",
+      "width": 784,
+      "height": 672
+    },
+    "items": {
+      "file": "sprites/items.webp",
+      "width": 728,
+      "height": 456
+    }
+  },
+  "sizesBytes": {
+    "heroes": 46372,
+    "antiques": 42040,
+    "souvenirs": 134278,
+    "items": 86346,
+    "total": 309036
+  },
+  "rects": {
+    "heroes": {
+      "arc_warden": {
+        "sheet": "heroes",
+        "x": 0,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "axe": {
+        "sheet": "heroes",
+        "x": 96,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "bex": {
+        "sheet": "heroes",
+        "x": 192,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "crystal_maiden": {
+        "sheet": "heroes",
+        "x": 288,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "dark_seer": {
+        "sheet": "heroes",
+        "x": 384,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "dawnbreaker": {
+        "sheet": "heroes",
+        "x": 480,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "dazzle": {
+        "sheet": "heroes",
+        "x": 576,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "gyrocopter": {
+        "sheet": "heroes",
+        "x": 672,
+        "y": 0,
+        "w": 96,
+        "h": 54
+      },
+      "hoodwink": {
+        "sheet": "heroes",
+        "x": 0,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "invoker": {
+        "sheet": "heroes",
+        "x": 96,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "keeper_of_the_light": {
+        "sheet": "heroes",
+        "x": 192,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "kez": {
+        "sheet": "heroes",
+        "x": 288,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "kunkka": {
+        "sheet": "heroes",
+        "x": 384,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "largo": {
+        "sheet": "heroes",
+        "x": 480,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "legion_commander": {
+        "sheet": "heroes",
+        "x": 576,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "lina": {
+        "sheet": "heroes",
+        "x": 672,
+        "y": 54,
+        "w": 96,
+        "h": 54
+      },
+      "marci": {
+        "sheet": "heroes",
+        "x": 0,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "mars": {
+        "sheet": "heroes",
+        "x": 96,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "mirana": {
+        "sheet": "heroes",
+        "x": 192,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "muerta": {
+        "sheet": "heroes",
+        "x": 288,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "oracle": {
+        "sheet": "heroes",
+        "x": 384,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "shredder": {
+        "sheet": "heroes",
+        "x": 480,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "snapfire": {
+        "sheet": "heroes",
+        "x": 576,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "sniper": {
+        "sheet": "heroes",
+        "x": 672,
+        "y": 108,
+        "w": 96,
+        "h": 54
+      },
+      "spirit_breaker": {
+        "sheet": "heroes",
+        "x": 0,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "techies": {
+        "sheet": "heroes",
+        "x": 96,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "troll_warlord": {
+        "sheet": "heroes",
+        "x": 192,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "ursa": {
+        "sheet": "heroes",
+        "x": 288,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "venomancer": {
+        "sheet": "heroes",
+        "x": 384,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "void_spirit": {
+        "sheet": "heroes",
+        "x": 480,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      },
+      "windrunner": {
+        "sheet": "heroes",
+        "x": 576,
+        "y": 162,
+        "w": 96,
+        "h": 54
+      }
+    },
+    "antiques": {
+      "item_dc_apex": {
+        "sheet": "antiques",
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_arcanists_armor": {
+        "sheet": "antiques",
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_ballista": {
+        "sheet": "antiques",
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_devils_will": {
+        "sheet": "antiques",
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_elven_tunic": {
+        "sheet": "antiques",
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_enchanted_quiver": {
+        "sheet": "antiques",
+        "x": 320,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_fairy_trinket": {
+        "sheet": "antiques",
+        "x": 384,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_force_boots": {
+        "sheet": "antiques",
+        "x": 448,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_giants_ring": {
+        "sheet": "antiques",
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_havoc_hammer": {
+        "sheet": "antiques",
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_keen_optic": {
+        "sheet": "antiques",
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_khanda": {
+        "sheet": "antiques",
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_minotaur_horn": {
+        "sheet": "antiques",
+        "x": 256,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_paladin_sword": {
+        "sheet": "antiques",
+        "x": 320,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_penta_edged_sword": {
+        "sheet": "antiques",
+        "x": 384,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_princes_knife": {
+        "sheet": "antiques",
+        "x": 448,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_quickening_charm": {
+        "sheet": "antiques",
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_spell_prism": {
+        "sheet": "antiques",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_telescope": {
+        "sheet": "antiques",
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_timeless_relic": {
+        "sheet": "antiques",
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_trickster_cloak": {
+        "sheet": "antiques",
+        "x": 256,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_trident": {
+        "sheet": "antiques",
+        "x": 320,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_vambrace": {
+        "sheet": "antiques",
+        "x": 384,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_vermillion_robe": {
+        "sheet": "antiques",
+        "x": 448,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "item_dc_vindicators_axe": {
+        "sheet": "antiques",
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_necronomicon_4": {
+        "sheet": "antiques",
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_pelt_of_the_old_wolf": {
+        "sheet": "antiques",
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_slippers_of_the_abyss": {
+        "sheet": "antiques",
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_treads_of_ermacor": {
+        "sheet": "antiques",
+        "x": 256,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_wand_of_the_brine": {
+        "sheet": "antiques",
+        "x": 320,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "item_watchers_gaze": {
+        "sheet": "antiques",
+        "x": 384,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      }
+    },
+    "souvenirs": {
+      "item_dark_carnival_relic_adepts_talon": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_admirals_cutlass": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_aether_echoes": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_aggrons_lucky_tibia": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_arcane_bolt": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_arctic_coat": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_attunement_core": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_autocannon": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_aviators_radio": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bandits_net": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_barbed_plate": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bear_scouts_sash": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_behemoths_sinew": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_berserkers_blood": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_berserkers_kit": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_blade_dance": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bladed_fletchettes": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_blastfire_wraith": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bloated_bilesac": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bloody_stew": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bombastic_ordnance": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bone_guard": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_boomstick": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bottomless_gullet": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_brightest_core": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bristleback": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_bronze_legion_emblem": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_captains_wheel": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_caustic_finale": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_celestial_saddle": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_chaotic_sacrifice": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_chilling_cane": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_claddish_cutlass": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_clasureme_cloak": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_cluster_charge": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_colosseum": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_commanders_warhorn": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_conifer_caltrops": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_counter_helix": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_curiosity": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_curse_whistle": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_damathryx_belt": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dancing_dragon": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dark_rift_scythe": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_deadeye_flintlocks": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_death_ward": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_deploy_turrets": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dezun_charm": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dimensional_blade": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dirty_claws": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_double_bubble": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_dragon_shells": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 0,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_drum_magazine": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_eldwurms_heart": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_emberfall_gauntlets": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_engorgers_orb": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_executioners_whetstone": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_false_prophets_manuscripts": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_fatal_bonds": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_fatespinners_threads": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_fertile_wraps": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_fire_remnant": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_flak_bombs": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_flux_repulsor": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_frenzied_whistle": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_frogling_flippers": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_froglings": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_frostbite_skull": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_frostbound_compass": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_frosty_locket": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_gatling_core": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_gleaming_hammer": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_goblins_greed": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_gorgons_gem": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_gravediggers_cloak": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_gummy_vitamin": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_healing_hammer": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_healing_ward": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_heavy_dice": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_hexbloom_orchid": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_holy_persuasion": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_hypnotic_salts": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_imperators_regalia": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_ishkafels_kaleidoscope": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_jaw_of_the_vile": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_juxtapose": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_kazurai_katana": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_kraken_shell": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_kraws_old_faithful": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_legion_standard": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 280,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_lifeline_chain": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_lightning_hands": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_mark": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_medic_spring": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_meteoric_lodestone": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_miasma_fang": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_miniature_igloo": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_monkeys_paw": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_moon_glaive": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_moonlit_fletching": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_moonstrider_saddle": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_napalm_array": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_nesting_urn": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_nishai_totem": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_nothl_sigil": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_old_pebble": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_overload": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_oyo_malt_draught": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_planeshifting_gauntlets": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_pocket_mirror": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_porters_gauntlets": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_prayer_beads": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_proximity_mine": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_pulsar_explosion": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_purification": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_pyrebrand": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_pyromancers_flint": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_quantum_knuckles": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_rage_band": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 224,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_raging_rotor": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_rampage_paws": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_red_mist_war_drum": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_resonant_uchigatana": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_resounding_gong": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 392,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_restless_round": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_revenant_charm": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_reverberating_gloves": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_rift_aid_kit": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_riftshadow_crystal": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_rocket_rig": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_royal_escort_sash": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_runic_infusion": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sanctified_shroud": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sawed_off_barrel": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_scattering_prism": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sea_legs": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_seed_repeater": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 112,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_serpent_locket": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_shadow_wave": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 168,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_shadowhawks_charm": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sharp_shredders": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_shopkeepers_favor": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_shukuchi": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_side_gunner": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_smoldering_soul": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_solar_battery": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_solar_mirror": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 336,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_spare_coil": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_spectral_prowlers": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_spiteblood_gland": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_splintered_bolt": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_spread_shooter": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_springstep_boots": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_squirrel_scope": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_starcallers_sight": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_stomping_metronome": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_stonehall_gauntlet": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_stormcrafters_armor": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_strygwyrs_tooth": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sugarsnaps": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sun_beam": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sunbreeze_twine": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sunburst_quiver": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_sunward_armor": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_supernova": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_swan_song_score": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_tag_team": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_tailwind": {
+        "sheet": "souvenirs",
+        "x": 560,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_tempest_wraps": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 504,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_tether": {
+        "sheet": "souvenirs",
+        "x": 616,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_tiny_boat": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 56,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_total_rebuke": {
+        "sheet": "souvenirs",
+        "x": 672,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_training_scope": {
+        "sheet": "souvenirs",
+        "x": 728,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_trample_hooves": {
+        "sheet": "souvenirs",
+        "x": 0,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_trick_hatchets": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 560,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_unicycle": {
+        "sheet": "souvenirs",
+        "x": 56,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_veil_of_avernus": {
+        "sheet": "souvenirs",
+        "x": 112,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_veilwalkers_shroud": {
+        "sheet": "souvenirs",
+        "x": 168,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_warped_saw": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_wheel_of_fortune": {
+        "sheet": "souvenirs",
+        "x": 280,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_whirling_death": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_whirlwind_rig": {
+        "sheet": "souvenirs",
+        "x": 336,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_wild_raptors": {
+        "sheet": "souvenirs",
+        "x": 392,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_wingmans_badge": {
+        "sheet": "souvenirs",
+        "x": 224,
+        "y": 448,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_wisp_spirits": {
+        "sheet": "souvenirs",
+        "x": 448,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      },
+      "item_dark_carnival_relic_wizards_staff": {
+        "sheet": "souvenirs",
+        "x": 504,
+        "y": 616,
+        "w": 56,
+        "h": 56
+      }
+    },
+    "items": {
+      "item_aether_lens": {
+        "sheet": "items",
+        "x": 0,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_aghanims_shard": {
+        "sheet": "items",
+        "x": 52,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_ancient_janggo": {
+        "sheet": "items",
+        "x": 104,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_arcane_blink": {
+        "sheet": "items",
+        "x": 156,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_arcane_boots": {
+        "sheet": "items",
+        "x": 208,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_armlet": {
+        "sheet": "items",
+        "x": 260,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_assault": {
+        "sheet": "items",
+        "x": 312,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_belt_of_strength": {
+        "sheet": "items",
+        "x": 364,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_berserkers_sabatons": {
+        "sheet": "items",
+        "x": 416,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_bfury": {
+        "sheet": "items",
+        "x": 468,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_black_king_bar": {
+        "sheet": "items",
+        "x": 520,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_blade_of_alacrity": {
+        "sheet": "items",
+        "x": 572,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_blades_of_attack": {
+        "sheet": "items",
+        "x": 624,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_blight_stone": {
+        "sheet": "items",
+        "x": 676,
+        "y": 0,
+        "w": 52,
+        "h": 38
+      },
+      "item_blink": {
+        "sheet": "items",
+        "x": 0,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_blitz_knuckles": {
+        "sheet": "items",
+        "x": 52,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_bloodstone": {
+        "sheet": "items",
+        "x": 104,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_bloodthorn": {
+        "sheet": "items",
+        "x": 156,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_boots": {
+        "sheet": "items",
+        "x": 208,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_boots_of_bearing": {
+        "sheet": "items",
+        "x": 260,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_boots_of_elves": {
+        "sheet": "items",
+        "x": 312,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_bracer": {
+        "sheet": "items",
+        "x": 364,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_broadsword": {
+        "sheet": "items",
+        "x": 416,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_broom_handle": {
+        "sheet": "items",
+        "x": 468,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_buckler": {
+        "sheet": "items",
+        "x": 520,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_butterfly": {
+        "sheet": "items",
+        "x": 572,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_caduceus": {
+        "sheet": "items",
+        "x": 624,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_chainmail": {
+        "sheet": "items",
+        "x": 676,
+        "y": 38,
+        "w": 52,
+        "h": 38
+      },
+      "item_chasm_stone": {
+        "sheet": "items",
+        "x": 0,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_circlet": {
+        "sheet": "items",
+        "x": 52,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_claymore": {
+        "sheet": "items",
+        "x": 104,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_cloak": {
+        "sheet": "items",
+        "x": 156,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_consecrated_wraps": {
+        "sheet": "items",
+        "x": 208,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_crellas_crozier": {
+        "sheet": "items",
+        "x": 260,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_crimson_guard": {
+        "sheet": "items",
+        "x": 312,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_crown": {
+        "sheet": "items",
+        "x": 364,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_cyclone": {
+        "sheet": "items",
+        "x": 416,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dagon_5": {
+        "sheet": "items",
+        "x": 468,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dark_carnival_socket_tool_cleanse": {
+        "sheet": "items",
+        "x": 520,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dark_carnival_socket_tool_duplicate": {
+        "sheet": "items",
+        "x": 572,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dark_carnival_socket_tool_extract": {
+        "sheet": "items",
+        "x": 624,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dark_carnival_socket_tool_upgrade": {
+        "sheet": "items",
+        "x": 676,
+        "y": 76,
+        "w": 52,
+        "h": 38
+      },
+      "item_dc_boots_of_bearing": {
+        "sheet": "items",
+        "x": 0,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_dc_tranquil_boots": {
+        "sheet": "items",
+        "x": 52,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_demon_edge": {
+        "sheet": "items",
+        "x": 104,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_desolator": {
+        "sheet": "items",
+        "x": 156,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_devastator": {
+        "sheet": "items",
+        "x": 208,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_diadem": {
+        "sheet": "items",
+        "x": 260,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_dragon_lance": {
+        "sheet": "items",
+        "x": 312,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_eagle": {
+        "sheet": "items",
+        "x": 364,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_echo_sabre": {
+        "sheet": "items",
+        "x": 416,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_energy_booster": {
+        "sheet": "items",
+        "x": 468,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_ethereal_blade": {
+        "sheet": "items",
+        "x": 520,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_falcon_blade": {
+        "sheet": "items",
+        "x": 572,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_fluffy_hat": {
+        "sheet": "items",
+        "x": 624,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_force_staff": {
+        "sheet": "items",
+        "x": 676,
+        "y": 114,
+        "w": 52,
+        "h": 38
+      },
+      "item_gauntlets": {
+        "sheet": "items",
+        "x": 0,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_ghost": {
+        "sheet": "items",
+        "x": 52,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_glimmer_cape": {
+        "sheet": "items",
+        "x": 104,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_gloves": {
+        "sheet": "items",
+        "x": 156,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_greater_crit": {
+        "sheet": "items",
+        "x": 208,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_guardian_greaves": {
+        "sheet": "items",
+        "x": 260,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_gungir": {
+        "sheet": "items",
+        "x": 312,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_harpoon": {
+        "sheet": "items",
+        "x": 364,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_headdress": {
+        "sheet": "items",
+        "x": 416,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_helm_of_iron_will": {
+        "sheet": "items",
+        "x": 468,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_hurricane_pike": {
+        "sheet": "items",
+        "x": 520,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_hydras_breath": {
+        "sheet": "items",
+        "x": 572,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_hyperstone": {
+        "sheet": "items",
+        "x": 624,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_kaya": {
+        "sheet": "items",
+        "x": 676,
+        "y": 152,
+        "w": 52,
+        "h": 38
+      },
+      "item_kaya_and_sange": {
+        "sheet": "items",
+        "x": 0,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_lesser_crit": {
+        "sheet": "items",
+        "x": 52,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_lifesteal": {
+        "sheet": "items",
+        "x": 104,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_maelstrom": {
+        "sheet": "items",
+        "x": 156,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mage_slayer": {
+        "sheet": "items",
+        "x": 208,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_manta": {
+        "sheet": "items",
+        "x": 260,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mantle": {
+        "sheet": "items",
+        "x": 312,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mask_of_madness": {
+        "sheet": "items",
+        "x": 364,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mekansm": {
+        "sheet": "items",
+        "x": 416,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_meteor_hammer": {
+        "sheet": "items",
+        "x": 468,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mithril_hammer": {
+        "sheet": "items",
+        "x": 520,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mjollnir": {
+        "sheet": "items",
+        "x": 572,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_monkey_king_bar": {
+        "sheet": "items",
+        "x": 624,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_moon_shard": {
+        "sheet": "items",
+        "x": 676,
+        "y": 190,
+        "w": 52,
+        "h": 38
+      },
+      "item_mystic_staff": {
+        "sheet": "items",
+        "x": 0,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_necronomicon": {
+        "sheet": "items",
+        "x": 52,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_necronomicon_2": {
+        "sheet": "items",
+        "x": 104,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_necronomicon_3": {
+        "sheet": "items",
+        "x": 156,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_null_talisman": {
+        "sheet": "items",
+        "x": 208,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_oblivion_staff": {
+        "sheet": "items",
+        "x": 260,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_octarine_core": {
+        "sheet": "items",
+        "x": 312,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_ogre_axe": {
+        "sheet": "items",
+        "x": 364,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_orb_of_frost": {
+        "sheet": "items",
+        "x": 416,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_orb_of_venom": {
+        "sheet": "items",
+        "x": 468,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_orchid": {
+        "sheet": "items",
+        "x": 520,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_overwhelming_blink": {
+        "sheet": "items",
+        "x": 572,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_pavise": {
+        "sheet": "items",
+        "x": 624,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_pers": {
+        "sheet": "items",
+        "x": 676,
+        "y": 228,
+        "w": 52,
+        "h": 38
+      },
+      "item_phase_boots": {
+        "sheet": "items",
+        "x": 0,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_phylactery": {
+        "sheet": "items",
+        "x": 52,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_pipe": {
+        "sheet": "items",
+        "x": 104,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_platemail": {
+        "sheet": "items",
+        "x": 156,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_point_booster": {
+        "sheet": "items",
+        "x": 208,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_power_treads": {
+        "sheet": "items",
+        "x": 260,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_quarterstaff": {
+        "sheet": "items",
+        "x": 312,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_quelling_blade": {
+        "sheet": "items",
+        "x": 364,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_radiance": {
+        "sheet": "items",
+        "x": 416,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_reaver": {
+        "sheet": "items",
+        "x": 468,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_recipe": {
+        "sheet": "items",
+        "x": 520,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_recipe_necronomicon": {
+        "sheet": "items",
+        "x": 572,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_refresher": {
+        "sheet": "items",
+        "x": 624,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_relic": {
+        "sheet": "items",
+        "x": 676,
+        "y": 266,
+        "w": 52,
+        "h": 38
+      },
+      "item_ring_of_basilius": {
+        "sheet": "items",
+        "x": 0,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_ring_of_health": {
+        "sheet": "items",
+        "x": 52,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_ring_of_protection": {
+        "sheet": "items",
+        "x": 104,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_ring_of_regen": {
+        "sheet": "items",
+        "x": 156,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_ring_of_tarrasque": {
+        "sheet": "items",
+        "x": 208,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_ristuls_devotion": {
+        "sheet": "items",
+        "x": 260,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_robe": {
+        "sheet": "items",
+        "x": 312,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_rod_of_atos": {
+        "sheet": "items",
+        "x": 364,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_sange": {
+        "sheet": "items",
+        "x": 416,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_sange_and_yasha": {
+        "sheet": "items",
+        "x": 468,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_satanic": {
+        "sheet": "items",
+        "x": 520,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_shadow_amulet": {
+        "sheet": "items",
+        "x": 572,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_shawl": {
+        "sheet": "items",
+        "x": 624,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_shivas_guard": {
+        "sheet": "items",
+        "x": 676,
+        "y": 304,
+        "w": 52,
+        "h": 38
+      },
+      "item_skadi": {
+        "sheet": "items",
+        "x": 0,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_slippers": {
+        "sheet": "items",
+        "x": 52,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_sobi_mask": {
+        "sheet": "items",
+        "x": 104,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_solar_crest": {
+        "sheet": "items",
+        "x": 156,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_soul_booster": {
+        "sheet": "items",
+        "x": 208,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_soul_ring": {
+        "sheet": "items",
+        "x": 260,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_specialists_array": {
+        "sheet": "items",
+        "x": 312,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_splintmail": {
+        "sheet": "items",
+        "x": 364,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_staff_of_wizardry": {
+        "sheet": "items",
+        "x": 416,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_starforge": {
+        "sheet": "items",
+        "x": 468,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_swift_blink": {
+        "sheet": "items",
+        "x": 520,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_talisman_of_evasion": {
+        "sheet": "items",
+        "x": 572,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_tiara_of_selemene": {
+        "sheet": "items",
+        "x": 624,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_tranquil_boots": {
+        "sheet": "items",
+        "x": 676,
+        "y": 342,
+        "w": 52,
+        "h": 38
+      },
+      "item_ultimate_orb": {
+        "sheet": "items",
+        "x": 0,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_ultimate_scepter": {
+        "sheet": "items",
+        "x": 52,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_vampire_fangs": {
+        "sheet": "items",
+        "x": 104,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_vanguard": {
+        "sheet": "items",
+        "x": 156,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_veil_of_discord": {
+        "sheet": "items",
+        "x": 208,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_vitality_booster": {
+        "sheet": "items",
+        "x": 260,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_vladmir": {
+        "sheet": "items",
+        "x": 312,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_void_stone": {
+        "sheet": "items",
+        "x": 364,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_voodoo_mask": {
+        "sheet": "items",
+        "x": 416,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_wind_lace": {
+        "sheet": "items",
+        "x": 468,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_wind_waker": {
+        "sheet": "items",
+        "x": 520,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_witch_blade": {
+        "sheet": "items",
+        "x": 572,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_wizard_hat": {
+        "sheet": "items",
+        "x": 624,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_wraith_band": {
+        "sheet": "items",
+        "x": 676,
+        "y": 380,
+        "w": 52,
+        "h": 38
+      },
+      "item_yasha": {
+        "sheet": "items",
+        "x": 0,
+        "y": 418,
+        "w": 52,
+        "h": 38
+      },
+      "item_yasha_and_kaya": {
+        "sheet": "items",
+        "x": 52,
+        "y": 418,
+        "w": 52,
+        "h": 38
+      }
+    }
+  },
+  "stats": {
+    "totalUniqueUrls": 371,
+    "downloadedUrls": 371,
+    "uniqueSouvenirTiles": 164,
+    "totalSouvenirsMapped": 186,
+    "duplicateIconPairs": 22,
+    "customBrassEnamelIcons": [
+      "item_dark_carnival_socket_tool_cleanse",
+      "item_dark_carnival_socket_tool_duplicate",
+      "item_dark_carnival_socket_tool_extract",
+      "item_dark_carnival_socket_tool_upgrade",
+      "item_dc_devils_will",
+      "item_dc_vermillion_robe"
+    ]
+  }
+}

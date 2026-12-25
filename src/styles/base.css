@@ -1,0 +1,456 @@
+/* 基础、通用控件与页面骨架（骨架类名对应 src/App.tsx） */
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--ebony);
+}
+
+body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--ebony);
+  color: var(--ivory);
+  font: 400 var(--text-md)/1.6 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 { margin: 0; font-weight: 600; }
+p, ul, ol { margin: 0; }
+ul, ol { padding: 0; }
+img, canvas, svg { max-width: 100%; }
+
+/* 全局数值等宽对齐 */
+kbd, data, time, .mv-num { font-variant-numeric: tabular-nums; }
+
+button, input, select, textarea { font: inherit; }
+
+button {
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled { cursor: not-allowed; }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
+}
+
+::selection { background: var(--brass); color: var(--ebony); }
+
+/* ---------- 图标 ---------- */
+.mv-sprite { flex: none; border-radius: var(--radius-sm); }
+
+.mv-sprite-fluid {
+  display: block;
+  width: 100%;
+  border-radius: inherit;
+}
+
+.mv-sprite-missing { aspect-ratio: 1; background: var(--brass-line); }
+
+/* ---------- 按钮 ---------- */
+.mv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius-md);
+  background: var(--cabinet-raised);
+  color: var(--ivory);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms, border-color 120ms, transform 80ms;
+}
+
+.mv-btn:active:not(:disabled) { transform: translateY(1px); }
+
+.mv-btn:disabled,
+.mv-btn.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mv-btn-primary {
+  border-color: var(--brass);
+  background: var(--brass);
+  color: var(--ebony);
+}
+
+.mv-btn-ghost { background: transparent; }
+
+.mv-btn-wax {
+  border-color: var(--wax-lit);
+  background: var(--wax);
+  color: var(--ivory);
+}
+
+.mv-btn-verdigris {
+  border-color: var(--verdigris);
+  background: var(--verdigris-deep);
+  color: var(--ivory);
+}
+
+@media (hover: hover) {
+  .mv-btn:hover:not(:disabled):not(.is-disabled) { border-color: var(--brass); }
+  .mv-btn-primary:hover:not(:disabled):not(.is-disabled) { background: #E5B65C; }
+  .mv-btn-wax:hover:not(:disabled) { background: var(--wax-lit); }
+}
+
+.mv-link-btn {
+  min-height: 32px;
+  padding: 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--brass);
+  font-size: 13px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- 小标 ---------- */
+.mv-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius-sm);
+  background: var(--cabinet-sunk);
+  color: var(--dust);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-badge-verdigris { border-color: var(--verdigris); background: var(--verdigris-deep); color: var(--ivory); }
+.mv-badge-brass { border-color: var(--brass); color: var(--brass); }
+.mv-badge-wax { border-color: var(--wax-lit); background: var(--wax); color: var(--ivory); }
+
+/* ---------- 数据溯源徽章条 ---------- */
+.mv-source-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 2px 9px;
+  border: 1px solid rgba(90, 70, 48, 0.72);
+  border-radius: 999px;
+  background: var(--cabinet-sunk);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv-source-strip strong { color: var(--dust); font-weight: 600; }
+
+/* ---------- 词条关键词语义高亮（v1.4 原汁原味 Dota 2 七类 · 暗底默认） ---------- */
+.mv-hl-num {
+  color: var(--hl-num);
+  font-family: var(--font-mono);
+  font-size: 0.94em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.mv-hl-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 5px;
+  border: 1px solid var(--hl-tag-bd);
+  border-radius: 3px;
+  background: var(--hl-tag-bg);
+  box-shadow: inset 0 1px 0 rgba(241, 230, 207, 0.08);
+  color: var(--hl-tag-fg);
+  font-size: 0.86em;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0.01em;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.mv-hl-crit { color: var(--hl-crit); font-weight: 700; }
+.mv-hl-phys { color: var(--hl-phys); font-weight: 600; }
+.mv-hl-magic { color: var(--hl-magic); font-weight: 600; }
+.mv-hl-status,
+.mv-hl-ctrl { color: var(--hl-status); font-weight: 600; }
+.mv-hl-sustain { color: var(--hl-sustain); font-weight: 600; }
+.mv-hl-summon { color: var(--hl-summon); font-weight: 600; }
+
+/* 鉴赏台泛黄纸背（兼容 .mv-flip-back 与 .mv-desk-back）高对比度覆写 */
+.mv-flip-back .mv-hl-num,
+.mv-desk-back .mv-hl-num {
+  color: var(--hl-paper-num);
+}
+
+.mv-flip-back .mv-hl-tag,
+.mv-desk-back .mv-hl-tag {
+  border-color: var(--hl-paper-tag-bg);
+  background: var(--hl-paper-tag-bg);
+  box-shadow: none;
+  color: var(--hl-paper-tag-fg);
+}
+
+.mv-flip-back .mv-hl-crit,
+.mv-desk-back .mv-hl-crit { color: var(--hl-paper-crit); }
+
+.mv-flip-back .mv-hl-phys,
+.mv-desk-back .mv-hl-phys { color: var(--hl-paper-phys); }
+
+.mv-flip-back .mv-hl-magic,
+.mv-desk-back .mv-hl-magic { color: var(--hl-paper-magic); }
+
+.mv-flip-back .mv-hl-status,
+.mv-desk-back .mv-hl-status,
+.mv-flip-back .mv-hl-ctrl,
+.mv-desk-back .mv-hl-ctrl { color: var(--hl-paper-status); }
+
+.mv-flip-back .mv-hl-sustain,
+.mv-desk-back .mv-hl-sustain { color: var(--hl-paper-sustain); }
+
+.mv-flip-back .mv-hl-summon,
+.mv-desk-back .mv-hl-summon { color: var(--hl-paper-summon); }
+
+/* ---------- 正文行内可点击实体芯片 ---------- */
+.mv-inline-entity {
+  position: relative;
+  display: inline;
+  margin: 0 1px;
+  padding: 1px 5px;
+  border: 1px solid rgba(217, 164, 65, 0.34);
+  border-radius: 4px;
+  background: rgba(217, 164, 65, 0.1);
+  background-clip: padding-box;
+  color: #F4D896;
+  font: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-align: left;
+  vertical-align: baseline;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 120ms, border-color 120ms, color 120ms, box-shadow 120ms, top 120ms;
+}
+
+.mv-inline-entity--souvenir {
+  border-color: rgba(217, 164, 65, 0.28);
+  border-bottom: 1.5px dashed #D9A441;
+  background: rgba(217, 164, 65, 0.11);
+  color: #F6DA97;
+}
+
+.mv-inline-entity--antique {
+  border-color: rgba(208, 108, 86, 0.56);
+  background: rgba(142, 43, 37, 0.24);
+  color: #F8C4B4;
+}
+
+.mv-inline-entity--item {
+  border-color: rgba(95, 163, 142, 0.52);
+  background: rgba(47, 95, 82, 0.28);
+  color: #A2E5CE;
+}
+
+.mv-inline-entity:focus-visible {
+  outline: 2px solid var(--brass-bright);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .mv-inline-entity:hover {
+    top: -0.5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+  .mv-inline-entity--souvenir:hover {
+    border-color: var(--brass-bright);
+    background: rgba(217, 164, 65, 0.22);
+    color: #FFF0C4;
+  }
+  .mv-inline-entity--antique:hover {
+    border-color: #EC9886;
+    background: rgba(169, 58, 49, 0.38);
+    color: #FFE0D6;
+  }
+  .mv-inline-entity--item:hover {
+    border-color: #7CE0C3;
+    background: rgba(47, 95, 82, 0.48);
+    color: #D2F7EB;
+  }
+}
+
+.mv-inline-entity:active {
+  top: 0.5px;
+}
+
+/* 泛黄纸背下自动切深墨高对比色 */
+.mv-flip-back .mv-inline-entity--souvenir,
+.mv-desk-back .mv-inline-entity--souvenir {
+  border-color: rgba(122, 84, 24, 0.36);
+  border-bottom-color: #7A4B0E;
+  background: rgba(168, 118, 28, 0.14);
+  color: #5C3608;
+}
+
+.mv-flip-back .mv-inline-entity--antique,
+.mv-desk-back .mv-inline-entity--antique {
+  border-color: rgba(142, 43, 37, 0.55);
+  background: rgba(142, 43, 37, 0.13);
+  color: #7A1E19;
+}
+
+.mv-flip-back .mv-inline-entity--item,
+.mv-desk-back .mv-inline-entity--item {
+  border-color: rgba(20, 94, 78, 0.52);
+  background: rgba(15, 118, 110, 0.12);
+  color: #0D554B;
+}
+
+@media (hover: hover) {
+  .mv-flip-back .mv-inline-entity--souvenir:hover,
+  .mv-desk-back .mv-inline-entity--souvenir:hover {
+    border-color: #7A4B0E;
+    background: rgba(168, 118, 28, 0.24);
+    color: #3E2204;
+  }
+  .mv-flip-back .mv-inline-entity--antique:hover,
+  .mv-desk-back .mv-inline-entity--antique:hover {
+    border-color: #8E2B25;
+    background: rgba(142, 43, 37, 0.22);
+    color: #54120F;
+  }
+  .mv-flip-back .mv-inline-entity--item:hover,
+  .mv-desk-back .mv-inline-entity--item:hover {
+    border-color: #0F766E;
+    background: rgba(15, 118, 110, 0.22);
+    color: #083B34;
+  }
+}
+
+/* 手机触屏略放宽水平点按舒适度，不破坏段落行高 */
+@media (pointer: coarse), (max-width: 719px) {
+  .mv-inline-entity {
+    padding: 1.5px 6px;
+    margin: 0 1.5px;
+  }
+}
+
+/* 紧凑单行摘要与截断槽内收紧边框，防上下裁切 */
+.mv-card-summary .mv-inline-entity,
+.mv-rslot-note .mv-inline-entity,
+.mv-aug-text small .mv-inline-entity {
+  padding: 0 4px;
+  border-radius: 3px;
+  line-height: 1.25;
+}
+
+/* 羁绊联动呼吸感金边（全局通用，可落于卡片 / 装备槽 / 芯片） */
+.is-synergy-linked {
+  border-color: var(--brass-bright) !important;
+  box-shadow: 0 0 0 1px var(--brass-bright), 0 0 14px rgba(245, 199, 107, 0.34);
+  animation: mv-synergy-pulse 1.9s ease-in-out infinite;
+}
+
+@keyframes mv-synergy-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(245, 199, 107, 0.72), 0 0 10px rgba(245, 199, 107, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px rgba(245, 199, 107, 0.98), 0 0 18px rgba(245, 199, 107, 0.42);
+  }
+}
+
+/* ---------- 页面骨架 ----------
+ * App 已用行内样式给出可用的单列布局；此处的 !important 只用来压过对应的行内值。
+ */
+.mv-app {
+  min-width: 0;
+  background-image: var(--grain);
+}
+
+.mv-workspace { align-items: flex-start; }
+
+.mv-pool-title {
+  font-family: var(--font-display);
+  font-size: 19px !important;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.mv-hero-banner h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.3; }
+.mv-hero-banner button { min-height: 36px; }
+
+.mv-footer {
+  color: var(--muted) !important;
+  font-size: 12px !important;
+  line-height: 1.5;
+}
+
+/* 这两块把 --wax 当文字色用，换成暗底上读得清的亮红 */
+.mv-hero-banner,
+.mv-build-panel { --wax: var(--wax-text); }
+
+.mv-build-panel > * { min-width: 0; }
+
+.mv-undo-toast {
+  width: max-content;
+  max-width: calc(100vw - 24px);
+}
+
+.mv-undo-toast > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mv-undo-toast > button { flex: none; min-height: 36px; }
+
+/* 宽屏三栏：鉴赏台在 DOM 里排在页脚之后，用网格把它放回工作区右侧 */
+@media (min-width: 1200px) {
+  .mv-app {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) var(--desk-w);
+    align-content: start;
+  }
+
+  .mv-app > * { grid-column: 1 / -1; min-width: 0; }
+  .mv-app > .mv-workspace { grid-column: 1; order: 1; }
+  .mv-app > .mv-desk { grid-column: 2; order: 2; }
+  .mv-app > .mv-footer { order: 3; }
+}
+
+@media (max-width: 719px) {
+  .mv-app-mobile { padding-bottom: calc(64px + env(safe-area-inset-bottom)) !important; }
+  .mv-mobile-bar { height: calc(56px + env(safe-area-inset-bottom)) !important; }
+  .mv-hero-banner button { min-height: var(--tap); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

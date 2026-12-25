@@ -1,0 +1,146 @@
+{
+  "catalogVersion": "2026.12.25-v1.4.1",
+  "dataUpdated": "2026-12-25",
+  "gameVersion": "7052",
+  "sources": [
+    {
+      "name": "SteamDatabase/GameTracking-Dota2",
+      "commitSha": "e191b762894441f1742a056d0c7ea36ea74cc3f0",
+      "license": "Valve Game Files (public tracking mirror)",
+      "files": [
+        "game/dota/steam.inf",
+        "game/dota_addons/dark_carnival/scripts/npc/npc_items_custom.txt",
+        "game/dota_addons/dark_carnival/scripts/npc/npc_items_relics.txt",
+        "game/dota_addons/dark_carnival/resource/addon_english.txt",
+        "game/dota/pak01_dir/scripts/npc/items.txt"
+      ]
+    },
+    {
+      "name": "Valve Dota 2 Official Datafeed (schinese)",
+      "url": "https://www.dota2.com/datafeed/",
+      "license": "Valve Corporation official public endpoint"
+    },
+    {
+      "name": "odota/dotaconstants",
+      "commitSha": "f39638469a9ef3fef03222ba9dda32153924ca05",
+      "license": "MIT",
+      "notes": "Item definitions and numeric IDs."
+    },
+    {
+      "name": "ImBIOS/midway-of-madness",
+      "commitSha": "7c33bb55f1b240d4483369d529d63f6377a26ed3",
+      "valveCommitInDataset": "515b8c96e5fa643afa442ce969f49e7e892f7a8e",
+      "license": "MIT",
+      "snapshotAt": "2026-12-15T05:48:17.687Z",
+      "notes": "OpenDota 5M match window (2883245 runs, 352884 high-rank runs). bex marked free=true (paidHeroes=22) for v1 link compatibility; ImBIOS marks bex isFree=false (23 paid)."
+    },
+    {
+      "name": "JOA0O/midway-of-madness",
+      "commitSha": "b3a836d96fe19ee4e2bf13ca22ed22aab0c83947",
+      "license": "MIT",
+      "notes": "HERO_META_3M (TheWonderCow 3M match stats) covering 20 heroes."
+    }
+  ],
+  "antiquePriceCorrections": [
+    {
+      "id": "item_dc_keen_optic",
+      "name": "基恩镜片",
+      "legacyCost": 515,
+      "valveCost": 600,
+      "delta": 85,
+      "scrollCost": 200,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    },
+    {
+      "id": "item_dc_paladin_sword",
+      "name": "骑士剑",
+      "legacyCost": 4850,
+      "valveCost": 4950,
+      "delta": 100,
+      "scrollCost": 1000,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    },
+    {
+      "id": "item_dc_princes_knife",
+      "name": "亲王短刀",
+      "legacyCost": 4975,
+      "valveCost": 4700,
+      "delta": -275,
+      "scrollCost": 750,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    },
+    {
+      "id": "item_dc_telescope",
+      "name": "望远镜",
+      "legacyCost": 5415,
+      "valveCost": 5675,
+      "delta": 260,
+      "scrollCost": 0,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    },
+    {
+      "id": "item_slippers_of_the_abyss",
+      "name": "深渊便鞋",
+      "legacyCost": 5700,
+      "valveCost": 5800,
+      "delta": 100,
+      "scrollCost": 1150,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    },
+    {
+      "id": "item_wand_of_the_brine",
+      "name": "苍洋魔杖",
+      "legacyCost": 5400,
+      "valveCost": 5500,
+      "delta": 100,
+      "scrollCost": 600,
+      "upstreamCommit": "e191b762894441f1742a056d0c7ea36ea74cc3f0"
+    }
+  ],
+  "qualityReceipts": {
+    "htmlTagLeakCount": 0,
+    "heroesCount": 31,
+    "antiquesCount": 31,
+    "antiquesWithNotes": 31,
+    "antiquesWithBuildsInto": 6,
+    "souvenirsTotal": 186,
+    "souvenirsInPool": 184,
+    "souvenirsWithCommunityTier": 59,
+    "heroesWithBuildRoutes": 31,
+    "totalBuildRoutes": 93,
+    "totalSouvenirHints": 126,
+    "zhAntiquesCovered": 31,
+    "zhSouvenirsCovered": 186,
+    "zhItemsCovered": 155,
+    "itemIdMapEntries": 481,
+    "catalogLiteBytes": 150175,
+    "catalogLiteGzipBytes": 21538,
+    "catalogFullBytes": 830876,
+    "aliasesBytes": 8756,
+    "itemIdMapBytes": 52838,
+    "sprites": {
+      "heroes": 46372,
+      "antiques": 42040,
+      "souvenirs": 134278,
+      "items": 86346,
+      "total": 309036
+    },
+    "spriteStats": {
+      "totalUniqueUrls": 371,
+      "downloadedUrls": 371,
+      "uniqueSouvenirTiles": 164,
+      "totalSouvenirsMapped": 186,
+      "duplicateIconPairs": 22,
+      "customBrassEnamelIcons": [
+        "item_dark_carnival_socket_tool_cleanse",
+        "item_dark_carnival_socket_tool_duplicate",
+        "item_dark_carnival_socket_tool_extract",
+        "item_dark_carnival_socket_tool_upgrade",
+        "item_dc_devils_will",
+        "item_dc_vermillion_robe"
+      ]
+    },
+    "assetScope": "Integrated Valve game imagery and original icons. See THIRD_PARTY_NOTICES.md.",
+    "method": "Hero statistics are community snapshots. Build routes, order and pair suggestions are editorial."
+  }
+}

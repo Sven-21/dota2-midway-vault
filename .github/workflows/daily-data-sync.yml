@@ -1,0 +1,21 @@
+name: Verify pinned data (manual)
+on:
+  workflow_dispatch:
+
+# Reconstruct a clean snapshot in a disposable runner. Never push data or publish Pages.
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -B scripts/etl/build_catalog.py
+      - run: python3 -B scripts/etl/validate_data.py
+      - name: Reject unexpected changes
+        run: git diff --exit-code --stat -- data public/sprites scripts/etl/bitset-v1.json
