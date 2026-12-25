@@ -7,32 +7,7 @@ Zero code, HTML, or base64 assets copied from any un-licensed repository.
 
 from __future__ import annotations
 
-# 9 free heroes (including bex per contract bitsetOrder paidHeroes: 22).
-# Note: ImBIOS marks bex as isFree=False (23 paid); discrepancy is recorded in source_manifest.json.
-FREE_HEROES = {
-    "bex",
-    "crystal_maiden",
-    "dark_seer",
-    "gyrocopter",
-    "hoodwink",
-    "kunkka",
-    "legion_commander",
-    "lina",
-    "shredder",
-}
-
-STORY_HEROES = {
-    "arc_warden",
-    "dawnbreaker",
-    "dazzle",
-    "invoker",
-    "keeper_of_the_light",
-    "kez",
-    "mars",
-    "oracle",
-    "spirit_breaker",
-    "ursa",
-}
+# Hero unlock conditions come from the pinned event files, independently of the frozen share order.
 
 # 31 heroes: pinyin + community slang/abbreviation aliases
 HERO_LEXICON: dict[str, dict[str, object]] = {

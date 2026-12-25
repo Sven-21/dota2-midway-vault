@@ -39,7 +39,8 @@ export interface HeroLite {
   nameEn: string;               // English name
   pinyin: string;               // 全拼/首字母如 "dyjs dianyanjueshou"
   attr: 'str' | 'agi' | 'int' | 'all';
-  unlock: 'free' | 'cogs' | 'story';
+  unlock: 'free' | 'cogs' | 'story' | 'unlisted';
+  unlockCost?: number;
   sprite: SpriteRect;
   antiques: string[];           // antique stable IDs obtainable by this hero
   mainSouvenirs: string[];      // main souvenir pool IDs

@@ -1,17 +1,14 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import preact from '@preact/preset-vite';
+import prefresh from '@prefresh/vite';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
+import { assertPublicInputs, PUBLIC_FILES, REQUIRED_DATA } from './scripts/releaseInputs';
 
 export function licenseText(root: string): string {
   return ['LICENSE', 'THIRD_PARTY_NOTICES.md'].map(file => readFileSync(resolve(root, file), 'utf8')).join('\n');
 }
-
-export const REQUIRED_DATA = [
-  'catalog-lite.json', 'catalog-full.json', 'aliases.json', 'item_id_map.json', 'recognizer_templates.json',
-] as const;
 
 export function relativeFiles(root: string, current = ''): string[] {
   let entries;
@@ -43,7 +40,12 @@ function catalogAssets(): Plugin {
           return;
         }
         const file = request.url?.split('?')[0].match(/^\/data\/([\w.-]+\.json)$/)?.[1];
-        if (!file || file.startsWith('.')) return next();
+        if (!file) return next();
+        if (!REQUIRED_DATA.includes(file)) {
+          response.statusCode = 404;
+          response.end();
+          return;
+        }
         try {
           const data = readFileSync(resolve(root, 'data', file));
           response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -56,11 +58,17 @@ function catalogAssets(): Plugin {
     },
     buildStart() {
       if (!build) return;
+      assertPublicInputs(root);
+      for (const fileName of PUBLIC_FILES) {
+        const source = resolve(root, 'public', fileName);
+        this.addWatchFile(source);
+        this.emitFile({ type: 'asset', fileName, source: readFileSync(source) });
+      }
       this.emitFile({ type: 'asset', fileName: 'credits.txt', source: licenseText(root) });
       const probe = resolve(root, 'probe/index.html');
       this.addWatchFile(probe);
       this.emitFile({ type: 'asset', fileName: 'probe/index.html', source: readFileSync(probe) });
-      for (const path of relativeFiles(resolve(root, 'data')).filter(path => path.endsWith('.json'))) {
+      for (const path of REQUIRED_DATA) {
         const source = resolve(root, 'data', path);
         this.addWatchFile(source);
         this.emitFile({ type: 'asset', fileName: 'data/' + path, source: readFileSync(source) });
@@ -146,9 +154,12 @@ function webPolicy(): Plugin {
 
 export default defineConfig({
   base: './',
-  plugins: [preact(), webEntry(), webPolicy(), catalogAssets(), offlineManifest()],
+  // JSX is compiled by Vite; keep Preact fast refresh in development only.
+  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
+  plugins: [prefresh(), webEntry(), webPolicy(), catalogAssets(), offlineManifest()],
   build: {
     outDir: 'dist',
+    copyPublicDir: false, // Emit only explicitly reviewed static files, even if gitignored.
     emptyOutDir: true,
     target: 'es2022',
     modulePreload: false,

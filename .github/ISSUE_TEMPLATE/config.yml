@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全或隐私问题
+    url: https://github.com/Sven-21/dota2-midway-vault/security/advisories/new
+    about: 可能造成数据泄露或影响其他用户的风险，请在此私下报告。

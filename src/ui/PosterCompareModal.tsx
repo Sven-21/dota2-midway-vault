@@ -117,7 +117,7 @@ function drawPosterCanvas(
   ctx.font = `600 24px ${FONT_STACK}`;
   ctx.fillText(isEn ? 'DOTA 2 · MIDWAY VAULT' : 'DOTA 2 · 迷乱奇境 · 奇珍藏馆', 72, 72);
 
-  // Display nickname (manual only, never Dota ID)
+  // The user can enter arbitrary visible text. Never populate this from OpenDota.
   const displayName = nickname.trim() ? clipText(nickname.trim(), 16) : (isEn ? 'Traveler' : '迷乱旅人');
   ctx.textAlign = 'right';
   ctx.fillStyle = '#bfb096';
@@ -420,7 +420,7 @@ function drawPosterCanvas(
   ctx.fillStyle = '#8b7b65';
   ctx.font = `500 18px ${FONT_STACK}`;
   ctx.fillText(
-    isEn ? 'Fan-made tool · No Dota ID exposed' : '非官方玩家自制工具 · 默认不暴露 Dota ID',
+    isEn ? 'Fan-made · QR shares progress' : '玩家自制 · 扫码可见分享进度',
     POSTER_W - 72,
     1377,
   );
@@ -641,8 +641,8 @@ export function PosterCompareModal(props: PosterCompareModalProps): JSX.Element 
             </h2>
             <p class="mv-modal-subtitle">
               {isEn
-                ? '54-char zero-backend code · No Dota ID exposed by default'
-                : '54 字符零后端短码驱动 · 默认不暴露 Dota ID'}
+                ? 'Share progress only · Your code contains no Dota ID'
+                : '54 字符短码只分享进度，不含 Dota ID'}
             </p>
           </div>
           <button type="button" class="mv-modal-close" aria-label={isEn ? 'Close dialog' : '关闭窗口'} onClick={onClose}>
@@ -709,7 +709,7 @@ export function PosterCompareModal(props: PosterCompareModalProps): JSX.Element 
 
                 <div class="mv-poster-nick-row">
                   <label for="mv-poster-nick-input">
-                    {isEn ? 'Display nickname (optional, never Dota ID)' : '海报昵称（手填，默认不带 Dota ID）'}
+                    {isEn ? 'Visible on the poster (optional, avoid IDs)' : '海报昵称（选填，公开可见，建议别填 ID）'}
                   </label>
                   <div class="mv-poster-nick-input-wrap">
                     <input
@@ -759,12 +759,12 @@ export function PosterCompareModal(props: PosterCompareModalProps): JSX.Element 
                 {isEn ? (
                   <>
                     <strong>Mobile: long-press the poster image to save or share.</strong>
-                    {' '}The QR embeds your 54-char progress code for zero-backend friend compare.
+                    {' '}Anyone with the QR code or link can read your shared progress. Check the visible name before sharing.
                   </>
                 ) : (
                   <>
                     <strong>微信 / 手机端：长按上方海报图片即可保存或发给队友。</strong>
-                    {' '}海报二维码已内嵌你的 54 字符进度码，微信打不开时可复制下方网址到浏览器打开。
+                    {' '}拿到二维码或链接的人能读到这份进度。发图前检查昵称，微信打不开可复制下方网址到浏览器。
                   </>
                 )}
               </p>

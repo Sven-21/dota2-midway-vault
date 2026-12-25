@@ -37,19 +37,18 @@ DATA_DIR = ROOT / "data"
 
 sys.path.insert(0, str(ROOT / "scripts/etl"))
 from event_upgrades import upgrade_notes
+from catalog_evidence import fallback_affixes, unlock_rules
 from build_routes import build_hero_routes  # noqa: E402
 from zh_lexicon import (  # noqa: E402
     ACH_ANTIQUES_ORDER,
     ANTIQUE_LEXICON,
     EFFECT_SYNONYMS,
-    FREE_HEROES,
     HERO_LEXICON,
     N5_HEROES_ORDER,
     PAID_HEROES_ORDER,
     SOUVENIR_ALIASES,
     SOUVENIR_TIERS,
     SOUVENIR_ZH,
-    STORY_HEROES,
     VERIFIED_DC_NUMERIC_IDS,
 )
 
@@ -57,8 +56,9 @@ VALVE_COMMIT = "e191b762894441f1742a056d0c7ea36ea74cc3f0"
 IMBIOS_COMMIT = "7c33bb55f1b240d4483369d529d63f6377a26ed3"
 JOA0O_COMMIT = "b3a836d96fe19ee4e2bf13ca22ed22aab0c83947"
 ODOTA_COMMIT = "f39638469a9ef3fef03222ba9dda32153924ca05"
-CATALOG_VERSION = "2026.12.25-v1.4.1"
-DATA_UPDATED = "2026-12-25"
+APP_VERSION = json.loads((ROOT / "package.json").read_text())["version"]
+DATA_UPDATED = "2026-12-26"
+CATALOG_VERSION = DATA_UPDATED.replace("-", ".") + "-v" + APP_VERSION
 
 # Reference old prices documented purely for regression verification in source_manifest.json
 LEGACY_ANTIQUE_PRICES: dict[str, int] = {
@@ -71,11 +71,13 @@ LEGACY_ANTIQUE_PRICES: dict[str, int] = {
 }
 
 UPSTREAM_URLS: dict[str, str] = {
-    "dota_steam.inf": f"https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/{VALVE_COMMIT}/game/dota/steam.inf",
-    "dc_items_custom.txt": f"https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/scripts/npc/npc_items_custom.txt",
-    "dc_npc_items_relics.txt": f"https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/scripts/npc/npc_items_relics.txt",
-    "dc_addon_english.txt": f"https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/resource/addon_english.txt",
-    "dota_items.txt": f"https://raw.githubusercontent.com/SteamDatabase/GameTracking-Dota2/{VALVE_COMMIT}/game/dota/pak01_dir/scripts/npc/items.txt",
+    "dota_steam.inf": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota/steam.inf",
+    "dc_herolist.txt": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/scripts/npc/herolist.txt",
+    "dc_hero_unlocks.vdata": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota/pak01_dir/scripts/events/dark_carnival/blessings.vdata",
+    "dc_items_custom.txt": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/scripts/npc/npc_items_custom.txt",
+    "dc_npc_items_relics.txt": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/scripts/npc/npc_items_relics.txt",
+    "dc_addon_english.txt": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota_addons/dark_carnival/resource/addon_english.txt",
+    "dota_items.txt": f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{VALVE_COMMIT}/game/dota/pak01_dir/scripts/npc/items.txt",
     "valve_herolist_zh.json": "https://www.dota2.com/datafeed/herolist?language=schinese",
     "valve_itemlist_zh.json": "https://www.dota2.com/datafeed/itemlist?language=schinese",
     "odota_item_ids.json": f"https://raw.githubusercontent.com/odota/dotaconstants/{ODOTA_COMMIT}/build/item_ids.json",
@@ -102,7 +104,7 @@ def ensure_cache() -> None:
             data = dest.read_bytes()
         else:
             print(f"Fetching {name}...")
-            req = urllib.request.Request(url, headers={"User-Agent": "midway-vault-etl/1.4.1"})
+            req = urllib.request.Request(url, headers={"User-Agent": "midway-vault-etl/" + APP_VERSION})
             for attempt in range(3):
                 try:
                     with urllib.request.urlopen(req, timeout=30) as response:
@@ -216,7 +218,7 @@ def extract_ability_values(kv_block: dict) -> dict[str, str]:
     vals: dict[str, str] = {}
     if not isinstance(kv_block, dict):
         return vals
-    for key in ("AbilityHealthCost", "AbilityCharges", "AbilityChargeRestoreTime"):
+    for key in ("AbilityHealthCost", "AbilityCharges", "AbilityChargeRestoreTime", "AbilityCooldown"):
         if key in kv_block and not isinstance(kv_block[key], dict):
             vals[key.lower()] = str(kv_block[key])
     av = kv_block.get("AbilityValues")
@@ -371,100 +373,6 @@ def make_keywords(text: str, extra: list[str]) -> str:
     return clean_text(res)[:96]
 
 
-def _translate_joa0o_aug_term(raw: str) -> str:
-    """Lightweight dictionary mapping for JOA0O English augment labels."""
-    exact = {
-        "Level": "技能等级",
-        "Damage": "伤害",
-        "Cooldown": "冷却缩减",
-        "Duration": "持续时间",
-        "Frenzy Duration": "狂热持续时间",
-        "Active Duration": "主动持续时间",
-        "Damage Reduction": "伤害减免",
-        "Mana Damage": "魔法值伤害",
-        "Attack Speed": "攻击速度",
-        "Move Speed": "移动速度",
-        "Movement Speed": "移动速度",
-        "Radius": "作用范围",
-        "Range": "施法/攻击距离",
-        "Cast Range": "施法距离",
-        "Attack Range": "攻击距离",
-        "Heal": "治疗量",
-        "Healing": "治疗量",
-        "Shield": "护盾值",
-        "Barrier": "护盾值",
-        "Armor": "护甲",
-        "Magic Resist": "魔法抗性",
-        "Lifesteal": "吸血",
-        "Spell Lifesteal": "法术吸血",
-        "Crit Chance": "暴击几率",
-        "Crit Damage": "暴击伤害",
-        "Count": "数量",
-        "Charges": "充能次数",
-        "Bounces": "弹射次数",
-        "Slow": "减速",
-        "Stun Duration": "眩晕时间",
-        "Projectiles": "弹道数量",
-        "Max Stacks": "最大层数",
-        "Chance": "触发几率",
-        "Amplification": "增幅",
-        "Spell Amp": "技能增强",
-        "Health": "生命值",
-        "Mana": "魔法值",
-        "Gold": "金币",
-        "Num Sidegunners": "侧翼机枪数量",
-        "Sidegunner Fire Rate": "侧翼机枪射速",
-        "Distance": "施法距离",
-        "Strikes": "反击次数",
-        "Fireballs": "火球数量",
-        "Extension": "持续延长",
-        "Captain Agility Gain": "敏捷成长",
-        "Eldritch Spell Amplification": "邪能技能增强",
-    }
-    s = clean_text(raw)
-    if s in exact:
-        return exact[s]
-    # Word-level fallback for compound terms
-    toks = [
-        ("Damage Reduction", "伤害减免"),
-        ("Attack Speed", "攻击速度"),
-        ("Move Speed", "移动速度"),
-        ("Spell Amp", "技能增强"),
-        ("Cooldown", "冷却"),
-        ("Duration", "持续时间"),
-        ("Radius", "范围"),
-        ("Range", "距离"),
-        ("Damage", "伤害"),
-        ("Level", "等级"),
-        ("Heal", "治疗"),
-        ("Shield", "护盾"),
-        ("Armor", "护甲"),
-        ("Bonus", "额外"),
-        ("Extra", "额外"),
-        ("Max", "最大"),
-        ("Mana", "法力"),
-        ("HP", "生命"),
-        ("Health", "生命"),
-        ("Crit", "暴击"),
-        ("Chance", "几率"),
-        ("Speed", "速度"),
-        ("Stacks", "层数"),
-        ("Count", "数量"),
-        ("Bounces", "弹射"),
-        ("Reduction", "减免"),
-        ("Lifesteal", "吸血"),
-        ("Active", "主动"),
-        ("Frenzy", "狂热"),
-        ("Slow", "减速"),
-        ("Stun", "眩晕"),
-    ]
-    out = s
-    for en, zh in toks:
-        out = re.sub(rf"\b{re.escape(en)}\b", zh, out, flags=re.I)
-    out = re.sub(r"\s+", " ", out).strip()
-    return out
-
-
 def _has_cjk(text: str) -> bool:
     return bool(re.search(r"[\u4e00-\u9fff]", text or ""))
 
@@ -506,6 +414,12 @@ def main() -> None:
 
     imb = json.loads((CACHE / "imbios_midway_data.json").read_text())
     joa0o_meta = load_joa0o_meta()
+    unlocks = unlock_rules((CACHE / "dc_herolist.txt").read_text(),
+                           (CACHE / "dc_hero_unlocks.vdata").read_text(), imb["heroes"])
+    coded = {slug for slug, item in unlocks.items() if "unlockCost" in item}
+    if coded != set(PAID_HEROES_ORDER):
+        raise ValueError("Review share compatibility. Do not reassign existing v1 positions.")
+    checked_affixes = matched_affixes = 0
     offer_heroes = {item["id"]: set(item["eligibleHeroes"]) for item in imb["items"]
                     if item.get("isLimitedTimePool") and item.get("eligibleHeroes")}
 
@@ -764,6 +678,10 @@ def main() -> None:
             name_en = clean_text(tok_name) or short.replace("_", " ").title()
 
         raw_desc = (imb_s.get("description") if imb_s else "") or dc_tokens.get(f"dota_tooltip_ability_{sid}_description".lower(), "")
+        if "AbilityCooldown" in raw_desc:
+            raw_desc = dc_tokens[f"dota_tooltip_ability_{sid}_description".lower()]
+            if not kv.get("AbilityCooldown"):
+                raise ValueError(f"Missing cooldown for {sid}")
         cleaned_desc_en = resolve_desc(raw_desc, extract_ability_values(kv))
         if not cleaned_desc_en:
             cleaned_desc_en = name_en
@@ -773,6 +691,12 @@ def main() -> None:
         desc_blocks_zh = [clean_text(x) for x in zh_s.get("descBlocks", []) if clean_text(x)]
         if not desc_blocks_zh:
             desc_blocks_zh = [summary_zh]
+        if any("受内置冷却时间限制" in block for block in desc_blocks_zh):
+            seconds = str(kv.get("AbilityCooldown", "")).strip()
+            if not re.fullmatch(r"[1-9]\d*(?:\.\d+)?", seconds):
+                raise ValueError(f"Unverified cooldown in {sid}")
+            desc_blocks_zh = [block.replace("受内置冷却时间限制", f"内置冷却 {seconds} 秒")
+                              for block in desc_blocks_zh]
 
         # Align translated augments by tier (fallback to index)
         zh_augs_raw = list(zh_s.get("augments", []) or [])
@@ -991,7 +915,6 @@ def main() -> None:
         npc_name = h["internalName"]
         name_zh = valve_heroes_zh.get(npc_name, h["name"])
         name_en = clean_text(h["name"])
-        unlock = "free" if slug in FREE_HEROES else ("story" if slug in STORY_HEROES else "cogs")
         lex = HERO_LEXICON[slug]
 
         hr_games = int(h.get("highRankGames", 0))
@@ -1008,7 +931,7 @@ def main() -> None:
             "nameEn": name_en,
             "pinyin": str(lex["pinyin"]),
             "attr": str(h["primaryAttr"]),
-            "unlock": unlock,
+            **unlocks[slug],
             "sprite": rects["heroes"][slug],
             "antiques": sorted(h.get("antiquePool", [])),
             "mainSouvenirs": sorted(h.get("souvenirPool", [])),
@@ -1047,8 +970,6 @@ def main() -> None:
             if c2 in valid_item_ids:
                 return c2
             return ""
-
-        souvenir_id_by_en = {s["nameEn"].lower(): s["id"] for s in souvenirs_lite}
 
         # Core 6 + Flex 4 items
         core_items: list[dict] = []
@@ -1118,46 +1039,11 @@ def main() -> None:
                 "source": "Editorial",
             })
 
-        # Core augments (v1.2 bilingual: Chinese default + English *En)
-        core_augs: list[dict] = []
-        if jm.get("top_augments"):
-            for a in jm["top_augments"][:8]:
-                raw_aname = clean_text(str(a.get("name", a.get("id", ""))))
-
-                src_en = str(a.get("source", "")).strip().lower()
-                src_slug_id = "item_dark_carnival_relic_" + re.sub(r"[^a-z0-9]+", "_", src_en).strip("_")
-                sid_resolved = (
-                    a.get("souvenir_id")
-                    or souvenir_id_by_en.get(src_en)
-                    or (src_slug_id if src_slug_id in imb_souvenirs_by_id else "")
-                    or (rec_souvenirs[0]["id"] if rec_souvenirs else "")
-                )
-                sv_zh = souvenir_zh_by_id.get(sid_resolved, "")
-                zh_label = _translate_joa0o_aug_term(raw_aname)
-                desc_zh = f"来源：{sv_zh}" if sv_zh else (f"来源：{clean_text(str(a.get('source', '')))}" if src_en else "")
-                desc_en = f"Source: {clean_text(str(a.get('source', '')))}" if src_en else ""
-                core_augs.append({
-                    "souvenirId": sid_resolved,
-                    "name": zh_label if _has_cjk(zh_label) else raw_aname,
-                    "nameEn": raw_aname,
-                    "desc": desc_zh,
-                    "descEn": desc_en,
-                })
-        else:
-            for rs in rec_souvenirs[:4]:
-                sd = souvenir_details.get(rs["id"], {})
-                for aug in sd.get("augments", [])[:2]:
-                    core_augs.append({
-                        "souvenirId": rs["id"],
-                        "name": aug["name"],
-                        "nameEn": aug.get("nameEn", aug["name"]),
-                        "desc": aug["desc"],
-                        "descEn": aug.get("descEn", aug["desc"]),
-                    })
-                    if len(core_augs) >= 8:
-                        break
-                if len(core_augs) >= 8:
-                    break
+        candidates = jm.get("top_augments", [])[:8]
+        core_augs, verified = fallback_affixes(h, candidates, rec_souvenirs,
+                                                imb_souvenirs_by_id, imb_augments_by_id, souvenir_details)
+        checked_affixes += len(candidates)
+        matched_affixes += verified
 
         top_allies = sorted(synergies_by_hid.get(hid, []), key=lambda x: -x["lift"])[:3]
         ally_names = [
@@ -1406,14 +1292,14 @@ def main() -> None:
             {
                 "name": "SteamDatabase/GameTracking-Dota2",
                 "commitSha": VALVE_COMMIT,
-                "license": "Valve Game Files (public tracking mirror)",
+                "notes": "Tracked game files. Valve content retains its original rights. Hero costs and story gates are from m_vecHeroUnlocks.",
                 "files": [url.split(VALVE_COMMIT + "/", 1)[1] for url in UPSTREAM_URLS.values()
                           if VALVE_COMMIT + "/" in url],
             },
             {
                 "name": "Valve Dota 2 Official Datafeed (schinese)",
                 "url": "https://www.dota2.com/datafeed/",
-                "license": "Valve Corporation official public endpoint",
+                "notes": "Official public name data. Access to an endpoint does not grant a redistribution license.",
             },
             {
                 "name": "odota/dotaconstants", "commitSha": ODOTA_COMMIT,
@@ -1425,7 +1311,7 @@ def main() -> None:
                 "valveCommitInDataset": imb["meta"].get("valveCommitSha"),
                 "license": "MIT",
                 "snapshotAt": imb["meta"]["generatedAt"],
-                "notes": f"OpenDota 5M match window ({imb['meta'].get('totalRuns')} runs, {imb['meta'].get('highRankRuns')} high-rank runs). bex marked free=true (paidHeroes=22) for v1 link compatibility; ImBIOS marks bex isFree=false (23 paid).",
+                "notes": f"OpenDota 5M match window ({imb['meta'].get('totalRuns')} runs, {imb['meta'].get('highRankRuns')} high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game.",
             },
             {
                 "name": "JOA0O/midway-of-madness",
@@ -1438,6 +1324,10 @@ def main() -> None:
         "qualityReceipts": {
             "htmlTagLeakCount": len(html_hits),
             "heroesCount": len(heroes_lite),
+            "heroUnlocks": {"costed": len(coded), "story": sum(x["unlock"] == "story" for x in unlocks.values()),
+                            "unlisted": sorted(k for k, x in unlocks.items() if x["unlock"] == "unlisted")},
+            "communityAffixes": {"checked": checked_affixes, "verifiedSouvenirs": matched_affixes,
+                                  "notLinked": checked_affixes - matched_affixes},
             "antiquesCount": len(antiques_lite),
             "antiquesWithNotes": sum(1 for v in antique_details.values() if v.get("notes")),
             "antiquesWithBuildsInto": sum(1 for v in antique_details.values() if v.get("buildsInto")),

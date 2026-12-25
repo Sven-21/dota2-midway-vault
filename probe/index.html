@@ -28,7 +28,7 @@ pre{margin:8px 0 0;padding:10px;background:#0d0b10;border:1px solid var(--line);
 </head>
 <body>
 <h1>奇珍藏馆 · 微信三网真机探针</h1>
-<p class="sub">测试在本机完成，不上传图片或回执。可选的 OpenDota 测试会连接第三方服务。</p>
+<p class="sub">图片留在本机。回执含浏览器和网络信息，转发前请检查。可选的 OpenDota 测试会暴露请求 IP。</p>
 
 <div class="card" id="grid">
   <div class="row"><span class="k">环境 / 内核</span><span class="v" id="env">检测中…</span></div>
@@ -75,12 +75,11 @@ pre{margin:8px 0 0;padding:10px;background:#0d0b10;border:1px solid var(--line);
     ].join(' · ');
     report.site = location.hostname;
     report.env = label;
-    report.viewport = innerWidth + 'x' + innerHeight;
     set('env', label, isWX ? 'warn' : 'ok');
 
     const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     const netText = c ? (c.effectiveType || '?') + ' / ' + (c.downlink || '?') + 'Mbps / rtt ' + (c.rtt || '?') + 'ms' : 'API 不可用';
-    report.net = netText;
+    report.net = c ? c.effectiveType || '?' : '-';
     set('net', netText, '');
   }
   function testPerf(){
@@ -124,7 +123,7 @@ pre{margin:8px 0 0;padding:10px;background:#0d0b10;border:1px solid var(--line);
     const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
     const tm = setTimeout(() => { if (ctrl) ctrl.abort(); }, 6000);
     const s0 = performance.now();
-    fetch('https://api.opendota.com/api/health', { credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+    fetch('https://api.opendota.com/api/health', { credentials: 'omit', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
       .then(r => {
         clearTimeout(tm);
         const ms = Math.round(performance.now() - s0);
@@ -157,10 +156,10 @@ pre{margin:8px 0 0;padding:10px;background:#0d0b10;border:1px solid var(--line);
         ctx.drawImage(im, 0, 0, c.width, c.height);
         ctx.getImageData(0, 0, 1, 1);
         const ms = Math.round(performance.now() - s0);
-        report.fileCanvas = { ok: true, type: f.type, kb: Math.round(f.size/1024), dim: im.width+'x'+im.height, ms };
+        report.fileCanvas = { ok: true, ms };
         set('img', '通过 ' + im.width+'x'+im.height + ' · ' + ms + 'ms', 'ok');
       }catch(e){
-        report.fileCanvas = { ok: false, err: String(e) };
+        report.fileCanvas = { ok: false, err: 'canvas_error' };
         set('img', 'Canvas 失败', 'bad');
       }finally{
         URL.revokeObjectURL(url);
@@ -169,7 +168,7 @@ pre{margin:8px 0 0;padding:10px;background:#0d0b10;border:1px solid var(--line);
     };
     im.onerror = () => {
       URL.revokeObjectURL(url);
-      report.fileCanvas = { ok: false, err: 'img_decode_error', type: f.type };
+      report.fileCanvas = { ok: false, err: 'img_decode_error' };
       set('img', '解码失败(可能HEIC)', 'bad');
       render();
     };

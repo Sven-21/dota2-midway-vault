@@ -1,3 +1,4 @@
+import { defaultAvailable } from './heroUnlock';
 import type {
   CatalogLite, ItemIdMap, OpenDotaProfile, OpenDotaRecentMatch, OpenDotaSyncResult, SyncProgress,
 } from '../types/schema';
@@ -13,9 +14,18 @@ const EVENT_MODE = 19;
 const EVENT_LOBBY = 12;
 const MIDWAY_START = Date.UTC(2026, 11, 3) / 1000;
 type JsonObject = Record<string, unknown>;
-type SyncOptions = { signal?: AbortSignal; onProgress?: (progress: SyncProgress) => void };
+type SyncOptions = { profile?: OpenDotaProfile; signal?: AbortSignal; onProgress?: (progress: SyncProgress) => void };
 interface RateWindow { until: number }
-const lists = new Map<string, { until: number; rows: JsonObject[] }>();
+// The open dialog may reuse at most ten match IDs for one account.
+let recent: { id: string; until: number; matches: string[] } | undefined;
+let expireRecent: ReturnType<typeof setTimeout> | undefined;
+
+export function clearRecentMatchCache(): void {
+  if (expireRecent !== undefined) clearTimeout(expireRecent);
+  expireRecent = undefined;
+  recent = undefined;
+}
+
 let active: { id: number; controller: AbortController } | undefined;
 let generation = 0;
 
@@ -69,7 +79,7 @@ async function requestOnce(path: string, signal: AbortSignal): Promise<unknown> 
     request.signal.addEventListener('abort', () => reject(request.signal.reason), { once: true });
   });
   const response = async () => {
-    const result = await fetch(API + path, { method: 'GET', credentials: 'omit', signal: request.signal });
+    const result = await fetch(API + path, { method: 'GET', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: request.signal });
     if (!result.ok) throw new HttpError(result.status, retryTime(result.headers.get('Retry-After')));
     return result.json() as Promise<unknown>;
   };
@@ -102,11 +112,12 @@ async function request(path: string, signal: AbortSignal, onRetry?: (ms: number)
   }
 }
 
-function httpsUrl(value: unknown): string | undefined {
+function steamProfileUrl(value: unknown): string | undefined {
   if (typeof value !== 'string') return;
   try {
     const parsed = new URL(value);
-    if (parsed.protocol === 'https:') return parsed.href;
+    if (parsed.origin !== 'https://steamcommunity.com' || parsed.username || parsed.password) return;
+    if (/^\/(?:profiles|id)\/[a-zA-Z0-9_-]+\/?$/.test(parsed.pathname)) return parsed.origin + parsed.pathname;
   } catch {
     // A missing or malformed optional profile URL is omitted.
   }
@@ -121,8 +132,7 @@ async function player(id: string, signal: AbortSignal, onRetry?: (ms: number) =>
   return {
     accountId32: id,
     nickname: typeof profile.personaname === 'string' ? profile.personaname : '玩家 ' + id,
-    avatarUrl: httpsUrl(profile.avatarfull ?? profile.avatarmedium ?? profile.avatar),
-    profileUrl: httpsUrl(profile.profileurl),
+    profileUrl: steamProfileUrl(profile.profileurl),
   };
 }
 
@@ -143,25 +153,25 @@ function possibleMidway(row: JsonObject): boolean {
     (row.start_time == null || numeric(row.start_time) >= MIDWAY_START);
 }
 
-async function recentList(id: string, signal: AbortSignal, retry: (ms: number) => void, rate: RateWindow): Promise<JsonObject[]> {
-  const cached = lists.get(id);
-  if (cached && cached.until > Date.now()) return cached.rows;
+async function recentList(id: string, signal: AbortSignal, retry: (ms: number) => void, rate: RateWindow): Promise<string[]> {
+  if (recent?.id === id && recent.until > Date.now()) return recent.matches;
+  clearRecentMatchCache();
   const data = await request('/players/' + id + '/recentMatches', signal, retry, rate);
   checkAbort(signal);
   if (!Array.isArray(data)) throw new Error('OpenDota 对局列表格式不符');
   const seen = new Set<string>();
-  const rows: JsonObject[] = [];
+  const matches: string[] = [];
   for (const value of data) {
     const row = asObject(value);
     const id = matchId(row?.match_id);
     if (!row || !id || seen.has(id) || !possibleMidway(row)) continue;
     seen.add(id);
-    rows.push(row);
-    if (rows.length >= MAX_MATCHES) break;
+    matches.push(id);
+    if (matches.length >= MAX_MATCHES) break;
   }
-  if (lists.size >= 50) lists.delete(lists.keys().next().value!);
-  lists.set(id, { until: Date.now() + CACHE_TTL, rows });
-  return rows;
+  recent = { id, until: Date.now() + CACHE_TTL, matches };
+  expireRecent = setTimeout(clearRecentMatchCache, CACHE_TTL);
+  return matches;
 }
 
 export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite, idMap: ItemIdMap,
@@ -195,7 +205,7 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
   try {
     const id = account.accountId32;
     progress('profile', 0, 0);
-    result.profile = await player(id, signal, retry, rate);
+    result.profile = opts.profile?.accountId32 === id ? opts.profile : await player(id, signal, retry, rate);
     progress('list', 0, 0);
     const rows = await recentList(id, signal, retry, rate);
     check();
@@ -209,7 +219,7 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
       while (cursor < rows.length) {
         check();
         const index = cursor++;
-        const match = matchId(rows[index].match_id)!;
+        const match = rows[index];
         let detail: JsonObject | undefined;
         try {
           detail = asObject(await request('/matches/' + match, signal, retry, rate));
@@ -256,7 +266,7 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
       status: 'ok',
       recentMatches: matches,
       newClearedHeroes: [...wonHeroes],
-      inferredOwnedHeroes: catalog.heroes.filter(hero => played.has(hero.id) && hero.unlock !== 'free').map(hero => hero.id),
+      inferredOwnedHeroes: catalog.heroes.filter(hero => played.has(hero.id) && !defaultAvailable(hero)).map(hero => hero.id),
       newAntiques: [...new Set(matches.flatMap(match => match.antiques))],
       lastSuccessAt: new Date().toISOString(),
     };

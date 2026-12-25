@@ -1,3 +1,4 @@
+import { defaultAvailable } from './heroUnlock';
 import type { CatalogLite, HeroRecommendation, SaveState } from '../types/schema';
 
 export function recommendNextHeroes(state: SaveState, catalog: CatalogLite, topN = 3): HeroRecommendation[] {
@@ -8,7 +9,7 @@ export function recommendNextHeroes(state: SaveState, catalog: CatalogLite, topN
   const heroCounts = new Map(catalog.souvenirs.map(item => [item.id, item.heroCount]));
   const achievementCount = catalog.antiques.filter(item => item.countsForAchievement && antiques.has(item.id)).length;
 
-  return catalog.heroes.filter(hero => hero.unlock === 'free' || owned.has(hero.id)).map(hero => {
+  return catalog.heroes.filter(hero => defaultAvailable(hero) || owned.has(hero.id)).map(hero => {
     const missingSouvenirs = [...new Set(hero.mainSouvenirs)]
       .filter(id => !souvenirs.has(id) && (heroCounts.get(id) ?? 0) > 0);
     const uncraftedAntiques = [...new Set(hero.antiques)].filter(id => !antiques.has(id));

@@ -1,3 +1,4 @@
+import { PrivacyDetails } from './PrivacyDetails';
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { copyTextSafe } from '../core/share';
@@ -153,6 +154,7 @@ export function BackupPanel(props: BackupProps): JSX.Element {
         </div>
         {protectionNote && <p>{protectionNote}</p>}
       </section>
+      <PrivacyDetails en={en} />
       <section class="mv-backup-section">
         <h3>{en ? 'Back up this collection' : '备份到文件或备忘录'}</h3>
         <p class="mv-backup-tip">{en ? 'JSON includes your collection, pins and nickname. Keep it private.' : 'JSON 包含收藏、置顶和海报昵称，请自己保管。'}</p>

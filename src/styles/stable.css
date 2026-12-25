@@ -102,3 +102,24 @@
   .mv-overlay-souvenir-btn, .mv-overlay-row-btn { min-height: 44px; }
   .mv-undo-toast button, .mv-storage-banner button { min-height: 44px; }
 }
+
+/* Privacy is readable in-app, including in the self-contained file. */
+.mv-privacy { width: 100%; min-width: 0; text-align: left; }
+.mv-privacy summary { min-height: 44px; padding: 11px 0; color: var(--brass-bright); cursor: pointer; font-size: 14px; }
+.mv-privacy > div, .mv-query-notice {
+  padding: 12px 14px;
+  border: 1px solid var(--brass-line);
+  border-radius: var(--radius-md);
+  background: var(--cabinet-sunk);
+  color: var(--dust);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.mv-privacy p, .mv-query-notice { margin: 0; }
+.mv-privacy p + p { margin-top: 10px; }
+.mv-privacy strong { display: block; color: var(--brass-bright); }
+.mv-unlock-note { order: 1; flex-basis: 100%; margin: 0; line-height: 1.5; color: var(--dust); }
+.mv-hero-plate-id { flex-wrap: wrap; }
+.mv-hero-plate-id small { max-width: 100%; overflow-wrap: anywhere; }

@@ -34,18 +34,22 @@ Dota 2「迷乱奇境」的双语速查表与个人收藏册。选英雄，查�
 | 英雄与流派 | 31 位英雄、93 套编辑推荐、126 条纪念品搭配提示 |
 | 活动升级 | 22 位英雄共 40 条已核对提示，区分直接技能改动和可选强化词缀 |
 | 收藏与速查 | 31 件古董，其中成就池 26 选 22。186 件纪念品，其中 184 件计入对卡。另收录 155 件常规装备 |
-| 版本口径 | 2026-12-25 整理。客户端构建 7052，社区战绩快照 2026-12-15 |
+| 版本口径 | v1.4.2 于 2026-12-26 复核。客户端构建 7052，社区战绩快照 2026-12-15 |
 
 推荐路线是编辑建议，实际购买以当局掉落、商店和游戏内说明为准。未确认的升级没有推测数值。社区数据中的 500 万是查询窗口，活动样本为 2,883,245 局，其中 352,884 局属于上游定义的高分段。高分段局数与 N5 胜局是不同指标。
 
-[来源与版本](data/source_manifest.json) · [第三方许可与游戏素材](THIRD_PARTY_NOTICES.md) · [更新记录](CHANGELOG.md) · [开发与验证](docs/DEVELOPMENT.md) · [手机测试、发布与暂停](docs/DEPLOYMENT.md)
+**解锁和推荐怎么算？** 活动解锁表列出 22 位各需 100 齿轮的英雄，其中 10 位还有剧情条件。凯只列齿轮，风行者另需第二幕第二章。贝格至友在活动名单中，解锁表未给出定价，工具不会自动将其计为已拥有。请按实际情况手动标记，拥有状态随 JSON 备份迁移。已有对卡码继续保留原来的通关和 N5 位。
+
+**哪些内容会联网？** 普通浏览向 GitHub Pages 取静态资源。只有选择「查询玩家」才向 OpenDota 发送好友 ID，确认后才查对局。主动查新会访问 GitHub。截图和备份在本机处理。页脚和存档页均可展开「隐私与存档」。分享海报前请检查手填昵称。
+
+[如何核对攻略](docs/SOURCES.md) · [来源与版本](data/source_manifest.json) · [第三方许可与游戏素材](THIRD_PARTY_NOTICES.md) · [更新记录](CHANGELOG.md) · [开发与验证](docs/DEVELOPMENT.md) · [手机测试、发布与暂停](docs/DEPLOYMENT.md)
 
 ## 本地运行
 
 Node.js 22.12+，Python 3.10+。日常构建直接从仓库内的数据快照读取，不需要 API 密钥或下载原始游戏文件。
 
 ```sh
-npm ci
+npm ci --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
@@ -70,4 +74,4 @@ python3 -B scripts/verify_release.py
 
 原创程序代码使用 [MIT License](LICENSE)。游戏图片、商标、数据与第三方内容保留各自权利，详见 [Third-party notices](THIRD_PARTY_NOTICES.md)。本项目与 Valve 没有隶属关系，未获官方背书。
 
-[反馈问题](https://github.com/Sven-21/dota2-midway-vault/issues) · [参与改进](CONTRIBUTING.md) · [安全报告方式](SECURITY.md)
+[反馈问题](https://github.com/Sven-21/dota2-midway-vault/issues/new/choose) · [参与改进](CONTRIBUTING.md) · [安全报告方式](SECURITY.md)

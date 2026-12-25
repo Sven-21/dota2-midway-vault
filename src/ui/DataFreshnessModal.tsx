@@ -28,16 +28,16 @@ const DEFAULT_SOURCES: ReadonlyArray<{
     name: 'SteamDatabase/GameTracking-Dota2',
     repo: 'SteamDatabase/GameTracking-Dota2',
     license: 'Valve Game Files',
-    noteZh: '游戏文件镜像，核对装备数值和合成表',
-    noteEn: 'Game file mirror for item stats and recipes',
-    url: 'https://github.com/SteamDatabase/GameTracking-Dota2',
+    noteZh: '核对活动名单、齿轮价格、剧情条件与装备配方',
+    noteEn: 'Roster, cog prices, story gates and recipes from tracked game files',
+    url: 'https://github.com/SteamTracking/GameTracking-Dota2',
   },
   {
     name: 'Valve Dota 2 Official Datafeed',
     license: 'Valve Official Public API',
     noteZh: '简体中文名称与物品编号',
     noteEn: 'Localized names and item IDs',
-    url: 'https://www.dota2.com/datafeed/',
+    url: 'https://www.dota2.com/datafeed/herolist?language=schinese',
   },
   {
     name: 'odota/dotaconstants',
@@ -59,8 +59,8 @@ const DEFAULT_SOURCES: ReadonlyArray<{
     name: 'JOA0O/midway-of-madness',
     repo: 'JOA0O/midway-of-madness',
     license: 'MIT',
-    noteZh: '部分英雄装备与纪念品组合参考',
-    noteEn: 'Community item lists and souvenir pairings for selected heroes',
+    noteZh: '20 位英雄的搭配参考。强化仅关联已核实的纪念品',
+    noteEn: 'Community builds for 20 heroes. Only verified souvenir affixes are linked.',
     url: 'https://github.com/JOA0O/midway-of-madness',
   },
 ];
@@ -122,15 +122,15 @@ export function DataFreshnessModal({
         (def.repo && s.repo?.toLowerCase() === def.repo.toLowerCase())
         || s.name.toLowerCase().includes(def.name.split('/')[0].toLowerCase()),
       );
+      const commit = hit?.commit ?? (def.repo === 'SteamDatabase/GameTracking-Dota2'
+        ? (manifest?.upstreamCommit ?? catalog.meta.upstreamCommit) : undefined);
       return {
         name: def.name,
         repo: def.repo,
         license: hit?.license ?? def.license,
-        commit: hit?.commit ?? (def.repo === 'SteamDatabase/GameTracking-Dota2'
-          ? (manifest?.upstreamCommit ?? catalog.meta.upstreamCommit)
-          : undefined),
+        commit,
         note: isEn ? def.noteEn : def.noteZh,
-        url: hit?.url ?? def.url,
+        url: def.repo && commit && /^[0-9a-f]{40}$/i.test(commit) ? def.url + '/tree/' + commit : def.url,
       };
     });
   }, [manifest, catalog.meta.upstreamCommit, isEn]);
@@ -419,7 +419,7 @@ export function DataFreshnessModal({
                 letterSpacing: '0.03em',
               }}
             >
-              {isEn ? 'Sources & licenses' : '数据来源与许可'}
+              {isEn ? 'Sources & rights' : '数据来源与权属'}
             </h3>
             <ul class="mv-freshness-list" style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {sourceRows.map(source => (

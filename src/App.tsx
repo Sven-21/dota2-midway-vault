@@ -1,3 +1,6 @@
+import { version as appVersion } from '../package.json';
+import { PrivacyDetails } from './ui/PrivacyDetails';
+import { defaultAvailable } from './core/heroUnlock';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { decodeShareCode, encodeShareCode } from './core/bitset';
@@ -1191,8 +1194,8 @@ export function App(): JSX.Element {
   const heroProgressPct = heroProgressTotal > 0
     ? Math.round((heroProgressDone / heroProgressTotal) * 100)
     : 0;
-  const isHeroFree = currentHero ? currentHero.unlock === 'free' : false;
-  const isHeroOwned = currentHero ? (isHeroFree || state.ownedHeroes.includes(currentHero.id)) : false;
+  const fixedAvailability = currentHero ? defaultAvailable(currentHero) : false;
+  const isHeroOwned = currentHero ? (fixedAvailability || state.ownedHeroes.includes(currentHero.id)) : false;
   const isHeroN5 = currentHero ? state.n5Heroes.includes(currentHero.id) : false;
 
   const freshnessGameVersion = sourceManifest?.gameVersion || catalog.meta.gameVersion;
@@ -1608,17 +1611,26 @@ export function App(): JSX.Element {
                       style={{ width: `${heroProgressPct}%` }}
                     />
                   </div>
+                  {(currentHero.unlock === 'unlisted' || currentHero.unlock === 'story') && (
+                    <p class="mv-unlock-note">
+                      {currentHero.unlock === 'unlisted'
+                        ? (isEn ? 'No cog price listed. Check in game, then mark ownership here. Only the JSON backup keeps this ownership mark.'
+                          : '活动表未列齿轮价。请按游戏内情况标记拥有，这一项随 JSON 备份保存，不写入对卡码。')
+                        : (isEn ? 'Requires Act II, Chapter 2 and ' + currentHero.unlockCost + ' cogs.'
+                          : '需解锁第二幕第二章，并消耗 ' + currentHero.unlockCost + ' 齿轮。')}
+                    </p>
+                  )}
                   <div class="mv-hero-quick-actions">
                     <button
                       type="button"
                       class={isHeroOwned ? 'mv-hero-quick-btn is-active' : 'mv-hero-quick-btn'}
                       aria-pressed={isHeroOwned}
-                      disabled={isHeroFree}
+                      disabled={fixedAvailability}
                       onClick={() => {
-                        if (!isHeroFree) handleToggleOwned(currentHero.id);
+                        if (!fixedAvailability) handleToggleOwned(currentHero.id);
                       }}
                     >
-                      {t(lang, isHeroFree ? 'hero.freeHero' : (isHeroOwned ? 'hero.owned' : 'hero.markOwned'))}
+                      {t(lang, fixedAvailability ? 'hero.freeHero' : (isHeroOwned ? 'hero.owned' : 'hero.markOwned'))}
                     </button>
                     <button
                       type="button"
@@ -2005,8 +2017,8 @@ export function App(): JSX.Element {
               ? 'Unofficial fan-made non-commercial tool. Game assets belong to Valve Corporation.'
               : '玩家自制非官方非商业工具，游戏素材与数值归 Valve Corporation 所有。'}
           </span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-            <span>{isEn ? 'App v1.4.1' : '应用 v1.4.1'}</span>
+          <span style={{ display: 'inline-flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px' }}>
+            <span>{isEn ? 'App v' : '应用 v'}{appVersion}</span>
             <a style={{ color: 'var(--brass, #c9a45c)' }} href={creditsURL} download={localCredits ? 'midway-credits.txt' : undefined}
               target={localCredits ? undefined : '_blank'} rel="noopener noreferrer">{isEn ? 'Licenses' : '许可与署名'}</a>
             <button
@@ -2026,6 +2038,7 @@ export function App(): JSX.Element {
             </button>
           </span>
         </div>
+        <PrivacyDetails en={isEn} />
       </footer>
 
       {isMobile && (

@@ -6,12 +6,13 @@ Dota 2 and Steam are trademarks of Valve Corporation. This unofficial, non-comme
 
 ## 游戏素材与数据来源
 
-- [Valve Dota 2 Datafeed](https://www.dota2.com/datafeed/) 提供公开中文英雄与物品名称。活动文本、标识与图标中的游戏内容归 Valve 或相应权利人所有。
-- [SteamDatabase/GameTracking-Dota2](https://github.com/SteamDatabase/GameTracking-Dota2/tree/e191b762894441f1742a056d0c7ea36ea74cc3f0) 为游戏文件镜像。查询了活动规则、价格和文本。公开可读不代表另获开源许可。
-- 缩略图以四幅本地图集随图鉴呈现。游戏图像源自 Valve / Steam 图像服务，另有本项目绘制的占位图形。图集、识别模板和生成数据不作为独立的 MIT 素材库授权。
+- Valve Dota 2 Datafeed 的[中文英雄](https://www.dota2.com/datafeed/herolist?language=schinese)与[中文物品](https://www.dota2.com/datafeed/itemlist?language=schinese)接口用于名称核对。活动文本、标识与图标中的游戏内容归 Valve 或相应权利人所有。
+- [SteamDatabase/GameTracking-Dota2](https://github.com/SteamTracking/GameTracking-Dota2/tree/e191b762894441f1742a056d0c7ea36ea74cc3f0) 为社区跟踪的游戏文件镜像。对应客户端构建 7052。活动名单取自 herolist.txt，齿轮与剧情条件取自 blessings.vdata。价格和活动说明来自物品定义、英文资源及项目整理的中译。公开可读不代表另获开源许可。
+- 图像来自 Valve 的 Steam 图像服务（cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react 下的 heroes、abilities、items）。31 位英雄头像和 184 件池内纪念品的地址索引见 [ImBIOS 固定版本](https://github.com/ImBIOS/midway-of-madness/blob/7c33bb55f1b240d4483369d529d63f6377a26ed3/public/data/midway-data.json)。两件池外纪念品、古董及常规装备的映射和替代图形见 scripts/etl/build_sprites.py。图集清单 scripts/etl/sprite_manifest.json 记录 371 个去重来源地址的计数、四张 WebP 图集和 6 枚项目绘制的珐琅图标。
+- 识别模板 data/recognizer_templates.json 从纪念品图集派生，含 186 组 16×16 归一化 RGB 与亮度特征。算法代码和模板数据分开说明权利，模板仍涉及底层图像的权利。Web 使用本地文件，PC 单文件及其 ZIP 内嵌相同目录、图集和模板。项目展示截图也包含游戏内容。
 - [OpenDota](https://www.opendota.com/) 仅在网页版用户主动同步时提供公开战绩。未内置玩家档案、接口密钥或私有数据。
-- [Steam 用户协议 `2.D](https://store.steampowered.com/subscriber_agreement/english/#2) 涉及同人作品使用条件。请自行核对实际用途。此处不主张已取得专项授权。
-- 如有权属或署名问题，请在 [项目仓库](https://github.com/Sven-21/dota2-midway-vault/issues) 提供目标页面、条目与公开出处，请勿附上私人资料。维护者可据此核对、更正或移除材料。
+- [Steam 用户协议第 2.D 节](https://store.steampowered.com/subscriber_agreement/english/#2) 规定部分非商业同人作品的使用条件。公开端点、镜像及社区项目的代码许可不能单独证明本图鉴、图集、模板或离线包已取得专项再分发授权。项目没有为这些游戏内容单独授予 MIT 许可。扩大分发或改变用途前，请核对适用条款，必要时向权利人确认。
+- 如有权属或署名问题，请在 [项目仓库](https://github.com/Sven-21/dota2-midway-vault/issues/new/choose) 提供目标页面、条目与公开出处，请勿附上私人资料。维护者可据此核对、更正或移除材料。
 
 ## 开源组件与社区资料
 

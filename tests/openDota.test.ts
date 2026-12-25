@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { parseDotaAccountId, syncPlayerMidway } from '../src/core/openDota';
+import { clearRecentMatchCache, fetchPlayerSummary, parseDotaAccountId, syncPlayerMidway } from '../src/core/openDota';
 import { catalog, itemMap } from './fixtures';
 
 const startTime = Date.UTC(2026, 11, 25) / 1000;
@@ -20,6 +20,7 @@ const detail = (match: number, accountId: number, winner = true) => ({
 });
 
 afterEach(() => {
+  clearRecentMatchCache();
   vi.useRealTimers();
   vi.unstubAllGlobals();
 });
@@ -36,7 +37,7 @@ it('最多扫描十局、详情并发二、列表缓存，只读取胜局通关�
   let inFlight = 0;
   let peak = 0;
   const fetch = vi.fn(async (url: string, init: RequestInit) => {
-    expect(init).toMatchObject({ method: 'GET', credentials: 'omit' });
+    expect(init).toMatchObject({ method: 'GET', credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
     if (url.endsWith('/players/30')) return profile(30);
     if (url.endsWith('/recentMatches')) return response([
       row(9999, { game_mode: 22 }), row(9998, { lobby_type: 7 }),
@@ -124,4 +125,39 @@ it('6 秒超时返回空增量，详情失败不输出部分收藏', async () =>
   expect(await syncPlayerMidway('35', catalog, itemMap)).toMatchObject({
     status: 'network_error', newClearedHeroes: [], newAntiques: [], lastSuccessAt: null,
   });
+});
+
+it('查询只传账号，确认后才取对局，换人、关闭或到期后不复用列表', async () => {
+  vi.useFakeTimers();
+  const fetch = vi.fn(async (url: string) => url.endsWith('/recentMatches')
+    ? response([]) : profile(Number(url.split('/').at(-1))));
+  vi.stubGlobal('fetch', fetch);
+  const first = await fetchPlayerSummary('41');
+  expect(fetch.mock.calls.map(([url]) => url)).toEqual(['https://api.opendota.com/api/players/41']);
+  const sync = (id = '41') => syncPlayerMidway(id, catalog, itemMap, { profile: first });
+  const listCount = () => fetch.mock.calls.filter(([url]) => url.endsWith('/recentMatches')).length;
+  await sync();
+  await sync();
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(listCount()).toBe(1);
+  vi.advanceTimersByTime(15 * 60_000);
+  await sync();
+  expect(listCount()).toBe(2);
+  clearRecentMatchCache();
+  await sync();
+  expect(listCount()).toBe(3);
+  expect((await sync('42')).profile?.accountId32).toBe('42');
+  await sync();
+  expect(listCount()).toBe(5);
+});
+
+it('只保留 Steam 公开资料路径，不保留图片、查询串或其他站点链接', async () => {
+  const summary = async (url: string) => {
+    vi.stubGlobal('fetch', async () => response({ profile: { account_id: 43, profileurl: url, avatar: 'unused' } }));
+    return fetchPlayerSummary('43');
+  };
+  const main = await summary('https://steamcommunity.com/id/example/?lang=zh#top');
+  expect(main.profileUrl).toBe('https://steamcommunity.com/id/example/');
+  expect(main).not.toHaveProperty('avatarUrl');
+  expect((await summary('https://example.org/id/example')).profileUrl).toBeUndefined();
 });

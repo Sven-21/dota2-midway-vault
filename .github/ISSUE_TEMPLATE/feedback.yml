@@ -1,0 +1,46 @@
+name: 网页问题与攻略纠错
+description: 提供版本、复现步骤或可核对的公开出处。
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容公开可见。请勿附上存档、对卡码、二维码、昵称、好友 ID、群名、邮箱或原始截图。
+        安全问题请走[私密报告](https://github.com/Sven-21/dota2-midway-vault/security/advisories/new)。
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 攻略、数值或来源
+        - 交互、显示或存档
+        - 兼容性或加载
+        - 署名与权属
+        - 改进建议
+    validations:
+      required: true
+  - type: input
+    id: edition
+    attributes:
+      label: 应用版本及使用环境
+      description: 只需要页脚版本、系统和浏览器大版本，或注明 PC 离线版。
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: 发生了什么，期望是什么
+      description: 写明英雄、物品或页面入口。能用虚构收藏复现时，请列出步骤。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 可选的公开来源
+      description: 攻略纠错可提供客户端构建号、活动文本或公开资料位置。请勿提供含个人信息的链接。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 内容可以公开，已移除账号、存档和私人资料。
+          required: true

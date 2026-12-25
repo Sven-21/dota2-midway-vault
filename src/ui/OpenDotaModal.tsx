@@ -2,7 +2,7 @@ import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { getSpriteStyle } from '../core/catalog';
 import { pickName } from '../core/i18n';
-import { fetchPlayerSummary, parseDotaAccountId, syncPlayerMidway } from '../core/openDota';
+import { clearRecentMatchCache, fetchPlayerSummary, parseDotaAccountId, syncPlayerMidway } from '../core/openDota';
 import type {
   BatchSavePatch,
   CatalogLite,
@@ -144,6 +144,15 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
     if (!open) {
       abortRef.current?.abort();
       abortRef.current = null;
+      clearRecentMatchCache();
+      setProfile(null);
+      setAccountInput('');
+      setSyncResult(null);
+      setProgress(null);
+      setCommitReceipt(null);
+      setCommitError(null);
+      setInputError(null);
+      setStep('input');
       setLookingUp(false);
       setCommitting(false);
       setRetryCountdown(0);
@@ -152,6 +161,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
     return () => {
       abortRef.current?.abort();
       abortRef.current = null;
+      clearRecentMatchCache();
     };
   }, [open]);
 
@@ -218,6 +228,9 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
   const resetToInput = () => {
     abortRef.current?.abort();
     abortRef.current = null;
+    clearRecentMatchCache();
+    setProfile(null);
+    setAccountInput('');
     setLookingUp(false);
     setProgress(null);
     setRetryCountdown(0);
@@ -311,6 +324,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
 
     try {
       const result = await syncPlayerMidway(profile.accountId32, catalog, itemIdMap, {
+        profile,
         signal: controller.signal,
         onProgress: p => {
           setProgress(p);
@@ -360,9 +374,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
     const patch: BatchSavePatch = {};
     if (selectedCleared.length) patch.clearedHeroes = selectedCleared;
     if (selectedAntiques.length) patch.antiques = selectedAntiques;
-    const label = isEn
-      ? `OpenDota Sync (${profile?.nickname ?? profile?.accountId32 ?? ''})`
-      : `OpenDota 同步（${profile?.nickname ?? profile?.accountId32 ?? ''}）`;
+    const label = isEn ? 'OpenDota Sync' : 'OpenDota 同步';
 
     try {
       const receipt = await onCommitSync(patch, label);
@@ -458,6 +470,11 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
         <div class="mv-modal-body mv-opendota-body">
           {step === 'input' && (
             <form class="mv-opendota-form" onSubmit={handleLookup}>
+              <p id="mv-query-notice" class="mv-query-notice">
+                {isEn
+                  ? 'Find Player sends your account ID to OpenDota. It can see your IP address. We only request public matches after you confirm. You can always record progress by hand.'
+                  : '点「查询玩家」会把好友 ID 发给 OpenDota，对方也能看到你的 IP。确认后才查公开对局。你也可以跳过，手动记录。'}
+              </p>
               <label class="mv-opendota-label" for="mv-opendota-id-input">
                 {isEn ? 'Dota 2 Friend ID or SteamID64' : 'Dota 2 好友 ID 或 SteamID64'}
               </label>
@@ -465,6 +482,9 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                 <input
                   ref={inputRef}
                   id="mv-opendota-id-input"
+                  aria-describedby="mv-query-notice"
+                  autoComplete="off"
+                  spellcheck={false}
                   class="mv-opendota-input"
                   type="text"
                   inputMode="numeric"
@@ -496,8 +516,8 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                   </li>
                   <li>
                     {isEn
-                      ? <><strong>Never reads teammate items:</strong> Only inspects your own final 6 slots for known antique IDs.</>
-                      : <><strong>绝不读取队友装备</strong>：仅提取你本人终局 6 格栏位中已确认的数字古董 ID。</>}
+                      ? <>Public responses may include all players. <strong>Only your own final six slots</strong> are used to identify antiques.</>
+                      : <>公开对局可能包含全队数据。<strong>只提取你本人终局 6 格中的古董</strong>，队友装备不会写入。</>}
                   </li>
                 </ul>
               </div>
@@ -665,7 +685,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                 <p class="mv-opendota-section-note">
                   {isEn
                     ? 'Only antiques found in your own final 6 inventory slots (teammate items ignored):'
-                    : '仅统计你本人终局栏位出现过的古董（含最近对局日期，不读取队友装备）：'}
+                    : '仅统计你本人终局栏位出现过的古董（含最近对局日期，不计队友装备）：'}
                 </p>
                 {syncResult.newAntiques.length === 0 ? (
                   <div class="mv-opendota-empty">{isEn ? 'No antiques found in recent final slots.' : '近期终局栏位未检测到古董。'}</div>

@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import preact from '@preact/preset-vite';
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
-import { licenseText, relativeFiles, REQUIRED_DATA } from './vite.config';
+import { licenseText } from './vite.config';
+import { assertPublicInputs, REQUIRED_DATA, SPRITE_FILES } from './scripts/releaseInputs';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const OUTPUT = 'dota2-midway-vault-offline.html';
@@ -20,6 +20,7 @@ function oneHtml(): Plugin {
     name: 'midway-singlefile-html',
     apply: 'build',
     enforce: 'post',
+    buildStart() { assertPublicInputs(ROOT); },
     generateBundle: {
       order: 'post',
       handler(_options, bundle) {
@@ -27,11 +28,9 @@ function oneHtml(): Plugin {
         if (!html || html.type !== 'asset') throw new Error('缺少离线版 HTML 入口');
         let main = typeof html.source === 'string' ? html.source : new TextDecoder().decode(html.source);
         const dataDirectory = resolve(ROOT, 'data');
-        const dataFiles = relativeFiles(dataDirectory).filter(path => path.endsWith('.json'));
-        for (const file of REQUIRED_DATA) if (!dataFiles.includes(file)) this.error('离线版缺少 data/' + file);
         const data: Record<string, unknown> = {};
         const dataGzip: Record<string, string> = {};
-        for (const file of dataFiles) {
+        for (const file of REQUIRED_DATA) {
           const parsed = JSON.parse(readFileSync(resolve(dataDirectory, file), 'utf8')) as unknown;
           if (GZIP_INLINE_FILES.has(file)) {
             dataGzip[file] = gzipSync(Buffer.from(JSON.stringify(parsed), 'utf8'), { level: 9 }).toString('base64');
@@ -44,8 +43,7 @@ function oneHtml(): Plugin {
         const media: string[] = [];
         const indices = new Map<string, number>();
         const paths: string[] = [];
-        for (const file of relativeFiles(sprites)) {
-          if (!/\.(webp|svg)$/i.test(file)) continue;
+        for (const file of SPRITE_FILES) {
           const bytes = readFileSync(resolve(sprites, file));
           const hash = createHash('sha256').update(bytes).digest('hex');
           let index = indices.get(hash);
@@ -110,7 +108,8 @@ export default defineConfig({
       { find: /^(?:\.{1,2}\/)+(?:core\/)?openDota(?:\.ts)?$/, replacement: resolve(ROOT, 'src/core/openDota.single.ts') },
     ],
   },
-  plugins: [preact(), oneHtml()],
+  esbuild: { jsx: 'automatic', jsxImportSource: 'preact' },
+  plugins: [oneHtml()],
   build: {
     outDir: 'dist-single',
     target: 'es2022',

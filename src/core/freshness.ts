@@ -223,8 +223,9 @@ async function checkSingleRepo(
 
   const { signal, cleanup } = createTimedSignal(parentSignal);
   try {
-    const response = await fetch(`https://api.github.com/repos/${entry.repo}/commits?per_page=1`, {
-      credentials: 'omit',
+    const repo = entry.repo === 'SteamDatabase/GameTracking-Dota2' ? 'SteamTracking/GameTracking-Dota2' : entry.repo;
+    const response = await fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`, {
+      credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
       headers: { Accept: 'application/vnd.github+json' },
       signal,
     });

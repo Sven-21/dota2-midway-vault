@@ -7,7 +7,7 @@ on:
       github_pages:
         description: "发布或恢复 GitHub Pages / Publish the website"
         type: boolean
-        default: true
+        default: false
       publish_offline:
         description: "仅新版本勾选 / Create a new offline Release from package.json"
         type: boolean
@@ -39,7 +39,8 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: npm ci --no-audit --no-fund
+      - run: python3 -B scripts/check_public.py
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run typecheck
       - run: npm test
       - run: python3 -B scripts/etl/validate_data.py
@@ -62,7 +63,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: offline
-          path: dist-single/
+          path: |
+            dist-single/dota2-midway-vault-offline.html
+            dist-single/dota2-midway-vault-offline.zip
+            dist-single/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 1
       - if: inputs.cloudflare_pages
@@ -109,7 +113,7 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "迷乱奇境 · 奇珍藏馆 $TAG" \
-            --notes "解压 ZIP 后用桌面浏览器打开 HTML。替换旧版前请到存档页下载 JSON。下载文件可对照 SHA256SUMS.txt 校验。详见仓库 CHANGELOG.md。" \
+            --notes "解压 ZIP 后用桌面浏览器打开 HTML。替换旧版前请到存档页下载 JSON，备份请勿公开。可对照 SHA256SUMS.txt 校验。玩家自制的非商业攻略工具，游戏素材保留原权属。详见 [更新记录](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/CHANGELOG.md) 和 [来源说明](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/THIRD_PARTY_NOTICES.md)。" \
             dota2-midway-vault-offline.html dota2-midway-vault-offline.zip SHA256SUMS.txt
 
   cloudflare-pages:

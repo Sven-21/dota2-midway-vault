@@ -1,3 +1,4 @@
+import { defaultAvailable } from './heroUnlock';
 import type { BitsetOrder, CatalogLite, DeckCollections, DeckComparison, DecodedDeck, SaveState } from '../types/schema';
 
 const groups = [
@@ -116,7 +117,7 @@ export function compareDecks(mine: SaveState, theirs: DecodedDeck, catalog: Cata
   const souvenirs = new Set(bothMissing.souvenirs);
   const usable = new Set([...mine.ownedHeroes, ...theirs.ownedHeroes]);
   const topCoopHeroes = catalog.heroes
-    .filter(hero => hero.unlock === 'free' || usable.has(hero.id))
+    .filter(hero => defaultAvailable(hero) || usable.has(hero.id))
     .map(hero => {
       const missingAntiques = [...new Set(hero.antiques)].filter(id => antiques.has(id));
       const missingSouvenirs = [...new Set([...hero.mainSouvenirs, ...hero.flexSouvenirs])]

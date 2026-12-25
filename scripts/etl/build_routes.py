@@ -802,7 +802,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                     _s("item_starforge", "大后期输出上限", "Ultra-late scaling"),
                 ],
                 [
-                    ("dezun_charm", "death_ward", "德尊护符强化巫毒棒清场", "Dezun amps Death Ward bursts"),
+                    ("dezun_charm", "death_ward", "暗影波套物理盾，死亡守卫清场", "Shield allies with Shadow Wave while Death Ward attacks"),
                     ("hexbloom_orchid", "overload", "咒术兰华高频触发闪电", "Hexbloom chains Overload arcs"),
                 ],
             ),
@@ -843,7 +843,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
             _hint("nothl_sigil", "bad_juju_cdr_healer", "核心虚无徽记配法术棱镜和玲珑心，薄葬几乎不断档。", "Stack Spell Prism + Octarine around Nothl Sigil for nonstop saves.", ["item_dc_spell_prism", "item_wand_of_the_brine"], ["item_guardian_greaves", "item_octarine_core"]),
             _hint("tether", "bad_juju_cdr_healer", "拿到基本法则之线，全队治疗直接翻倍，走辅助流稳通。", "Tether doubles your squad healing ceiling in high diff.", ["item_dc_spell_prism", "item_dc_telescope"], ["item_guardian_greaves", "item_caduceus"]),
             _hint("death_ward", "dezun_ward_dps", "巫毒法杖配合暗牧减甲，转德尊法爆流清怪极快。", "Pivot to Dezun Ward DPS to pair armor shred with Death Ward.", ["item_dc_timeless_relic", "item_necronomicon_4"], ["item_octarine_core", "item_ultimate_scepter"]),
-            _hint("dezun_charm", "dezun_ward_dps", "德尊护符强化主动输出技能，补神杖与魔晶控场。", "Add Aghs & Shard to turn Dezun Charm into a raid carry.", ["item_dc_timeless_relic", "item_dc_trident"], ["item_ultimate_scepter", "item_aghanims_shard"]),
+            _hint("dezun_charm", "dezun_ward_dps", "德尊护符让暗影波给友军加物理护盾。神杖让暗影波还能弹向敌人并触发攻击。", "Dezun Charm adds a physical barrier to Shadow Wave heals. Scepter adds enemy bounces and attacks.", ["item_dc_timeless_relic", "item_dc_trident"], ["item_ultimate_scepter", "item_aghanims_shard"]),
         ],
     },
     "gyrocopter": {
@@ -1420,10 +1420,10 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                 "fleet_boat_caster",
                 "幽灵船潮汐法爆流",
                 "Ghost Fleet Caster",
-                "靠小船、永恒遗物与神杖狂甩幽灵船与水柱，打造不死朗姆酒团控阵。",
-                "Flood arenas with Tiny Boat, Aghs Torrent Storm, and permanent Rum mitigation.",
-                ["全屏潮汐", "减伤团队", "高容错"],
-                ["Torrent Storm", "Rum Tank", "Forgiving"],
+                "拿到小船后，洪流会带出小型幽灵船。瞄准怪群的行进路线，让水柱和船一起命中。",
+                "Tiny Boat sends a miniature Ghostship to each Torrent. Lead the pack so both hit together.",
+                ["洪流联动", "团队减伤", "高容错"],
+                ["Torrent Combo", "Team Rum", "Forgiving"],
                 "稳健通关", "Safe Clear",
                 ["tiny_boat", "sea_legs", "veil_of_avernus", "counter_helix"],
                 [
@@ -1432,13 +1432,13 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                     _s("item_vanguard", "搭配朗姆酒肉度", "Rum mitigation base"),
                 ],
                 [
-                    _a("item_dc_spell_prism", "无缝洪流幽灵船", "CDR spell storm"),
+                    _a("item_dc_spell_prism", "缩短洪流与船的冷却", "CDR spell storm"),
                     _a("item_dc_timeless_relic", "控制时长+法强", "Stun & spell amp"),
                     _a("item_dc_giants_ring", "贴脸力量烫伤", "STR burn aura"),
                 ],
                 [
-                    _s("item_ultimate_scepter", "洪流风暴质变", "Core Aghs storm"),
-                    _s("item_octarine_core", "双船连发永动", "Max ship uptime"),
+                    _s("item_ultimate_scepter", "留意幽灵船炮击词缀", "Look for Ghostship cannon upgrades"),
+                    _s("item_octarine_core", "提高幽灵船施放频率", "Max ship uptime"),
                     _s("item_shivas_guard", "高甲减速聚怪", "Armor + AoE slow"),
                     _s("item_overwhelming_blink", "跳水船开团", "Explosive engage"),
                     _s("item_aghanims_shard", "巨浪推怪控场", "Tidal Wave value"),
@@ -1483,7 +1483,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
         ],
         "hints": [
             _hint("claddish_cutlass", "tidebringer_crit_cleave", "铁帆弯刀直接走水刀暴击流，狂战斧+大炮一刀清波。", "Claddish Cutlass spikes Tidebringer; rush BFury & Daedalus.", ["item_dc_penta_edged_sword", "item_dc_paladin_sword"], ["item_bfury", "item_greater_crit"]),
-            _hint("tiny_boat", "fleet_boat_caster", "小船走洪流幽灵船法爆流，神杖配法术棱镜满屏水柱。", "Pair Tiny Boat with Aghs Torrent Storm & Spell Prism.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_ultimate_scepter", "item_octarine_core"]),
+            _hint("tiny_boat", "fleet_boat_caster", "小船让洪流额外派出小型幽灵船。优先法术棱镜，神杖可留意额外舰船和炮击词缀。", "Tiny Boat adds a miniature Ghostship to Torrent. Try Spell Prism and look for extra ships or cannon volleys in Scepter upgrades.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_ultimate_scepter", "item_octarine_core"]),
             _hint("bristleback", "tidebringer_crit_cleave", "T0 刺背背甲搭朗姆酒减伤，前排又肉又能挥水刀。", "T0 Bristleback + Rum makes Kunkka an unkillable cleaver.", ["item_dc_havoc_hammer", "item_dc_paladin_sword"], ["item_assault", "item_satanic"]),
             _hint("proximity_mine", "mine_rum_bruiser", "爆炸靴配合盛势闪光跳入人群，一轮爆发清场。", "Blink into waves with Proximity Mines and Shiva's Guard.", ["item_dc_minotaur_horn", "item_dc_giants_ring"], ["item_overwhelming_blink", "item_shivas_guard"]),
         ],
@@ -1761,7 +1761,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                     _s("item_crellas_crozier", "法伤极致放大", "Core spell amp"),
                     _s("item_bloodstone", "站场法术吸血", "Wave sustain"),
                     _s("item_yasha_and_kaya", "移速法强兼顾", "Tempo caster"),
-                    _s("item_ultimate_scepter", "飞升神杖质变", "Aghs flight nuke"),
+                    _s("item_ultimate_scepter", "留意焰衣强化", "Look for Flame Cloak upgrades"),
                 ],
                 [
                     ("deploy_turrets", "arcane_bolt", "信标炮台配高频天裔刷满炽魂", "Turrets + bolts keep Fiery Soul maxed"),
@@ -1805,7 +1805,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
             _hint("deploy_turrets", "laguna_spell_storm", "T0 基恩信标让火女清波如割草，补法术棱镜加速铺台。", "T0 Beacons melt waves; rush Spell Prism & Octarine.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_octarine_core", "item_crellas_crozier"]),
             _hint("side_gunner", "fiery_soul_machinegun", "侧翼机枪完美吃炽魂超高攻速，直奔弩炮与大炮！", "Side Gunner loves Fiery Soul; grab Ballista & Daedalus.", ["item_dc_ballista", "item_dc_vindicators_axe"], ["item_greater_crit", "item_mjollnir"]),
             _hint("eldwurms_heart", "fiery_soul_machinegun", "斯莱瑞克之心大幅抬高火女上限，走机枪物理流最稳。", "Build Mjollnir & Satanic around Eldwurm's Heart DPS.", ["item_dc_ballista", "item_dc_apex"], ["item_mjollnir", "item_satanic"]),
-            _hint("arcane_bolt", "laguna_spell_storm", "天裔之杖走绝刃法爆流，补神杖飞越地形无伤轰炸。", "Go Khanda + Aghs to fly and spam Laguna/Bolt combos.", ["item_dc_khanda", "item_dc_spell_prism"], ["item_ultimate_scepter", "item_crellas_crozier"]),
+            _hint("arcane_bolt", "laguna_spell_storm", "天裔之杖定时向最近的敌人发射奥术箭。走绝刃法爆流时，可留意神杖的焰衣法术增强词缀。", "Arcane Bolt fires at the nearest enemy. Try Khanda and look for the Flame Cloak spell amplification upgrade.", ["item_dc_khanda", "item_dc_spell_prism"], ["item_ultimate_scepter", "item_crellas_crozier"]),
         ],
     },
     "marci": {
@@ -2006,7 +2006,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                     _s("item_shivas_guard", "群体减速保队", "AoE slow peel"),
                     _s("item_wind_waker", "危急吹风拉扯", "Clutch save tool"),
                     _s("item_ultimate_scepter", "神杖前排阵地", "Phalanx control"),
-                    _s("item_aghanims_shard", "双矛穿刺控场", "Double spear value"),
+                    _s("item_aghanims_shard", "长矛穿刺多名队长", "Skewer multiple captains"),
                     _s("item_ristuls_devotion", "团队减伤光环", "Raid durability"),
                 ],
                 [
@@ -2017,9 +2017,9 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
         ],
         "hints": [
             _hint("bristleback", "rebuke_boomstick_arena", "T0 刺背背甲+正面举盾=360° 不死战神！直奔骑士剑。", "T0 Bristleback + Bulwark = 360° unkillable tank.", ["item_dc_paladin_sword", "item_dc_arcanists_armor"], ["item_shivas_guard", "item_assault"]),
-            _hint("total_rebuke", "rebuke_boomstick_arena", "全面谴戒核心输出，优先浩劫巨锤和魔晶双矛。", "Maximize Rebuke uptime with Havoc Hammer & Shard.", ["item_dc_havoc_hammer", "item_dc_paladin_sword"], ["item_overwhelming_blink", "item_assault"]),
+            _hint("total_rebuke", "rebuke_boomstick_arena", "全面谴戒让神之惩戒前后横扫。补浩劫巨锤，魔晶长矛可串起多名队长。", "Total Rebuke strikes both ways. Add Havoc Hammer and use Shard to skewer multiple captains.", ["item_dc_havoc_hammer", "item_dc_paladin_sword"], ["item_overwhelming_blink", "item_assault"]),
             _hint("boomstick", "boomstick_penta_dps", "拿到猎枪偏物理五锋剑出装，盾击打精英又痛又稳。", "Go Boomstick Penta DPS to make Rebuke shred packs.", ["item_dc_penta_edged_sword", "item_dc_apex"], ["item_harpoon", "item_assault"]),
-            _hint("shadow_wave", "spear_shadow_control", "暗影波走减 CD 控场流，补法术棱镜+魔晶双矛。", "Rush Spell Prism & Shard to chain stuns and heals.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_shivas_guard", "item_ultimate_scepter"]),
+            _hint("shadow_wave", "spear_shadow_control", "暗影波负责受击回复，法术棱镜缩短冷却。魔晶让长矛沿途留下减速火径。", "Rush Spell Prism & Shard to chain stuns and heals.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_shivas_guard", "item_ultimate_scepter"]),
         ],
     },
     "mirana": {
@@ -2061,8 +2061,8 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                 "arrow_starcaller_snipe",
                 "月光箭雨法爆流",
                 "Moonlit Arrow Caster",
-                "唤星者之视+月光箭羽+旭日箭袋，用神杖和法术棱镜连发月箭与星落。",
-                "Spell-heavy Mirana firing boosted arrows and Starstorms via Spell Prism & Aghs.",
+                "用月神之箭控制目标，找安全的位置引导群星风暴。法术棱镜能缩短施法间隔。",
+                "Set up with Sacred Arrow and find a safe spot to channel Starstorm. Spell Prism helps with cooldowns.",
                 ["超远箭雨", "法术爆发", "高难推荐"],
                 ["Arrow Volley", "Spell Burst", "High Diff"],
                 "高难推荐", "High Diff",
@@ -2125,7 +2125,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
         "hints": [
             _hint("moon_glaive", "moon_glaive_starfall", "T0 银夜战刃让白虎一跃成为清波怪物，优先弩炮与大炮。", "T0 Moon Glaive turns Mirana into a clear god; rush Daedalus.", ["item_dc_ballista", "item_dc_vindicators_axe"], ["item_greater_crit", "item_mjollnir"]),
             _hint("side_gunner", "moon_glaive_starfall", "侧翼机枪配加特林核心与跳跃攻速，输出直线爆炸。", "Pair Side Gunner with Gatling Core and Leap IAS.", ["item_dc_ballista", "item_dc_apex"], ["item_mjollnir", "item_satanic"]),
-            _hint("starcallers_sight", "arrow_starcaller_snipe", "唤星者之视必走神杖箭雨流，配法术棱镜+永恒遗物。", "Build Aghs + Spell Prism around Starcaller's Sight.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_ultimate_scepter", "item_octarine_core"]),
+            _hint("starcallers_sight", "arrow_starcaller_snipe", "唤星者之视将群星风暴改为持续施法。先稳住怪群再引导，可搭配法术棱镜和永恒遗物。", "Starcaller's Sight turns Starstorm into a channel. Control the pack first, then try Spell Prism and Timeless Relic.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_ultimate_scepter", "item_octarine_core"]),
             _hint("eldwurms_heart", "moon_glaive_starfall", "龙心配三叉戟与怪蛇之息，高难 Boss 掉血如流水。", "Combine Eldwurm's Heart with Hydra's Breath for boss melts.", ["item_dc_trident", "item_dc_ballista"], ["item_hydras_breath", "item_greater_crit"]),
         ],
     },
@@ -2232,7 +2232,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
         "hints": [
             _hint("moon_glaive", "gunslinger_glaive_storm", "T0 银夜战刃配女枪双枪直接封神，直奔雷锤+弩炮！", "T0 Moon Glaive breaks Muerta! Rush Mjollnir & Ballista.", ["item_dc_ballista", "item_dc_vindicators_axe"], ["item_mjollnir", "item_greater_crit"]),
             _hint("side_gunner", "gunslinger_glaive_storm", "侧翼机枪与大招魔法普攻绝配，补圣斧破魔抗。", "Pair Side Gunner with Parasma/Devastator to melt elites.", ["item_dc_ballista", "item_dc_apex"], ["item_devastator", "item_mjollnir"]),
-            _hint("revenant_charm", "pierce_veil_caster", "亡魂护符走越界法爆流，血精石配魔晶大招吸血拉满。", "Go Pierce the Veil Caster with Bloodstone & Shard.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_bloodstone", "item_crellas_crozier"]),
+            _hint("revenant_charm", "pierce_veil_caster", "亡魂护符让唤魂追击、沉默并减速敌人。可选血精石续航，魔晶则留意灵体散弹的击退与冷却词缀。", "Revenant Charm makes spirits chase, silence and slow. Try Bloodstone for sustain and check Shard options for knockback or cooldown.", ["item_dc_spell_prism", "item_dc_timeless_relic"], ["item_bloodstone", "item_crellas_crozier"]),
             _hint("frostbite_skull", "calling_frost_control", "霜燃颅骨配合双枪打控制，补亲王短刀高频变羊。", "Use Prince's Knife with dual shots for nonstop hexes.", ["item_dc_princes_knife", "item_wand_of_the_brine"], ["item_wind_waker", "item_swift_blink"]),
         ],
     },
@@ -2645,7 +2645,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
                     _a("item_dc_spell_prism", "高频暗杀循环", "Lower ult cooldown"),
                 ],
                 [
-                    _s("item_ultimate_scepter", "瞬发晕眩暗杀", "Instant stun ult"),
+                    _s("item_ultimate_scepter", "暗杀出手更快并眩晕", "Faster shots with a stun"),
                     _s("item_kaya_and_sange", "法强生存兼顾", "Caster durability"),
                     _s("item_greater_crit", "暗杀联动暴击", "Crit ult scaling"),
                     _s("item_wind_waker", "保命防切吹风", "Clutch save"),
@@ -2661,7 +2661,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
             _hint("moon_glaive", "glaive_gatling_turret", "T0 银夜战刃配火枪全游最强清屏之一，必拿弩炮+大炮！", "T0 Moon Glaive makes Sniper unstoppable; rush Ballista!", ["item_dc_ballista", "item_dc_vindicators_axe"], ["item_greater_crit", "item_mjollnir"]),
             _hint("gatling_core", "glaive_gatling_turret", "加特林核心配雷神之锤攻速拉满，怪根本近不了身。", "Gatling Core + Mjollnir shred packs off-screen.", ["item_dc_ballista", "item_dc_apex"], ["item_mjollnir", "item_satanic"]),
             _hint("side_gunner", "glaive_gatling_turret", "侧翼机枪与超远射程绝配，补飓风长戟稳保生存。", "Layer Side Gunner with Hurricane Pike & Daedalus.", ["item_dc_ballista", "item_dc_vindicators_axe"], ["item_hurricane_pike", "item_greater_crit"]),
-            _hint("training_scope", "assassinate_khanda_snipe", "训练瞄准镜可走绝刃神杖暗杀流，点杀精英稳准狠。", "Pivot to Khanda + Aghs for instant stun snipes.", ["item_dc_khanda", "item_dc_telescope"], ["item_ultimate_scepter", "item_greater_crit"]),
+            _hint("training_scope", "assassinate_khanda_snipe", "训练瞄准镜使暗杀能穿透目标。补绝刃与神杖，瞄准更快并能眩晕目标。", "Training Scope lets Assassinate pierce its target. Try Khanda and Scepter for a faster shot that stuns.", ["item_dc_khanda", "item_dc_telescope"], ["item_ultimate_scepter", "item_greater_crit"]),
         ],
     },
     "spirit_breaker": {
@@ -3086,7 +3086,7 @@ HERO_ROUTE_SPECS: dict[str, dict[str, Any]] = {
         ],
         "hints": [
             _hint("rampage_paws", "swipe_crit_shred", "横行之爪让拍拍变身 Boss 绞肉机，必配狂战斧补清波。", "Rampage Paws melt bosses; add BFury for wave clear.", ["item_dc_paladin_sword", "item_dc_vindicators_axe"], ["item_bfury", "item_greater_crit"]),
-            _hint("counter_helix", "enrage_thorns_tank", "反螺旋救活拍拍清波痛点，走巨人之戒+神杖肉熊流。", "Counter Helix fixes wave clear; rush Aghs & Giant's Ring.", ["item_dc_giants_ring", "item_dc_spell_prism"], ["item_ultimate_scepter", "item_aghanims_shard"]),
+            _hint("counter_helix", "enrage_thorns_tank", "反击螺旋补范围伤害，可搭配巨人之戒走前排。神杖效果以当局说明为准。", "Counter Helix adds wave clear. Try Giant's Ring for a frontline build and check the in-game Scepter description.", ["item_dc_giants_ring", "item_dc_spell_prism"], ["item_ultimate_scepter", "item_aghanims_shard"]),
             _hint("juxtapose", "illusion_lightning_swarm", "幻象长矛配合雷神之锤+银月，清波打 Boss 双兼顾。", "Pivot to Juxtapose Lightning with Mjollnir & Moon Shard.", ["item_dc_elven_tunic", "item_dc_vindicators_axe"], ["item_mjollnir", "item_moon_shard"]),
             _hint("jaw_of_the_vile", "swipe_crit_shred", "邪恶之颚配合超速怒意瞬间破甲，补撒旦+大炮稳通。", "Max shred at attack-speed cap with Satanic & Daedalus.", ["item_dc_paladin_sword", "item_dc_penta_edged_sword"], ["item_satanic", "item_greater_crit"]),
         ],

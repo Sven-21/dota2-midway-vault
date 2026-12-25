@@ -1,0 +1,69 @@
+{
+  "data": {
+    "aliases.json": [
+      "version",
+      "heroes",
+      "antiques",
+      "souvenirs",
+      "effects"
+    ],
+    "catalog-full.json": [
+      "catalogVersion",
+      "heroDetails",
+      "antiqueDetails",
+      "souvenirDetails",
+      "items",
+      "components"
+    ],
+    "catalog-lite.json": [
+      "meta",
+      "bitsetOrder",
+      "sheets",
+      "heroes",
+      "antiques",
+      "souvenirs"
+    ],
+    "item_id_map.json": [
+      "version",
+      "upstreamCommit",
+      "byNumericId"
+    ],
+    "recognizer_templates.json": [
+      "version",
+      "templateSize",
+      "entries"
+    ],
+    "source_manifest.json": [
+      "catalogVersion",
+      "dataUpdated",
+      "gameVersion",
+      "sources",
+      "antiquePriceCorrections",
+      "qualityReceipts"
+    ]
+  },
+  "public": [
+    "icons/vault-180.png",
+    "icons/vault-192.png",
+    "icons/vault-512.png",
+    "icons/vault.svg",
+    "manifest.webmanifest",
+    "sprites/antiques.webp",
+    "sprites/heroes.webp",
+    "sprites/items.webp",
+    "sprites/souvenirs.webp",
+    "sw.js"
+  ],
+  "reviewedImages": {
+    "docs/screenshots/desktop.jpg": "0ba5e9d11bb693d850a77d011d189963d37c29ca23f7909c6257e84ce8142d9a",
+    "docs/screenshots/overlay.jpg": "9ce66093f28ad23745351cff88b050156d8929d10078ae2130ce80549560eb13",
+    "docs/screenshots/phone.jpg": "ad1822d44c57e932e8b768c4dde0eb386c7ef31ec66c4828d448d9ddaccdbd1b",
+    "public/icons/vault-180.png": "8661a43186001fb5fa60deafb2eb88d61ed5588493b5e05557cc9dec255a0e67",
+    "public/icons/vault-192.png": "bd702a5ba4bd1ff3361137be0dc68a781144c12615a084097a2c77022178c952",
+    "public/icons/vault-512.png": "e6e63f70e2e474758b0bebe339fb5fba772c0136f2a21c553dc7795a625ab922",
+    "public/icons/vault.svg": "c000a08f8b5d1548096fa7640a76241a81bc8f46379aea5286212ade2534f72e"
+  },
+  "probe": [
+    "index.html"
+  ]
+}

@@ -142,6 +142,39 @@ def main() -> int:
     for iid, it in full["items"].items():
         check_rect(it["sprite"], sheets, f"item:{iid}", errs)
 
+    # Check the released catalog itself. This guard also runs in CI without a raw game cache.
+    version = json.loads((ROOT / "package.json").read_text())["version"]
+    observed = {full.get("catalogVersion"), lite["meta"].get("catalogVersion"), manifest.get("catalogVersion")}
+    if len(observed) != 1 or not (manifest.get("catalogVersion") or "").endswith("-v" + version):
+        errs.append("Catalog and package versions must move together")
+    price_table = {h["id"] for h in lite["heroes"] if h.get("unlockCost") == 100}
+    if price_table != set(bo["paidHeroes"]):
+        errs.append("Review priced heroes and the frozen v1 layout before migrating any slots")
+    if any((h["unlock"] in ("story", "cogs")) != (h["id"] in price_table) for h in lite["heroes"]):
+        errs.append("Hero prices and unlock labels disagree")
+    pools = {h["id"]: set(h["mainSouvenirs"]) | set(h["flexSouvenirs"]) for h in lite["heroes"]}
+    if set(full["heroDetails"]) != pools.keys():
+        errs.append("Hero detail IDs differ from the lite directory")
+    for hid, detail in full["heroDetails"].items():
+        pool = pools.get(hid, set())
+        routes = detail.get("buildRoutes", [])
+        links = [*detail["coreAugments"], *(aug for route in routes for aug in route["augmentPriority"])]
+        for link in links:
+            sid = link["souvenirId"]
+            refs = full["souvenirDetails"].get(sid, {}).get("augments", [])
+            if sid not in pool or not any(all(link.get(key) == row.get(key)
+                                              for key in ("name", "nameEn", "desc", "descEn")) for row in refs):
+                errs.append(f"Unverified souvenir affix for {hid}: {sid}")
+        used = {rec["id"] for rec in detail["recommendedSouvenirs"]} | set(detail.get("souvenirHints", {}))
+        for route in routes:
+            used.update(route["keySouvenirs"])
+            used.update(s for combo in route.get("bestCombos", []) for s in combo["pair"])
+        if not used.issubset(pool):
+            errs.append(f"Out-of-pool souvenir recommendation for {hid}")
+    for sid, item in full["souvenirDetails"].items():
+        if "AbilityCooldown" in item["summaryEn"] or any("AbilityCooldown" in p for p in item["descBlocksEn"]):
+            errs.append(f"Unresolved cooldown in {sid}")
+
     # 5. Six P0 antique prices check
     ant_by_id = {a["id"]: a for a in lite["antiques"]}
     for aid, (want_tot, want_scr) in EXPECTED_ANTIQUE_COSTS.items():
@@ -343,7 +376,7 @@ def main() -> int:
             errs.append(f"Forbidden domain miluantujian.com found in {p.name}")
 
     # Print summary report
-    print("=== DOTA 2 MIDWAY VAULT v1.4.1 VALIDATION ===")
+    print(f"=== DOTA 2 MIDWAY VAULT v{version} VALIDATION ===")
     print(f"catalog-lite.json:   {len(lite_raw):>7} B raw | {len(lite_gz):>6} B ({len(lite_gz)/1024:.2f} KiB) gzip  [limit <= 35.00 KiB]")
     print(f"catalog-full.json:   {(DATA_DIR/'catalog-full.json').stat().st_size:>7} B raw")
     print(f"aliases.json:        {(DATA_DIR/'aliases.json').stat().st_size:>7} B raw")
@@ -369,7 +402,7 @@ def main() -> int:
             print("  FAIL:", e)
         return 1
 
-    print("\nALL v1.4.1 DATA & ASSET CHECKS PASSED ✓")
+    print(f"\nALL v{version} DATA & ASSET CHECKS PASSED ✓")
     return 0
 
 

@@ -1,14 +1,16 @@
 {
-  "catalogVersion": "2026.12.25-v1.4.1",
-  "dataUpdated": "2026-12-25",
+  "catalogVersion": "2026.12.26-v1.4.2",
+  "dataUpdated": "2026-12-26",
   "gameVersion": "7052",
   "sources": [
     {
       "name": "SteamDatabase/GameTracking-Dota2",
       "commitSha": "e191b762894441f1742a056d0c7ea36ea74cc3f0",
-      "license": "Valve Game Files (public tracking mirror)",
+      "notes": "Tracked game files. Valve content retains its original rights. Hero costs and story gates are from m_vecHeroUnlocks.",
       "files": [
         "game/dota/steam.inf",
+        "game/dota_addons/dark_carnival/scripts/npc/herolist.txt",
+        "game/dota/pak01_dir/scripts/events/dark_carnival/blessings.vdata",
         "game/dota_addons/dark_carnival/scripts/npc/npc_items_custom.txt",
         "game/dota_addons/dark_carnival/scripts/npc/npc_items_relics.txt",
         "game/dota_addons/dark_carnival/resource/addon_english.txt",
@@ -18,7 +20,7 @@
     {
       "name": "Valve Dota 2 Official Datafeed (schinese)",
       "url": "https://www.dota2.com/datafeed/",
-      "license": "Valve Corporation official public endpoint"
+      "notes": "Official public name data. Access to an endpoint does not grant a redistribution license."
     },
     {
       "name": "odota/dotaconstants",
@@ -32,7 +34,7 @@
       "valveCommitInDataset": "515b8c96e5fa643afa442ce969f49e7e892f7a8e",
       "license": "MIT",
       "snapshotAt": "2026-12-15T05:48:17.687Z",
-      "notes": "OpenDota 5M match window (2883245 runs, 352884 high-rank runs). bex marked free=true (paidHeroes=22) for v1 link compatibility; ImBIOS marks bex isFree=false (23 paid)."
+      "notes": "OpenDota 5M match window (2883245 runs, 352884 high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game."
     },
     {
       "name": "JOA0O/midway-of-madness",
@@ -100,6 +102,18 @@
   "qualityReceipts": {
     "htmlTagLeakCount": 0,
     "heroesCount": 31,
+    "heroUnlocks": {
+      "costed": 22,
+      "story": 10,
+      "unlisted": [
+        "bex"
+      ]
+    },
+    "communityAffixes": {
+      "checked": 80,
+      "verifiedSouvenirs": 18,
+      "notLinked": 62
+    },
     "antiquesCount": 31,
     "antiquesWithNotes": 31,
     "antiquesWithBuildsInto": 6,
@@ -113,9 +127,9 @@
     "zhSouvenirsCovered": 186,
     "zhItemsCovered": 155,
     "itemIdMapEntries": 481,
-    "catalogLiteBytes": 150175,
-    "catalogLiteGzipBytes": 21538,
-    "catalogFullBytes": 830876,
+    "catalogLiteBytes": 150553,
+    "catalogLiteGzipBytes": 21557,
+    "catalogFullBytes": 839499,
     "aliasesBytes": 8756,
     "itemIdMapBytes": 52838,
     "sprites": {

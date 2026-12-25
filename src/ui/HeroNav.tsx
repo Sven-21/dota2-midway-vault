@@ -1,3 +1,4 @@
+import { defaultAvailable, unlockLabel } from '../core/heroUnlock';
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { pickName, t } from '../core/i18n';
@@ -44,18 +45,6 @@ const QUICK_FILTERS: ReadonlyArray<{ query: string; zh: string; en: string }> = 
   { query: '暴击', zh: '暴击', en: 'Crit' },
 ];
 
-const UNLOCK_LABEL_ZH: Record<HeroLite['unlock'], string> = {
-  free: '免费英雄',
-  cogs: '齿轮解锁',
-  story: '剧情解锁',
-};
-
-const UNLOCK_LABEL_EN: Record<HeroLite['unlock'], string> = {
-  free: 'Free Hero',
-  cogs: 'Cog Unlock',
-  story: 'Story Unlock',
-};
-
 function recommendationGaps(rec: HeroRecommendation, lang: Lang): string {
   const isEn = lang === 'en';
   const gaps: string[] = [];
@@ -101,7 +90,7 @@ export function HeroNav({
 
   const owned = useMemo(() => {
     const ids = new Set(state.ownedHeroes);
-    for (const hero of heroes) if (hero.unlock === 'free') ids.add(hero.id);
+    for (const hero of heroes) if (defaultAvailable(hero)) ids.add(hero.id);
     return ids;
   }, [heroes, state.ownedHeroes]);
   const n5 = useMemo(() => new Set(state.n5Heroes), [state.n5Heroes]);
@@ -132,7 +121,7 @@ export function HeroNav({
 
   const tapHero = (hero: HeroLite, inDrawer: boolean) => {
     if (tapMode === 'owned') {
-      if (hero.unlock !== 'free') onToggleOwned(hero.id);
+      if (!defaultAvailable(hero)) onToggleOwned(hero.id);
       return;
     }
     if (tapMode === 'n5') {
@@ -180,11 +169,12 @@ export function HeroNav({
         const isOwned = owned.has(hero.id);
         const isN5 = n5.has(hero.id);
         const isCleared = cleared.has(hero.id);
-        const isFixed = tapMode === 'owned' && hero.unlock === 'free';
+        const isFixed = tapMode === 'owned' && defaultAvailable(hero);
         const classes = ['mv-hero-cell', isOwned ? 'is-owned' : 'is-locked'];
         if (hero.id === selected?.id) classes.push('is-selected');
         const status = [
-          isEn ? (isOwned ? 'Owned' : 'Locked') : (isOwned ? '已拥有' : '未拥有'),
+          !isOwned && hero.unlock === 'unlisted' ? (isEn ? 'Unconfirmed' : '待确认')
+            : isEn ? (isOwned ? 'Owned' : 'Locked') : (isOwned ? '已拥有' : '未拥有'),
           isN5 ? (isEn ? 'N5 cleared' : '已过 N5') : isCleared ? (isEn ? 'Cleared' : '已通关') : '',
         ].filter(Boolean).join(isEn ? ', ' : '，');
         return (
@@ -197,7 +187,7 @@ export function HeroNav({
             aria-pressed={tapMode === 'select' ? undefined : tapMode === 'owned' ? isOwned : isN5}
             aria-disabled={isFixed || undefined}
             title={isFixed
-              ? (isEn ? `${displayName}: Free hero (owned by default)` : `${displayName}：免费英雄，默认拥有`)
+              ? [displayName, unlockLabel(hero, lang), isEn ? 'Available by default' : '默认可用'].join(' · ')
               : `${displayName} · ${status}`}
             onClick={() => tapHero(hero, inDrawer)}
           >
@@ -220,22 +210,22 @@ export function HeroNav({
   const renderSelected = () => {
     if (!selected) return null;
     const displayName = pickName(lang, selected);
-    const isFree = selected.unlock === 'free';
+    const fixed = defaultAvailable(selected);
     const isOwned = owned.has(selected.id);
     const isN5 = n5.has(selected.id);
-    const unlockLabel = isEn ? UNLOCK_LABEL_EN[selected.unlock] : UNLOCK_LABEL_ZH[selected.unlock];
+    const access = unlockLabel(selected, lang);
     return (
       <section class="mv-hero-plate" aria-label={isEn ? `Current hero ${displayName}` : `当前英雄 ${displayName}`}>
         <div class="mv-hero-plate-id">
           <strong>{displayName}</strong>
-          <small>{unlockLabel}</small>
+          <small>{access}</small>
         </div>
         <div class="mv-hero-plate-toggles">
           <button
             type="button"
             class="mv-hero-toggle mv-hero-toggle--owned"
             aria-pressed={isOwned}
-            disabled={isFree}
+            disabled={fixed}
             onClick={() => onToggleOwned(selected.id)}
           >
             {isEn ? (isOwned ? 'Owned' : 'Mark Owned') : (isOwned ? '已拥有' : '标为拥有')}

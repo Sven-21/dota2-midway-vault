@@ -1,3 +1,4 @@
+import { defaultAvailable } from '../core/heroUnlock';
 import type { ComponentChildren, JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { pickList, pickName, pickText, t } from '../core/i18n';
@@ -470,7 +471,7 @@ export function AppraisalDesk({
 
   const ownedHeroes = useMemo(() => {
     const ids = new Set(state.ownedHeroes);
-    for (const hero of catalog.heroes) if (hero.unlock === 'free') ids.add(hero.id);
+    for (const hero of catalog.heroes) if (defaultAvailable(hero)) ids.add(hero.id);
     return ids;
   }, [catalog.heroes, state.ownedHeroes]);
 

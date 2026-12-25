@@ -6,11 +6,13 @@
 
 ## 维护者的开关
 
+三项发布选项默认都关闭。只做云端检查时在 `main` 运行工作流并保持全部未勾选，不上传网页和离线附件。推送仓库后若要更新线上版本，仍需单独选择发布目标。
+
 | 操作 | 怎么做 |
 | --- | --- |
 | 暂停 | 先在 Actions 确认没有在途或排队的发布。有则取消并等待结束。打开仓库 **Settings → Pages**，点已上线网址旁的 **⋯ → Unpublish site**。用新隐私窗口核实线上入口已不可用 |
 | 恢复或更新 | 在 **Actions → Deploy Midway Vault → Run workflow** 选择 `main`。只勾选 **发布或恢复 GitHub Pages**，运行并等待 `github-pages` 通过。用新窗口打开同一地址复查 |
-| 发布新离线包 | 核对 `package.json` 与锁文件的版本。首次发行该版本时才选 **Create a new offline Release**。已有版本无需重新上传。可独立于 Pages 执行 |
+| 发布新离线包 | 核对 `package.json` 与锁文件的版本。首次发行该版本时才选 **Create a new offline Release**。不要覆盖旧版本附件。只发布离线包时保持网页选项未勾选 |
 | 回退 | 找到上个验收通过的提交。通过新的回退提交恢复对应文件，跑完检查，再发布 `main`。先保留存档兼容性和分享码顺序。不要改写公开历史或覆盖旧版本附件 |
 
 [GitHub 官方的暂停和恢复说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/unpublishing-a-github-pages-site) 解释了撤下当前部署与仓库设置的关系。取消发布不会删除公开源码、Release、已下载的离线文件或用户本地进度。旧页面与离线缓存仍可能可用，不能远程撤回已发出的副本。不要用删除仓库的方式停站。
@@ -23,7 +25,9 @@ gh run list --repo Sven-21/dota2-midway-vault --workflow deploy.yml --limit 3
 gh api repos/Sven-21/dota2-midway-vault/pages --jq '{html_url,build_type,status,https_enforced}'
 ```
 
-第一次在新仓库启用时，在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。本仓库只接受手动触发，普通 push、开 PR、提交标签或检查数据都不会触发网站发布。不要在前端放管理口令或 GitHub 令牌。
+第一次在新仓库启用时，在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。本仓库的发布流程只接受手动触发，普通 push、开 PR、提交标签或检查数据都不会触发网站发布。不要在前端放管理口令或 GitHub 令牌。
+
+发布完成后，核对 Actions 对应的提交号、网页页脚版本、目录清单、Release 标签以及下载附件的 SHA-256。只发一个主地址。各项目路径共用同一来源时，浏览器存储也可能共用。上线同域新站前先检查代码与访问权限，避免托管不可信脚本。
 
 ## 在微信里试一遍
 

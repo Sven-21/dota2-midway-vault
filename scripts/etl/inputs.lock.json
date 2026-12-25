@@ -10,7 +10,9 @@
     "odota_items.json": "5fb7acb11c25d907963742ffa8509b33930da8a2cd77ded35b4a5053383f9946",
     "imbios_midway_data.json": "1752ca7d04b34754ae3d7930b1b9935eec61b775afcd645b9365423cc7ebbb58",
     "joa0o_hero_meta.py": "33b751ace5c65bd11b1f64f6d4171c1b8b7908a1cd3d246b8a9c1bc3e1c28f7d",
-    "dota_steam.inf": "74d839b86e7f449465d5ce396ef8bd5ad2500e50bd1f86083b73786e1c7c5a6a"
+    "dota_steam.inf": "74d839b86e7f449465d5ce396ef8bd5ad2500e50bd1f86083b73786e1c7c5a6a",
+    "dc_hero_unlocks.vdata": "5957f9ebd9c654c4a459bc09dc645be539aa3d599f33c46696607579aa5dbf9a",
+    "dc_herolist.txt": "5ee1d5abff8ffcbd97281897ce67ea85805e262fd459175be9ae0ae6fd4b9440"
   },
   "assetSha256": {
     "scripts/etl/sprite_manifest.json": "c961230b389d1733e9512b48b420829528f8348c498b58c11b46dc96393df05f",
