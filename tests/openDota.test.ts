@@ -34,6 +34,8 @@ it('精确转换 SteamID64，拒绝越界 SteamID 和好友 ID', () => {
 });
 
 it('最多扫描十局、详情并发二、列表缓存，只读取胜局通关与该玩家六格古董', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(Date.UTC(2026, 11, 26));
   let inFlight = 0;
   let peak = 0;
   const fetch = vi.fn(async (url: string, init: RequestInit) => {
@@ -160,4 +162,22 @@ it('只保留 Steam 公开资料路径，不保留图片、查询串或其他站
   expect(main.profileUrl).toBe('https://steamcommunity.com/id/example/');
   expect(main).not.toHaveProperty('avatarUrl');
   expect((await summary('https://example.org/id/example')).profileUrl).toBeUndefined();
+});
+
+it('详情全部不可用时保留未知状态，过期映射不会生成可写的古董候选', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(Date.UTC(2026, 11, 26));
+  let unavailable = true;
+  vi.stubGlobal('fetch', async (url: string) => {
+    if (url.endsWith('/players/45')) return profile(45);
+    if (url.endsWith('/recentMatches')) return response([row(21)]);
+    return unavailable ? response({}, 404) : response(detail(21, 45));
+  });
+  expect(await syncPlayerMidway('45', catalog, itemMap)).toMatchObject({
+    status:'details_unavailable', unavailableDetails:1, newAntiques:[], lastSuccessAt:null,
+  });
+  unavailable = false;
+  const limited = await syncPlayerMidway('45', catalog, {...itemMap,version:'wrong'});
+  expect(limited).toMatchObject({status:'ok', unverifiedItems:true, newAntiques:[]});
+  expect(limited.recentMatches[0]).not.toHaveProperty('purchasePreview');
 });

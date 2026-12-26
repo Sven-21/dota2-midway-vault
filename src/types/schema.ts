@@ -22,7 +22,17 @@ export interface BitsetOrder {
   clearedHeroes: string[];   // length 31
 }
 
+export interface MatchSnapshot {
+  revision: string;                  // pinned source commit
+  generated: string;                 // ISO timestamp, independent of catalog generation
+  start: number;                     // observed UTC bounds, Unix seconds
+  end: number;
+  runs: number;                      // team runs, not hero slots
+  highRankRuns: number;
+}
+
 export interface CatalogMeta {
+  matchSnapshot?: MatchSnapshot;
   catalogVersion: string;       // e.g. "2026.12.25-v1"
   gameVersion: string;          // e.g. "7026"
   upstreamCommit: string;       // pinned SteamDatabase/GameTracking-Dota2 SHA
@@ -47,6 +57,9 @@ export interface HeroLite {
   flexSouvenirs: string[];      // flex souvenir pool IDs
   highRankGames: number;             // High-rank games (all outcomes)
   highRankWins: number;
+  sampleGames?: number;
+  sampleFlagPct?: number;             // published precision (0.1%); no inferred numerator
+  partnerHints?: string[];            // existing editorial hints, not a new pair ranking
 }
 
 export interface AntiqueLite {
@@ -358,7 +371,22 @@ export interface SyncProgress {
   retryAfterMs?: number;
 }
 
+/** Ephemeral, selected account only. Not part of SaveState or any exported backup. */
+type FinalSlot = {state:'known';id:string}|{state:'empty'|'absent'|'unknown'};
+type PurchaseEvent = {time:number;id:string|null};
+export interface PurchasePreview {
+  slots:FinalSlot[];
+  records:PurchaseEvent[];
+  log:'missing'|'invalid'|'empty'|'observed';
+  excluded:number;
+  result:'flag'|'other'|'unknown';
+  leaver:'none'|'left'|'flagged'|'unknown';
+  outsideClock:number;
+  activator:boolean;
+}
+
 export interface OpenDotaRecentMatch {
+  purchasePreview?: PurchasePreview;
   matchId: string;
   heroId: string;
   won: boolean;
@@ -369,12 +397,14 @@ export interface OpenDotaRecentMatch {
 export interface OpenDotaSyncResult {
   profile: OpenDotaProfile | null;
   matchesScanned: number;
+  unavailableDetails?: number;
+  unverifiedItems?: boolean;
   newClearedHeroes: string[];
   inferredOwnedHeroes: string[];
   newAntiques: string[];
   recentMatches: OpenDotaRecentMatch[];
   lastSuccessAt: string | null;
-  status: 'ok' | 'private_profile' | 'no_midway_matches' | 'rate_limited' | 'network_error';
+  status: 'ok' | 'private_profile' | 'no_midway_matches' | 'details_unavailable' | 'rate_limited' | 'network_error';
 }
 
 export interface RecognizedHit {

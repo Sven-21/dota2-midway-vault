@@ -17,8 +17,8 @@ export function PrivacyDetails({ en }: { en: boolean }): JSX.Element {
             ? (en ? ' The offline file makes no API requests. Opening an external link or scanning a QR code can go online.'
               : ' 离线文件不请求网络接口。主动打开外链、扫描二维码仍可能联网。')
             : (en
-              ? ' GitHub Pages logs visitor IPs for security. Find Player sends the account ID to OpenDota, which sees your IP. Sync requests public match details. Check for updates contacts GitHub. Both features are optional.'
-              : ' GitHub Pages 出于安全目的记录访问 IP。点「查询玩家」会向 OpenDota 发送好友 ID，对方可见请求 IP。确认同步后再查公开对局。查新会访问 GitHub。两项功能均可跳过。')}
+              ? ' GitHub Pages logs visitor IPs for security. Find Player sends the account ID to OpenDota, which sees your IP. Sync reads public match details. Opting in displays your purchase times. Preview and manual tier labels clear on close. Check for updates contacts GitHub. Both features are optional.'
+              : ' GitHub Pages 出于安全目的记录访问 IP。点「查询玩家」会向 OpenDota 发送好友 ID，对方可见请求 IP。确认同步后再查公开对局。勾选后显示本人购买时间，预览及自标难度在关闭时清除。查新会访问 GitHub。两项功能均可跳过。')}
         </p>
         <p><strong>{en ? 'Sharing' : '发给朋友之前'}</strong>
           {en

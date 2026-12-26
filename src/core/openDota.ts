@@ -1,3 +1,5 @@
+import {augmentIndex,hasProof} from '../companion/idIndex';
+import {observe,eligibleDate} from '../companion/evidence';
 import { defaultAvailable } from './heroUnlock';
 import type {
   CatalogLite, ItemIdMap, OpenDotaProfile, OpenDotaRecentMatch, OpenDotaSyncResult, SyncProgress,
@@ -175,11 +177,25 @@ async function recentList(id: string, signal: AbortSignal, retry: (ms: number) =
 }
 
 export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite, idMap: ItemIdMap,
-  opts: SyncOptions = {}): Promise<OpenDotaSyncResult> {
+  opts: SyncOptions & { readOrders?: boolean } = {}): Promise<OpenDotaSyncResult> {
   const account = parseDotaAccountId(accountId32);
+  // The event dictionary is kept in the on-demand OpenDota chunk.
+  idMap = augmentIndex(idMap, catalog);
+  const baseVerified = idMap.upstreamCommit === catalog.meta.upstreamCommit && idMap.version === catalog.meta.catalogVersion;
+  const expanded = hasProof(idMap);
+  // If the event extension cannot be verified, admit only ID pairs present in both checked catalogs.
+  const originalIds = new Map(catalog.antiques.filter(a => a.numericId).map(a => [a.id, a.numericId]));
+  if (!baseVerified) idMap = { ...idMap, byNumericId: {} };
+  else if (!expanded) {
+    idMap = { ...idMap, byNumericId: Object.fromEntries(Object.entries(idMap.byNumericId).filter(
+      ([n,item]) => item.numericId === Number(n) &&
+        (item.kind !== 'antique' || originalIds.get(item.stableId) === item.numericId),
+    )) };
+  }
   const result: OpenDotaSyncResult = {
     profile: null, matchesScanned: 0, newClearedHeroes: [], inferredOwnedHeroes: [], newAntiques: [],
     recentMatches: [], lastSuccessAt: null, status: 'network_error',
+    unverifiedItems: !baseVerified || !expanded,
   };
   if (!account.ok) return result;
   if (opts.signal) checkAbort(opts.signal);
@@ -227,10 +243,10 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
           if (!(error instanceof HttpError) || error.status !== 404) throw error;
         }
         check();
-        if (detail && matchId(detail.match_id) === match && possibleMidway(detail) && Array.isArray(detail.players)) {
+        if (detail && matchId(detail.match_id) === match && possibleMidway(detail) && eligibleDate(detail.start_time) && Array.isArray(detail.players)) {
           const players = detail.players.map(asObject).filter((p): p is JsonObject => Boolean(p));
           const radiantSlots = new Set(players.map(p => numeric(p.player_slot)));
-          const squad = players.length === 4 && radiantSlots.size === 4 &&
+          const squad = detail.players.length === 4 && players.length === 4 && radiantSlots.size === 4 &&
             [...radiantSlots].every(slot => Number.isInteger(slot) && slot >= 0 && slot < 128);
           const owners = players.filter(p => numeric(p.account_id) === Number(id));
           const own = squad && owners.length === 1 ? owners[0] : undefined;
@@ -242,12 +258,13 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
               const numericId = numeric(own['item_' + itemSlot]);
               if (!Number.isInteger(numericId) || numericId <= 0) continue;
               const item = idMap.byNumericId[String(numericId)];
-              if (item?.numericId === numericId && item.kind === 'antique' && antiques.has(item.stableId)) {
+              if (item?.numericId === numericId && item.kind === 'antique' && antiques.has(item.stableId)
+                && (expanded || originalIds.get(item.stableId) === numericId)) {
                 collected.add(item.stableId);
               }
             }
             const start = numeric(detail.start_time);
-            recent[index] = { matchId: match, heroId: hero.id, won, antiques: [...collected],
+            recent[index] = { matchId: match, heroId: hero.id, won, antiques: [...collected], ...(opts.readOrders ? {purchasePreview:observe(own,detail,idMap)} : {}),
               startTime: Number.isFinite(start) ? start : undefined };
           }
         }
@@ -258,7 +275,8 @@ export async function syncPlayerMidway(accountId32: string, catalog: CatalogLite
     check();
     const matches = recent.filter((match): match is OpenDotaRecentMatch => Boolean(match));
     result.matchesScanned = completed;
-    if (!matches.length) return { ...result, status: 'no_midway_matches' };
+    result.unavailableDetails = completed - matches.length;
+    if (!matches.length) return { ...result, status: 'details_unavailable' };
     const wonHeroes = new Set(matches.filter(match => match.won).map(match => match.heroId));
     const played = new Set(matches.map(match => match.heroId));
     return {

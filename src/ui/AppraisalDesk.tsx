@@ -22,6 +22,7 @@ import type {
 import { FluidSprite, formatGold } from './CardTile';
 
 export interface AppraisalDeskProps {
+  guideNote?: string;
   target: InspectTarget | null;
   currentHero?: HeroLite | null;
   lang?: Lang;
@@ -444,7 +445,7 @@ function SynergyBox({
   );
 }
 
-export function AppraisalDesk({
+export function AppraisalDesk({ guideNote,
   target,
   currentHero,
   lang = 'zh',
@@ -704,6 +705,7 @@ export function AppraisalDesk({
         </div>
 
         <div class="mv-desk-scroll" ref={scrollRef}>
+          {guideNote && <p class="tv-desk-note">{lang==='en'?'Guide · ':'出装提示 · '}{guideNote}</p>}
           <div class={flipped ? 'mv-flip is-flipped' : 'mv-flip'}>
             <div
               key={`front:${targetKey}`}

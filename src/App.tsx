@@ -1,4 +1,6 @@
 import { version as appVersion } from '../package.json';
+import { useCompanion } from './companion/model';
+import { Companion } from './companion/Companion';
 import { PrivacyDetails } from './ui/PrivacyDetails';
 import { defaultAvailable } from './core/heroUnlock';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -321,10 +323,12 @@ export function App(): JSX.Element {
         setSearchIndex(createSearchIndex(loadedCatalog, aliases));
         setState(loaded.state);
         const last = loadRecentHeroes().find(id => loadedCatalog.heroes.some(hero => hero.id === id));
-        const guide = requestedGuide(window.location.href, loadedCatalog.heroes);
+        const incoming = readIncomingCodeFromUrl();
+        const previewingFriend = incoming && !('error' in decodeShareCode(incoming, loadedCatalog.bitsetOrder));
+        const guide = previewingFriend ? null : requestedGuide(window.location.href, loadedCatalog.heroes);
         setGuideRequest(guide);
         if (guide) setSessionRoutes({ [guide.hero]: guide.id });
-        setSelectedHeroId((guide ? guide.hero : last) ?? loadedCatalog.heroes[0]?.id ?? '');
+        setSelectedHeroId((guide ? guide.hero : last) ?? 'legion_commander');
         setHeaderExpanded(!window.matchMedia?.('(max-width: 719px)').matches && countTotalCollected(loaded.state) > 0);
         ensureCatalogFull();
       })
@@ -714,11 +718,23 @@ export function App(): JSX.Element {
     });
   }, [selectedHeroId]);
 
+  const companion = useCompanion(selectedHeroId, sessionRoutes, (h,r)=>{
+    if(!catalog?.heroes.some(x=>x.id===h))return;
+    if(r&&catalogFull&&!catalogFull.heroDetails[h]?.buildRoutes?.some(x=>x.id===r))r=undefined;
+    handleSelectHero(h);
+    setSessionRoutes(prev=>{const next={...prev}; if(r) next[h]=r; else delete next[h];return next});
+    setActiveSection('routes'); setDeskTarget(null); setDeskFlipped(false);
+  });
+  const companionRef = useRef(companion);
+  companionRef.current=companion;
+  const [inspectionNote,setInspectionNote]=useState<{id:string;zh?:string;en?:string}|null>(null);
+
   const handleJumpToRoute = useCallback((heroId: string, routeId: string) => {
     setDeskTarget(null);
     setDeskFlipped(false);
     setSessionRoutes(prev => ({ ...prev, [heroId]: routeId }));
     setSelectedHeroId(heroId);
+    if (companionRef.current.view.tab!=='collection') companionRef.current.go({tab:'build',stage:'early',mode:'guide'},heroId,routeId);
     setRouteJumpNonce(prev => prev + 1);
     setMobileDrawerOpen(false);
     setActiveSection('routes');
@@ -760,6 +776,9 @@ export function App(): JSX.Element {
     const currentIdx = idx === -1 ? 0 : idx;
     const nextIdx = (currentIdx + delta + catalog.heroes.length) % catalog.heroes.length;
     const nextHero = catalog.heroes[nextIdx];
+    setDeskTarget(null);
+    setInspectionNote(null);
+    setDeskFlipped(false);
     setSelectedHeroId(nextHero.id);
     if (withFeedback) triggerMobileSwitchFeedback(nextHero, delta);
   }, [catalog, selectedHeroId, triggerMobileSwitchFeedback]);
@@ -806,9 +825,15 @@ export function App(): JSX.Element {
 
   const handleSearchPick = useCallback((hit: SearchHit) => {
     if (hit.kind === 'hero') {
+      if (companionRef.current.view.tab!=='collection' && !overlayMode) {
+        companionRef.current.go({tab:'build',mode:'guide',stage:'early'},hit.id);return;
+      }
       setSelectedHeroId(hit.id);
       setDeskTarget(null);
       return;
+    }
+    if(!overlayMode && companionRef.current.view.tab!=='collection'){
+      setInspectionNote(null);handleInspect({kind:hit.kind,id:hit.id});return;
     }
     if (hit.kind === 'antique') {
       const antique = lookup.antiques.get(hit.id);
@@ -835,7 +860,7 @@ export function App(): JSX.Element {
 
   const currentTrackedRouteId = currentHero ? (trackedRouteMap[currentHero.id] ?? null) : null;
 
-  const anyModalOpen = searchOpen || helpOpen || syncOpen || screenshotOpen || posterOpen || freshnessOpen;
+  const anyModalOpen = !!companion.sheet || searchOpen || helpOpen || syncOpen || screenshotOpen || posterOpen || freshnessOpen;
 
   useHotkeys({
     onSearch: () => setSearchOpen(true),
@@ -849,6 +874,7 @@ export function App(): JSX.Element {
     onFlip: () => {
       if (deskTarget) setDeskFlipped(prev => !prev);
     },
+    canStampActive: deskTarget ? deskTarget.kind !== 'item' : (overlayMode || companion.view.tab === 'collection'),
     onStampActive: () => {
       if (deskTarget) {
         if (deskTarget.kind === 'antique' || deskTarget.kind === 'souvenir') {
@@ -1226,14 +1252,14 @@ export function App(): JSX.Element {
 
   return (
     <div
-      class={isMobile ? 'mv-app mv-app-mobile' : 'mv-app'}
+      class={(isMobile ? 'mv-app mv-app-mobile' : 'mv-app')+(companion.view.tab==='collection'?' tv-classic':' tv-active')}
       style={{
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
         backgroundColor: 'var(--ebony, #14100d)',
         color: 'var(--ivory, #f0e6d2)',
-        paddingBottom: isMobile ? '64px' : '0',
+        paddingBottom: isMobile && companion.view.tab==='collection' ? '64px' : '0',
       }}
     >
       {saveNotice}
@@ -1296,6 +1322,20 @@ export function App(): JSX.Element {
         </div>
       )}
 
+      {currentHero && <Companion m={companion} hero={currentHero} cat={catalog} full={catalogFull}
+        state={state} active={sessionRoutes[currentHero.id]} tracked={currentTrackedRouteId} idx={searchIndex}
+        en={isEn} sound={soundEnabled} recent={recentHeroIds} onTrack={handleTrackRoute} onPin={handleTogglePin}
+        onStamp={handleStamp}
+        inspect={(target,note)=>{setInspectionNote(note?{id:target.id,zh:note.note,en:note.noteEn}:null);handleInspect(target)}}
+        closeInspection={()=>{setDeskTarget(null);setInspectionNote(null)}}
+        tools={{
+          search:()=>setSearchOpen(true),sync:handleOpenSync,scan:handleOpenScreenshot,
+          poster:()=>handleOpenPoster('poster'),backup:()=>handleOpenPoster('backup'),compare:()=>handleOpenPoster('compare'),
+          lang:handleToggleLang,overlay:()=>{ensureCatalogFull();setDeskTarget(null);setOverlayMode(true)},
+          data:()=>setFreshnessOpen(true),help:()=>setHelpOpen(true),sound:()=>setSoundEnabled(prev=>!prev),
+          retry:ensureCatalogFull
+        }} />}
+      {companion.view.tab==='collection' && <>
       <CabinetHeader
         catalog={catalog}
         state={state}
@@ -2061,9 +2101,12 @@ export function App(): JSX.Element {
           </button>
         </nav>
       )}
+      </>}
       {undoToast}
 
       <AppraisalDesk
+        guideNote={deskTarget && inspectionNote?.id===deskTarget.id && companion.view.tab!=='collection' ?
+          ((isEn ? inspectionNote.en : inspectionNote.zh) || inspectionNote.zh) : undefined}
         target={deskTarget}
         currentHero={currentHero}
         lang={lang}
@@ -2073,14 +2116,25 @@ export function App(): JSX.Element {
         flipped={deskFlipped}
         entities={entityLookup}
         onToggleFlip={() => setDeskFlipped(prev => !prev)}
-        onClose={() => setDeskTarget(null)}
+        onClose={() => {setDeskTarget(null);setInspectionNote(null)}}
         onStamp={handleStamp}
-        onSelectHero={heroId => { setDeskTarget(null); handleSelectHero(heroId); }}
-        onInspectTarget={handleInspect}
+        onSelectHero={heroId => {setDeskTarget(null);setInspectionNote(null);
+          if(companion.view.tab==='collection') handleSelectHero(heroId);
+          else companion.go({tab:'build',mode:'guide',stage:'early'},heroId);}}
+        onInspectTarget={target=>{setInspectionNote(null);handleInspect(target)}}
         onJumpToRoute={handleJumpToRoute}
       />
 
       <SearchModal
+        guideData={catalogFull} focusId={selectedHeroId}
+        onGuide={item=>{
+          setOverlayMode(false);
+          companion.go({tab:'build',stage:item.stage,mode:'guide'},item.hero,item.route);
+          if(item.slot){
+            setInspectionNote({id:item.slot.id,zh:item.slot.note,en:item.slot.noteEn});
+            handleInspect({kind:item.slot.kind==='antique'?'antique':'item',id:item.slot.id});
+          }
+        }}
         open={searchOpen}
         lang={lang}
         onClose={() => setSearchOpen(false)}
@@ -2092,6 +2146,7 @@ export function App(): JSX.Element {
       <ShortcutHelp open={helpOpen} lang={lang} onClose={() => setHelpOpen(false)} />
 
       <OpenDotaModal
+        fullCatalog={catalogFull} focusHero={selectedHeroId}
         open={syncOpen}
         lang={lang}
         onClose={() => setSyncOpen(false)}
@@ -2101,7 +2156,9 @@ export function App(): JSX.Element {
         recommendations={recommendations}
         temporary={storageMode === 'memory_only'}
         onCommitSync={handleCommitSync}
-        onSelectHero={handleSelectHero}
+        onSelectHero={heroId=>{setDeskTarget(null);
+          if(companion.view.tab==='collection') handleSelectHero(heroId);
+          else companion.go({tab:'build',mode:'guide',stage:'early'},heroId)}}
       />
 
       <ScreenshotModal
@@ -2131,7 +2188,9 @@ export function App(): JSX.Element {
         onExportJson={handleExportJson}
         storageMode={storageMode}
         onRetryStorage={reloadSave}
-        onSelectHero={heroId => { setDeskTarget(null); handleSelectHero(heroId); }}
+        onSelectHero={heroId=>{setDeskTarget(null);
+          if(companion.view.tab==='collection') handleSelectHero(heroId);
+          else companion.go({tab:'build',mode:'guide',stage:'early'},heroId)}}
       />
       <DataFreshnessModal
         open={freshnessOpen}

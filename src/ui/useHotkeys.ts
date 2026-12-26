@@ -6,6 +6,7 @@ export interface HotkeyHandlers {
   onPrevHero: () => void;
   onNextHero: () => void;
   onFlip: () => void;
+  canStampActive?: boolean;
   onStampActive: () => void;
   onPinActive: () => void;
   onUndo: () => void;
@@ -118,7 +119,7 @@ export function useHotkeys(handlers: HotkeyHandlers, disabled = false): void {
 
       if (event.key === ' ' || event.code === 'Space') {
         if (event.repeat) return;
-        if (isInteractiveButton(event.target)) return;
+        if (current.canStampActive === false || isInteractiveButton(event.target)) return;
         event.preventDefault();
         current.onStampActive();
       }

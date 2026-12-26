@@ -50,9 +50,9 @@ const DEFAULT_SOURCES: ReadonlyArray<{
   {
     name: 'ImBIOS/midway-of-madness',
     repo: 'ImBIOS/midway-of-madness',
-    license: 'MIT',
-    noteZh: '12 月 15 日快照，500 万局查询窗口含 2,883,245 局活动对局',
-    noteEn: '15 Dec snapshot with 2,883,245 event runs in a 5M-match window',
+    license: 'MIT (repository code)',
+    noteZh: '12 月 15 日历史快照，约 500 万个对局编号的跨度，含 2,883,245 场活动样本',
+    noteEn: '15 Dec snapshot with 2,883,245 event runs across a window of 5M match IDs',
     url: 'https://github.com/ImBIOS/midway-of-madness',
   },
   {

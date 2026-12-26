@@ -936,6 +936,8 @@ def main() -> None:
             "antiques": sorted(h.get("antiquePool", [])),
             "mainSouvenirs": sorted(h.get("souvenirPool", [])),
             "flexSouvenirs": sorted(h.get("flexSouvenirPool", [])),
+            "sampleGames": tot_games,
+            "sampleFlagPct": float(f"{h['winRate']:.1f}"),
             "highRankGames": hr_games,
             "highRankWins": hr_wins,
         })
@@ -1046,6 +1048,10 @@ def main() -> None:
         matched_affixes += verified
 
         top_allies = sorted(synergies_by_hid.get(hid, []), key=lambda x: -x["lift"])[:3]
+        heroes_lite[-1]["partnerHints"] = [
+            imb_heroes_by_id[a["ally"]]["slug"]
+            for a in top_allies if a["ally"] in imb_heroes_by_id
+        ]
         ally_names = [
             valve_heroes_zh.get(imb_heroes_by_id[a["ally"]]["internalName"], imb_heroes_by_id[a["ally"]]["name"])
             for a in top_allies if a["ally"] in imb_heroes_by_id
@@ -1068,12 +1074,12 @@ def main() -> None:
         title_en = f"Tier {tier_label} · {roles_en_str}" if roles_en_str else f"Tier {tier_label} Hero"
         avg_min = int(h.get("avgWinDurationSec", 0) // 60)
         summary = (
-            f"社区快照（12 月 15 日）共 {tot_games:,} 局（总胜率 {h.get('winRate', 0):.1f}%），"
-            f"高分段 {hr_games:,} 局（胜率 {hr_wr:.1f}%）。全段位胜局平均 {avg_min} 分钟。"
+            f"社区快照（12 月 15 日）共 {tot_games:,} 局（天辉判胜率 {h.get('winRate', 0):.1f}%），"
+            f"高分段 {hr_games:,} 局（天辉判胜率 {hr_wr:.1f}%）。全段位判胜局平均 {avg_min} 分钟。"
         )
         summary_en = (
-            f"Community snapshot (15 Dec): {tot_games:,} runs ({h.get('winRate', 0):.1f}% WR), "
-            f"high-rank {hr_games:,} runs ({hr_wr:.1f}% WR). Avg win across ranks: {avg_min} min."
+            f"Community snapshot (15 Dec): {tot_games:,} runs ({h.get('winRate', 0):.1f}% flagged wins), "
+            f"high-rank {hr_games:,} runs ({hr_wr:.1f}% flagged wins). Average flagged run across ranks {avg_min} min."
         )
         build_note = f"可刷古董 {len(ant_pool)} 件、主池纪念品 {len(h.get('souvenirPool', []))} 件。"
         build_note_en = f"Pool: {len(ant_pool)} antiques, {len(h.get('souvenirPool', []))} main souvenirs."
@@ -1150,13 +1156,22 @@ def main() -> None:
     assert len(bitset_order["poolSouvenirs"]) == 184
     assert len(bitset_order["clearedHeroes"]) == 31
 
+    snapshot = imb["meta"]
     meta = {
         "catalogVersion": CATALOG_VERSION,
+        "matchSnapshot": {
+            "revision": IMBIOS_COMMIT,
+            "generated": snapshot["generatedAt"],
+            "start": snapshot["dataRangeStart"],
+            "end": snapshot["dataRangeEnd"],
+            "runs": snapshot["totalRuns"],
+            "highRankRuns": snapshot["highRankRuns"],
+        },
         "gameVersion": client_version,
         "upstreamCommit": VALVE_COMMIT,
         "dataUpdated": DATA_UPDATED,
         "achievementTarget": 22,
-        "disclaimer": "非官方玩家自制非商业攻略工具。游戏数据与图标版权归 Valve Corporation 所有；统计数据整理自 MIT 开源项目与 OpenDota 公开接口。",
+        "disclaimer": "非官方玩家自制非商业攻略工具。游戏数据与图标版权归 Valve Corporation 所有。历史统计来自社区快照，样本覆盖范围未知。",
     }
 
     catalog_lite = {
@@ -1309,9 +1324,9 @@ def main() -> None:
                 "name": "ImBIOS/midway-of-madness",
                 "commitSha": IMBIOS_COMMIT,
                 "valveCommitInDataset": imb["meta"].get("valveCommitSha"),
-                "license": "MIT",
+                "license": "MIT (repository code)",
                 "snapshotAt": imb["meta"]["generatedAt"],
-                "notes": f"OpenDota 5M match window ({imb['meta'].get('totalRuns')} runs, {imb['meta'].get('highRankRuns')} high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game.",
+                "notes": f"Data rights separate. OpenDota 5M ID window ({imb['meta'].get('totalRuns')} runs, {imb['meta'].get('highRankRuns')} high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game.",
             },
             {
                 "name": "JOA0O/midway-of-madness",

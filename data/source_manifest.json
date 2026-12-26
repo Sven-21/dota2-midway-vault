@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.26-v1.4.2",
+  "catalogVersion": "2026.12.26-v1.5.0",
   "dataUpdated": "2026-12-26",
   "gameVersion": "7052",
   "sources": [
@@ -32,9 +32,9 @@
       "name": "ImBIOS/midway-of-madness",
       "commitSha": "7c33bb55f1b240d4483369d529d63f6377a26ed3",
       "valveCommitInDataset": "515b8c96e5fa643afa442ce969f49e7e892f7a8e",
-      "license": "MIT",
+      "license": "MIT (repository code)",
       "snapshotAt": "2026-12-15T05:48:17.687Z",
-      "notes": "OpenDota 5M match window (2883245 runs, 352884 high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game."
+      "notes": "Data rights separate. OpenDota 5M ID window (2883245 runs, 352884 high-rank runs). Bex is outside the 22 listed cog unlocks. The community snapshot assumes a cost. Confirm availability in game."
     },
     {
       "name": "JOA0O/midway-of-madness",
@@ -127,9 +127,9 @@
     "zhSouvenirsCovered": 186,
     "zhItemsCovered": 155,
     "itemIdMapEntries": 481,
-    "catalogLiteBytes": 150553,
-    "catalogLiteGzipBytes": 21557,
-    "catalogFullBytes": 839499,
+    "catalogLiteBytes": 153596,
+    "catalogLiteGzipBytes": 22371,
+    "catalogFullBytes": 841018,
     "aliasesBytes": 8756,
     "itemIdMapBytes": 52838,
     "sprites": {

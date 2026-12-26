@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import {guideHits,type GuideResult} from '../companion/guideSearch';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import { getSpriteStyle } from '../core/catalog';
 import { pickName } from '../core/i18n';
@@ -7,18 +8,22 @@ import type {
   CatalogLite,
   HeroLite,
   Lang,
-  SearchHit,
+  SearchHit as LegacyHit,
   SearchIndex,
   SouvenirLite,
 } from '../types/schema';
 
+type SearchHit=LegacyHit|GuideResult;
 export interface SearchModalProps {
+  guideData?: import('../types/schema').CatalogFull|null;
+  focusId?:string;
+  onGuide?:(hit:GuideResult)=>void;
   open: boolean;
   lang?: Lang;
   onClose: () => void;
   searchIndex: SearchIndex;
   catalog: CatalogLite;
-  onPick: (hit: SearchHit) => void;
+  onPick: (hit: LegacyHit) => void;
   initialQuery?: string;
 }
 
@@ -34,13 +39,13 @@ const SLANG_HINTS_EN = ['sf', 'lina', 'cm', 'crit', 'split'] as const;
 const GROUP_META_ZH: ReadonlyArray<{ kind: SearchHit['kind']; label: string }> = [
   { kind: 'hero', label: '英雄' },
   { kind: 'antique', label: '古董' },
-  { kind: 'souvenir', label: '纪念品' },
+  { kind: 'souvenir', label: '纪念品' }, {kind:'guide',label:'流派与装备 · 最多 24 条'},
 ];
 
 const GROUP_META_EN: ReadonlyArray<{ kind: SearchHit['kind']; label: string }> = [
   { kind: 'hero', label: 'Heroes' },
   { kind: 'antique', label: 'Antiques' },
-  { kind: 'souvenir', label: 'Souvenirs' },
+  { kind: 'souvenir', label: 'Souvenirs' }, {kind:'guide',label:'Builds and gear · up to 24'},
 ];
 
 function formatMatchReason(reason: string, lang: Lang): string {
@@ -69,7 +74,7 @@ function isImeEvent(event: KeyboardEvent): boolean {
   return event.isComposing || event.keyCode === 229;
 }
 
-export function SearchModal({
+export function SearchModal({ guideData,focusId,onGuide,
   open,
   lang = 'zh',
   onClose,
@@ -97,7 +102,7 @@ export function SearchModal({
     return { heroes, antiques, souvenirs };
   }, [catalog]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     prevFocusRef.current = document.activeElement instanceof HTMLElement
       ? document.activeElement
@@ -120,7 +125,7 @@ export function SearchModal({
     if (!open || !trimmed) {
       return { groups: [] as SearchGroup[], flatHits: [] as SearchHit[] };
     }
-    const rawHits = searchIndex.search(trimmed, 36);
+    const rawHits:SearchHit[] = [...searchIndex.search(trimmed, 36),...guideHits(trimmed,catalog,guideData,focusId,isEn)];
     const bucket = new Map<SearchHit['kind'], SearchHit[]>();
     for (const meta of groupMeta) bucket.set(meta.kind, []);
     for (const hit of rawHits) {
@@ -136,7 +141,7 @@ export function SearchModal({
       }
     }
     return { groups: orderedGroups, flatHits: orderedHits };
-  }, [open, trimmed, searchIndex, groupMeta]);
+  }, [open, trimmed, searchIndex, groupMeta,catalog,guideData,focusId,isEn]);
 
   useEffect(() => {
     setActiveIndex(0);
@@ -157,7 +162,7 @@ export function SearchModal({
   if (!open) return null;
 
   const commitPick = (hit: SearchHit) => {
-    onPick(hit);
+    if(hit.kind==="guide") onGuide?.(hit);else onPick(hit);
     onClose();
   };
 
@@ -267,7 +272,7 @@ export function SearchModal({
             class="mv-search-input"
             type="text"
             value={query}
-            placeholder={isEn
+            placeholder={guideData?(isEn?'Heroes, items, relics or build notes':'搜英雄、装备、纪念品、流派或简注'):isEn
               ? 'Search heroes, antiques, souvenirs, aliases or effects...'
               : '搜英雄、古董、纪念品、黑话或效果词…'}
             autoComplete="off"
@@ -394,8 +399,8 @@ export function SearchModal({
               }}
             >
               {isEn
-                ? `No heroes, antiques or souvenirs matched "${trimmed}"`
-                : `未找到与「${trimmed}」匹配的英雄、古董或纪念品`}
+                ? `No entries matched "${trimmed}"`
+                : `没有找到与「${trimmed}」匹配的条目`}
             </div>
           ) : (
             groups.map(group => (
@@ -425,10 +430,10 @@ export function SearchModal({
                     const hero = hit.kind === 'hero' ? lookup.heroes.get(hit.id) : undefined;
                     const antique = hit.kind === 'antique' ? lookup.antiques.get(hit.id) : undefined;
                     const souvenir = hit.kind === 'souvenir' ? lookup.souvenirs.get(hit.id) : undefined;
-                    const sprite = hero?.sprite ?? antique?.sprite ?? souvenir?.sprite;
+                    const sprite = hit.kind==="guide" ? hit.sprite : hero?.sprite ?? antique?.sprite ?? souvenir?.sprite;
                     const entity = hero ?? antique ?? souvenir;
                     const displayName = entity ? pickName(lang, entity) : hit.name;
-                    const subtitle = hero
+                    const subtitle = hit.kind==="guide"?hit.meta:hero
                       ? (isEn ? hero.name : hero.nameEn)
                       : antique
                         ? (isEn
@@ -437,7 +442,7 @@ export function SearchModal({
                         : souvenir
                           ? [souvenir.tier, isEn ? `${souvenir.heroCount} heroes` : `${souvenir.heroCount} 英雄可用`].filter(Boolean).join(' · ')
                           : hit.id;
-                    const reasonLabel = formatMatchReason(hit.matchReason, lang);
+                    const reasonLabel = hit.kind==="guide"?hit.matchReason:formatMatchReason(hit.matchReason, lang);
 
                     return (
                       <button

@@ -44,7 +44,7 @@ export const aliases: AliasDictionary = {
 };
 
 export const itemMap: ItemIdMap = {
-  version: 'fixture', upstreamCommit: 'test',
+  version: catalog.meta.catalogVersion, upstreamCommit: catalog.meta.upstreamCommit,
   byNumericId: Object.fromEntries(catalog.antiques.map(entry => [
     String(entry.numericId), {
       numericId: entry.numericId!, internalName: entry.id, stableId: entry.id, kind: 'antique',

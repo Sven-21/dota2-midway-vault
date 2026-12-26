@@ -1,3 +1,5 @@
+import {Personal} from '../companion/Personal';
+import {personalRows} from '../companion/evidence';
 import type { JSX } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { getSpriteStyle } from '../core/catalog';
@@ -16,6 +18,8 @@ import type {
 } from '../types/schema';
 
 export interface OpenDotaModalProps {
+  fullCatalog?: import('../types/schema').CatalogFull | null;
+  focusHero?: string;
   open: boolean;
   lang?: Lang;
   onClose: () => void;
@@ -52,10 +56,16 @@ function getSyncErrorCopy(status: OpenDotaSyncResult['status'], lang: Lang): {
           detail: 'This account may not have "Expose Public Match Data" enabled in Dota 2, or OpenDota has not indexed it yet.',
           tip: 'Enable Dota 2 Settings → Social → "Expose Public Match Data", play a match or wait a few minutes, and retry. Existing progress is untouched.',
         };
+      case 'details_unavailable':
+        return {
+          title: 'Could not verify the event candidates',
+          detail: 'Recent records matched the initial filter, but the details were missing or failed validation.',
+          tip: 'Try again later. No progress changed.',
+        };
       case 'no_midway_matches':
         return {
-          title: 'No Midway matches found recently',
-          detail: 'OpenDota found no qualifying Midway event matches in the last 10 event games.',
+          title: 'No recent event candidates',
+          detail: 'The recent list is limited and may not cover all your matches.',
           tip: 'Wait for OpenDota to parse recent matches or use Screenshot Scan instead. Existing progress is untouched.',
         };
       case 'rate_limited':
@@ -79,10 +89,16 @@ function getSyncErrorCopy(status: OpenDotaSyncResult['status'], lang: Lang): {
         detail: '该账号可能未在 Dota 2 中开启「公开比赛数据」，或 OpenDota 尚未收录此账号。',
         tip: '请在 Dota 2 设置 → 社交 → 勾选「公开比赛数据」，打完一局或等待数分钟后重试。旧进度未做任何改动。',
       };
+    case 'details_unavailable':
+      return {
+        title: '暂时无法确认这批活动对局',
+        detail: '近期列表里有活动候选，但详情缺失，或时间、账号、队伍等信息未通过核对。',
+        tip: '可以稍后重试。现有进度未改动。',
+      };
     case 'no_midway_matches':
       return {
-        title: '最近对局中未发现「迷乱奇境」',
-        detail: 'OpenDota 最近 10 局活动筛查内没有符合条件的迷乱奇境对局记录。',
+        title: '近期列表没有符合条件的活动候选',
+        detail: '近期公开记录可能不完整，无法据此判断全部游玩历史。',
         tip: '如近期游玩的是其他模式或记录尚未同步，可稍后再试或改用截图识别。旧进度未做任何改动。',
       };
     case 'rate_limited':
@@ -102,6 +118,7 @@ function getSyncErrorCopy(status: OpenDotaSyncResult['status'], lang: Lang): {
 
 export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
   const {
+    fullCatalog, focusHero,
     open,
     lang = 'zh',
     onClose,
@@ -114,6 +131,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
   } = props;
   const isEn = lang === 'en';
 
+  const [readOrders,setReadOrders]=useState(false);
   const [step, setStep] = useState<Step>('input');
   const [accountInput, setAccountInput] = useState('');
   const [inputError, setInputError] = useState<string | null>(null);
@@ -145,6 +163,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
       abortRef.current?.abort();
       abortRef.current = null;
       clearRecentMatchCache();
+      setReadOrders(false);
       setProfile(null);
       setAccountInput('');
       setSyncResult(null);
@@ -225,7 +244,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
 
   if (!open) return null;
 
-  const resetToInput = () => {
+  const resetToInput = () => {setReadOrders(false);
     abortRef.current?.abort();
     abortRef.current = null;
     clearRecentMatchCache();
@@ -324,7 +343,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
 
     try {
       const result = await syncPlayerMidway(profile.accountId32, catalog, itemIdMap, {
-        profile,
+        readOrders, profile,
         signal: controller.signal,
         onProgress: p => {
           setProgress(p);
@@ -342,8 +361,8 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
         return;
       }
 
-      setSelectedCleared(result.newClearedHeroes.filter(id => !clearedSet.has(id)));
-      setSelectedAntiques(result.newAntiques.filter(id => !antiqueSet.has(id)));
+      setSelectedCleared([]);
+      setSelectedAntiques([]);
       setStep('review');
     } catch {
       if (controller.signal.aborted) return;
@@ -401,7 +420,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
     if (isEn) {
       if (!progress) return 'Preparing...';
       if (progress.phase === 'profile') return 'Verifying public player profile...';
-      if (progress.phase === 'list') return 'Filtering last 10 Midway matches...';
+      if (progress.phase === 'list') return 'Checking up to 10 event candidates...';
       if (progress.phase === 'retry') {
         return retryCountdown > 0
           ? `Rate limited, retrying in ${retryCountdown}s...`
@@ -413,7 +432,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
     }
     if (!progress) return '正在准备…';
     if (progress.phase === 'profile') return '正在核对公开玩家资料…';
-    if (progress.phase === 'list') return '正在筛选最近 10 局迷乱奇境对局…';
+    if (progress.phase === 'list') return '正在从近期记录筛选最多 10 局活动候选…';
     if (progress.phase === 'retry') {
       return retryCountdown > 0
         ? `触发接口限流，${retryCountdown} 秒后自动重试…`
@@ -502,22 +521,22 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
               {inputError && <p class="mv-opendota-inline-error" role="alert">{inputError}</p>}
 
               <div class="mv-opendota-boundary-note">
-                <strong>{isEn ? 'Evidence boundaries:' : '证据边界承诺：'}</strong>
+                <strong>{isEn ? 'What we check' : '查询范围'}</strong>
                 <ul>
                   <li>
                     {isEn
-                      ? 'Scans up to 10 recent public Midway matches (requires "Expose Public Match Data").'
-                      : '仅扫描最近 10 局公开迷乱奇境对局（需在游戏内开启「公开比赛数据」）。'}
+                      ? 'Checks up to 10 recent public event candidates (requires "Expose Public Match Data").'
+                      : '从近期公开记录里最多复核 10 局活动候选（需在游戏内开启「公开比赛数据」）。'}
                   </li>
                   <li>
                     {isEn
-                      ? <><strong>Never auto-marks N5 clear:</strong> OpenDota lacks event difficulty, so wins only receive the verdigris "Cleared" mark.</>
-                      : <><strong>绝不自动标记 N5 通关</strong>：OpenDota 不返回活动难度等级，胜局仅标绿色铜绿「已通关」。</>}
+                      ? <><strong>Confirm each clear yourself.</strong> The Radiant flag cannot verify a clear or event tier. No N5 mark is added.</>
+                      : <><strong>请逐项确认通关。</strong> 天辉判胜无法核实整局通关或难度，也不会写入 N5。</>}
                   </li>
                   <li>
                     {isEn
                       ? <>Public responses may include all players. <strong>Only your own final six slots</strong> are used to identify antiques.</>
-                      : <>公开对局可能包含全队数据。<strong>只提取你本人终局 6 格中的古董</strong>，队友装备不会写入。</>}
+                      : <>公开对局可能包含全队数据。<strong>只用所选账号的终局 6 格识别古董</strong>，队友装备不会写入。</>}
                   </li>
                 </ul>
               </div>
@@ -527,7 +546,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
           {step === 'confirm' && profile && (
             <div class="mv-opendota-confirm">
               <p class="mv-opendota-step-tip">
-                {isEn ? 'Confirm this is your account before importing:' : '请确认这是你的账号，避免误合入他人战绩：'}
+                {isEn ? 'Confirm this is your account before importing:' : '请确认这是你的账号，避免误合入他人战绩。'}
               </p>
               <div class="mv-opendota-profile-card">
                 <div class="mv-opendota-avatar mv-opendota-avatar--fallback" aria-hidden="true">
@@ -548,6 +567,9 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                   )}
                 </div>
               </div>
+              <label class="tv-check"><input type="checkbox" checked={readOrders} onChange={e=>setReadOrders(e.currentTarget.checked)} />
+                <span>{isEn?'This is my account. Show its recorded purchases. Sync requests the full public response either way. Closing discards the preview.':'我确认这是自己的账号，同时查看已记录的购买顺序。同步会读取整场公开响应，只展示所选账号的记录。关闭后清除预览。'}</span>
+              </label>
               {inputError && <p class="mv-opendota-inline-error" role="alert">{inputError}</p>}
               <div class="mv-opendota-actions">
                 <button type="button" class="mv-btn mv-btn-ghost" onClick={resetToInput}>
@@ -612,19 +634,27 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
               <div class="mv-opendota-summary-bar">
                 <span>
                   {isEn
-                    ? <>Scanned <strong>{syncResult.matchesScanned}</strong> matches ({syncResult.recentMatches.length} valid Midway)</>
-                    : <>已扫描 <strong>{syncResult.matchesScanned}</strong> 局对局（匹配 {syncResult.recentMatches.length} 局有效迷乱奇境）</>}
+                    ? <>Scanned <strong>{syncResult.matchesScanned}</strong> matches ({syncResult.recentMatches.length} event candidates)</>
+                    : <>已扫描 <strong>{syncResult.matchesScanned}</strong> 局对局（匹配 {syncResult.recentMatches.length} 局活动候选）</>}
                 </span>
                 <button type="button" class="mv-link-btn" onClick={resetToInput}>
                   {isEn ? 'Switch Account' : '更换账号'}
                 </button>
               </div>
 
+              {!!syncResult.unavailableDetails && <p role="status">{isEn
+                ? syncResult.unavailableDetails + ' details were missing or could not be verified.'
+                : syncResult.unavailableDetails + ' 局详情缺失或未通过核对，已跳过。'}</p>}
+              {syncResult.unverifiedItems && <p role="status">{isEn
+                ? 'Item mapping not fully verified. Some items cannot be identified.'
+                : '物品编号表未完全匹配，部分装备无法识别。'}</p>}
+              <Personal cat={catalog} full={fullCatalog} focus={focusHero} rows={personalRows(syncResult.recentMatches)} en={isEn} />
+              <p class="mv-opendota-section-note">{isEn?'Review the event and each antique before saving. Unknown or invalid start dates are excluded. The local ID dictionary covers 31 antiques. Actual coverage depends on OpenDota.':'请核对玩法与古董，再选择入藏。缺日期或日期越界的详情已排除。编号表覆盖 31 件古董，实际返回范围取决于 OpenDota。'}</p>
               {/* 1. Cleared heroes (verdigris badge, NEVER N5) */}
               <section class="mv-opendota-section mv-opendota-section--cleared">
                 <header class="mv-opendota-section-head">
                   <h3>
-                    {isEn ? 'Cleared Heroes' : '已通关凭证'}
+                    {isEn ? 'Review potential clears' : '待核对的通关候选'}
                     <span class="mv-badge mv-badge-verdigris">
                       {isEn ? 'Verdigris · Never N5' : '绿色铜绿 · 绝不标 N5'}
                     </span>
@@ -635,8 +665,8 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                 </header>
                 <p class="mv-opendota-section-note">
                   {isEn
-                    ? 'From recent wins. Because OpenDota omits difficulty, these never count toward your N5 wall.'
-                    : '来自最近胜局记录。由于 OpenDota 不含活动难度，此处只盖「已通关」铜绿章，绝不写入 N5 通关墙。'}
+                    ? 'Only event filters, dates and Radiant flags are checked. Select only personally confirmed Midway clears. Never adds N5.'
+                    : '这里只核到活动房型、日期和天辉判胜。请确认自己确实通关迷乱奇境，再手动勾选。不会写入 N5。'}
                 </p>
                 {syncResult.newClearedHeroes.length === 0 ? (
                   <div class="mv-opendota-empty">{isEn ? 'No new winning heroes detected.' : '未检测到新的胜局英雄。'}</div>
@@ -662,7 +692,7 @@ export function OpenDotaModal(props: OpenDotaModalProps): JSX.Element | null {
                           )}
                           <span class="mv-opendota-item-text">
                             <strong>{hero ? pickName(lang, hero) : heroId}</strong>
-                            <small>{isEn ? (already ? 'Already cleared' : 'Cleared (not N5)') : (already ? '已有通关凭证' : '已通关（非 N5）')}</small>
+                            <small>{isEn ? (already ? 'Already cleared' : 'I confirm this clear') : (already ? '已有通关凭证' : '我确认已通关（非 N5）')}</small>
                           </span>
                         </label>
                       );
