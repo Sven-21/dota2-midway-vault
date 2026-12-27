@@ -48,6 +48,10 @@
     "icons/vault-512.png",
     "icons/vault.svg",
     "manifest.webmanifest",
+    "radar/app.js",
+    "radar/index.html",
+    "radar/site.css",
+    "radar/snapshot.json",
     "sprites/antiques.webp",
     "sprites/heroes.webp",
     "sprites/items.webp",
@@ -65,5 +69,11 @@
   },
   "probe": [
     "index.html"
-  ]
+  ],
+  "reviewedRadar": {
+    "public/radar/app.js": "e80edb03e861c6f0d4bd9eb6eb4c7bf7331aac04f99f89c906b7def9e0c11d41",
+    "public/radar/index.html": "71026850d148ab2d86f083b78e9712bdae413baf5b2162fefabace723e41e8aa",
+    "public/radar/site.css": "5cde8725272c7abb97f429bb4431072f73240d22d325347c3a8f65a7c8af56c7",
+    "public/radar/snapshot.json": "95e49aa20f7828ede8d90c84eb73548b2ad1aecb70f0b0840d65eff0ca6f3086"
+  }
 }

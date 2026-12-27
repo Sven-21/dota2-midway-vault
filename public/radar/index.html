@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#181715">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; frame-src 'none'; object-src 'none'; form-action 'none'">
+  <title>攻略雷达 · 奇珍藏馆</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/vault.svg">
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="back" href="../index.html" aria-label="回到奇珍藏馆">‹　奇珍藏馆</a>
+    <a class="compact" href="https://www.dota2.com/patches" rel="noopener noreferrer" target="_blank">查官方补丁 ↗</a>
+  </header>
+  <main>
+    <div class="title">
+      <div>
+        <div class="eyebrow">迷乱奇境　/　资料索引</div>
+        <h1>攻略雷达</h1>
+        <p id="check">正在读取本站索引…</p>
+      </div>
+      <svg id="compass" role="img" aria-label="线索罗盘" fill="none" viewBox="-65 -65 130 130">
+ <defs><linearGradient id="c" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#e9bc78"/><stop offset="1" stop-color="#91643c"/></linearGradient><radialGradient id="bg"><stop stop-color="#49382d"/><stop offset="1" stop-color="#211d1a"/></radialGradient></defs>
+ <circle r="53" stroke="#88663b" fill="url(#bg)"/><circle r="48" stroke="#d6a865" stroke-dasharray=".8 4.23" stroke-width="4"/>
+ <g stroke="#725834" stroke-width="1"><circle r="27"/><circle r="42"/><path d="M-53 0H53M0-53V53M-33-33 33 33M33-33-33 33"/></g>
+ <path d="M0-60 5-51H-5ZM0 60 5 51H-5ZM60 0 51-5V5ZM-60 0-51-5V5Z" fill="#a97843"/>
+ <g transform="rotate(34)"><path d="M0-43 9 0H-9Z" fill="#ffdf96"/><path d="M0-43 9 0H0Z" fill="url(#c)"/><path d="M0 43 9 0H-9Z" fill="#c06344"/><path d="M0 43 0 0H-9Z" fill="#864736"/></g>
+ <circle r="7" fill="#2e261b" stroke="#f1c88b" stroke-width="2"/><circle r="2.8" fill="#f2c890"/>
+</svg>
+    </div>
+    <noscript>请在支持 JavaScript 的浏览器中使用筛选。</noscript>
+    <section id="controls" aria-label="攻略筛选" hidden>
+      <div class="bar"><label class="search"><svg viewBox="0 0 21 21" fill="none" stroke="currentColor" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.6 5.8 5.8" stroke-width="1.7"/></svg><input id="q" type="search" autocomplete="off" maxlength="54" placeholder="查英雄、纪念品或关键字" aria-label="搜索线索"></label><button class="compact" id="reset">重置</button></div>
+      <div class="fields" id="filters">
+      <select id="hero" aria-label="英雄"></select><select id="relic" aria-label="纪念品"></select>
+      <select id="tier" aria-label="活动难度"></select><select id="patch" aria-label="游戏补丁"></select>
+      </div>
+    </section>
+    <div class="results"><strong id="count" role="status"></strong></div>
+    <div id="cards" class="cards"></div>
+    <details class="callout">
+      <summary>资料适用哪个版本？</summary>
+      <p>卡片由编辑人工选录。作者的难度和版本说明保留原有范围，未注明时留空。版本未知的资料不会出现在指定补丁下。热修后请再核对游戏内说明。</p>
+      <p>本页没有连接实时数据服务，也没有把攻略热度、装备选择或通关率用于排序。打开原文会前往第三方网站。</p>
+      <a class="out" href="https://store.steampowered.com/news/app/570" rel="noopener noreferrer" target="_blank">查看 Dota 2 官方动态 ↗</a>
+    </details>
+  </main>
+  <footer>迷乱奇境 · 奇珍藏馆　<a href="../index.html#now">回到本局三选一</a></footer>
+</div>
+</body>
+</html>

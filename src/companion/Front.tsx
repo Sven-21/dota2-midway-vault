@@ -9,6 +9,7 @@ import { Rank, Partners, Source, Observed } from './Rank';
 import { Vault, Decision } from './Vault';
 import './front.css';
 import { version } from '../../package.json';
+import './skin.css';
 const offline = Boolean(window.__MIDWAY_INLINE_BUNDLE__);
 
 function HeroList({ v, wide = false }: { v: VM; wide?: boolean }) {
@@ -108,8 +109,10 @@ function Routes({ v }: { v: VM }) {
 }
 function ToolList({ v }: { v: VM }) {
   const { m, l, tool } = v;
+  const [warm, setWarm] = useState(() => document.documentElement.dataset.finish !== 'slate');
+  const [scale, setScale] = useState(() => document.documentElement.dataset.reader || '100');
   const rows: [Tool, string, string][] = [
-    ['sync', '公开对局与购买记录', 'Public matches & purchases'],
+    ['sync', '本人 UID · 公开对局与收藏', 'My UID · matches & collection'],
     ['scan', '截图识别', 'Scan a screenshot'],
     ['overlay', '局内悬浮速查', 'Compact overlay'],
     ['search', '全局搜索', 'Search everything'],
@@ -136,6 +139,34 @@ function ToolList({ v }: { v: VM }) {
         </p>
       </div>
       <div class="tv-box">
+        <button
+          class="tv-tool"
+          data-tool="finish"
+          onClick={() => {
+            document.documentElement.dataset.finish = warm ? 'slate' : 'brass';
+            setWarm(!warm);
+          }}
+        >
+          <span>{warm ? l('切换到蓝灰配色', 'Use slate colors') : l('切换到黄铜配色', 'Use brass colors')}</span>
+          <Icon id="swap" />
+        </button>
+        <div class="cr-size" role="group" aria-label={l('阅读字号', 'Reading size')}>
+          <b>{l('阅读字号', 'Text size')}</b>
+          {['100', '125', '150'].map((size) => (
+            <button
+              key={size}
+              data-size={size}
+              aria-pressed={scale === size}
+              onClick={() => {
+                document.documentElement.dataset.reader = size;
+                setScale(size);
+              }}
+            >
+              {size}%
+            </button>
+          ))}
+        </div>
+        <small class="tv-reader-hint">{l('配色和字号仅在本页生效', 'Display choices reset when reloaded')}</small>
         {rows
           .filter(([key]) => !offline || key !== 'sync')
           .map(([k, zh, eg]) => (
@@ -284,6 +315,16 @@ function Header({ v }: { v: VM }) {
         <span class="tv-version">
           {offline ? l('离线 ', 'Offline ') : ''}v{version}
         </span>
+        {!offline && (
+          <a class="cr-entry" href="./radar/index.html" data-action="radar-home" target="_blank" rel="noopener noreferrer"
+            aria-label={l('攻略雷达，在新标签页打开', 'Guide radar in Chinese, opens in a new tab')}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M16.6 7.4l-2.7 6.5-6.5 2.7 2.7-6.5z" />
+            </svg>
+            {l('攻略雷达', 'Radar')}
+          </a>
+        )}
         <button
           class="tv-icon"
           data-action="search"
@@ -330,27 +371,37 @@ function Hero({ v }: { v: VM }) {
     <div class="tv-current">
       <button class="tv-hero" data-action="heroes" onClick={() => m.open('heroes')}>
         <Pic v={v} obj={hero} size="hero" />
-        <strong>{name(hero)}</strong>
+        <span class="cr-name">
+          <small>{l('出战英雄', 'HERO')}</small>
+          <strong>{name(hero)}</strong>
+        </span>
         <Icon id="down" size={16} />
       </button>
-      {tab === 'build' ? (
-        <button
-          class="tv-link"
-          data-action="observed"
-          onClick={() => {
-            v.closeInspection();
-            m.go({ mode: mode === 'guide' ? 'observed' : 'guide' });
-          }}
-        >
-          {mode === 'guide' ? l('实战样本', 'Matches') : l('回到攻略', 'Guide')}
-          <Icon id="arrow" size={14} />
-        </button>
-      ) : (
-        <button class="tv-link" data-action="routes" onClick={() => m.open('routes')}>
-          {l('切换流派', 'Builds')}
-          <Icon id="arrow" size={14} />
-        </button>
-      )}
+      <div class="cr-hero-links">
+        {!offline && (
+          <button class="tv-link" data-action="uid" onClick={() => v.tool('sync')}>
+            {l('本人 UID', 'My UID')} <Icon id="arrow" size={14} />
+          </button>
+        )}
+        {tab === 'build' ? (
+          <button
+            class="tv-link"
+            data-action="observed"
+            onClick={() => {
+              v.closeInspection();
+              m.go({ mode: mode === 'guide' ? 'observed' : 'guide' });
+            }}
+          >
+            {mode === 'guide' ? l('实战样本', 'Matches') : l('回到攻略', 'Guide')}
+            <Icon id="arrow" size={14} />
+          </button>
+        ) : (
+          <button class="tv-link" data-action="routes" onClick={() => m.open('routes')}>
+            {l('切换流派', 'Builds')}
+            <Icon id="arrow" size={14} />
+          </button>
+        )}
+      </div>
     </div>
   );
 }

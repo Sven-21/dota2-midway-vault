@@ -4,17 +4,20 @@ Dota 2「迷乱奇境」的双语速查表与个人收藏册。选英雄，查�
 
 **[打开藏馆](https://sven-21.github.io/dota2-midway-vault/)**　·　[局内极速表](https://sven-21.github.io/dota2-midway-vault/?mode=overlay)　·　[试读一套流派](https://sven-21.github.io/dota2-midway-vault/?build=arc_warden__turret_lightning)　·　[下载 PC 离线 ZIP](https://github.com/Sven-21/dota2-midway-vault/releases/latest/download/dota2-midway-vault-offline.zip)
 
-**网页版 v1.5.0**　[英雄排行](https://sven-21.github.io/dota2-midway-vault/#rank) · [纪念品图鉴](https://sven-21.github.io/dota2-midway-vault/#vault) · [局内快选](https://sven-21.github.io/dota2-midway-vault/#now) · [原收藏柜](https://sven-21.github.io/dota2-midway-vault/#collection)
+**v1.6.0 网页入口**　[攻略雷达](https://sven-21.github.io/dota2-midway-vault/radar/index.html) · [英雄排行](https://sven-21.github.io/dota2-midway-vault/#rank) · [纪念品图鉴](https://sven-21.github.io/dota2-midway-vault/#vault) · [局内快选](https://sven-21.github.io/dota2-midway-vault/#now) · [原收藏柜](https://sven-21.github.io/dota2-midway-vault/#collection)
 
 网页与离线包分别发布。下载页的版本以 Release 标签为准。老用户可以继续用原网址，网页上的收藏沿用原存档。若仍看到旧界面，联网打开一次，关闭该站所有标签和主屏窗口后再开。请保留网站数据。
+
+工具菜单可以切换黄铜和蓝灰配色，选择 100%、125% 或 150% 字号。刷新后恢复默认显示。
 
 ## 第一次用
 
 1. **查本局出装**。在「出装」点头像，选英雄和难度。切换流派，看前期装备、古董优先和后期备选。点装备看配方与卷轴价。N1–3 和 N4 暂时沿用通用攻略，N5+ 只给有依据的路线加主推标记。
 2. **比较纪念品**。「纪念品」支持搜名称、别名和效果，在「局内快选」加两三件候选，比较当前流派的搭配、触发和限制。点加号记录装备和强化，或在对比卡里点「记入本局」。手记按本次点击顺序保存，刷新后清空。
-3. **看英雄样本**。「排行」可按判胜率、出场次数或出场率排序。点英雄进「实战样本」。要查看自己的记录，点「查询本人公开对局」，确认本人账号时勾选购买记录。只有接口提供时间时才会显示购买先后。详见[数据口径](docs/MATCH_DATA.md)。
+3. **看英雄样本**。「排行」仅含 12 月 13–15 日的历史样本，可按天辉判胜率、出场次数或出场率排序。点英雄进「实战样本」。要查看自己的记录，点「查询本人公开对局」，确认本人账号时勾选购买记录。只有接口提供时间时才会显示购买先后。详见[数据口径](docs/MATCH_DATA.md)。
 4. **记收藏**。从「收藏」进入原来的收藏柜，点印章记进度，误点可撤销。截图识别在本地运行。想看完整的英雄技能改动、收藏进度和旧版流派页，也从这里进入。
 5. **分享和速查**。右上角工具菜单保留局内悬浮速查、中英文切换、海报与好友对卡。分享攻略链接不带存档。带 `#c=` 的对卡链接只读预览部分收藏，不含昵称和置顶信息。
+6. **查外部攻略**。从页顶「攻略雷达」看全部资料，或从出装列表下方按当前英雄和难度查找。原文链接由编辑选录。没有明确难度时可放宽筛选，不会自动套用到 N4。网页版提供这项中文索引，独立离线文件不含外部攻略页。
 
 <details>
 <summary>查看 v1.4.2 收藏柜与局内速查的参考画面</summary>
@@ -42,7 +45,7 @@ Dota 2「迷乱奇境」的双语速查表与个人收藏册。选英雄，查�
 | 英雄与流派 | 31 位英雄、93 套编辑推荐、126 条纪念品搭配提示 |
 | 活动升级 | 22 位英雄共 40 条已核对提示，区分直接技能改动和可选强化词缀 |
 | 收藏与速查 | 31 件古董，其中成就池 26 选 22。186 件纪念品，其中 184 件计入对卡。另收录 155 件常规装备 |
-| 版本口径 | v1.5.0 于 2026-12-26 复核。客户端构建 7052，社区战绩快照 2026-12-15 |
+| 版本口径 | v1.6.0 沿用 2026-12-26 的目录。客户端构建 7052，社区战绩快照 2026-12-15 |
 
 推荐路线是编辑建议，实际购买以当局掉落、商店和游戏内说明为准。未确认的升级没有推测数值。社区数据中的 500 万是查询的对局编号跨度，活动样本为 2,883,245 局，其中 352,884 局属于上游定义的高分段。高分段局数与 N5 胜局是不同指标。
 
@@ -54,7 +57,7 @@ Dota 2「迷乱奇境」的双语速查表与个人收藏册。选英雄，查�
 
 ## 本地运行
 
-Node.js 22.12+，Python 3.10+。日常构建直接从仓库内的数据快照读取，不需要 API 密钥或下载原始游戏文件。
+建议使用与发布流程一致的 Node.js 22 LTS（22.12 以上）和 Python 3.10+。日常构建直接从仓库内的数据快照读取，不需要 API 密钥或下载原始游戏文件。
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -76,7 +79,7 @@ python3 -B scripts/verify_release.py
 
 ## English
 
-[Midway Vault](https://sven-21.github.io/dota2-midway-vault/) is an unofficial bilingual Dota 2 Midway of Madness companion. Choose **EN** at the top, pick a hero, compare builds and open the in-game view. No account is required. Collection progress stays in the current browser. Export a personal JSON backup before changing devices, browsers or offline files. Shared collection links open in read-only mode. See [Releases](https://github.com/Sven-21/dota2-midway-vault/releases) for a standalone desktop build.
+[Midway Vault](https://sven-21.github.io/dota2-midway-vault/) is an unofficial bilingual Dota 2 Midway of Madness companion. Switch to English in Tools, pick a hero, compare builds and open the in-game view. The web edition also links to a curated Chinese-language guide index. No account is required. Collection progress stays in the current browser. Export a personal JSON backup before changing devices, browsers or offline files. Shared collection links open in read-only mode. See [Releases](https://github.com/Sven-21/dota2-midway-vault/releases) for a standalone desktop build.
 
 ## 许可与反馈
 

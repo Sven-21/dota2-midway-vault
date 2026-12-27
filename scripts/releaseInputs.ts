@@ -38,7 +38,18 @@ export function assertPublicInputs(root: string): void {
   checkDirectory(root, 'data', REQUIRED_DATA);
   checkDirectory(root, 'public', PUBLIC_FILES);
   checkDirectory(root, 'probe', inputSpec.probe);
+  const radar = new Map(Object.entries(inputSpec.reviewedRadar));
+  for (const required of ['radar/index.html', 'radar/snapshot.json', 'radar/app.js', 'radar/site.css']) {
+    if (!PUBLIC_FILES.includes(required)) throw new Error('Missing approved radar file');
+  }
+  if (radar.size !== 4 || PUBLIC_FILES.filter(file => file.startsWith('radar/')).length !== radar.size) {
+    throw new Error('Unexpected radar inventory');
+  }
   for (const file of PUBLIC_FILES) {
+    if (file.startsWith('radar/')) {
+      const actual = createHash('sha256').update(readFileSync(resolve(root, 'public', file))).digest('hex');
+      if (radar.get('public/' + file) !== actual) throw new Error('Unreviewed radar input');
+    }
     if (!/\.(?:webp|png|svg|jpe?g)$/i.test(file)) continue;
     const hash = createHash('sha256').update(readFileSync(resolve(root, 'public', file))).digest('hex');
     if (reviewed.get('public/' + file) !== hash) throw new Error('Unreviewed public image');

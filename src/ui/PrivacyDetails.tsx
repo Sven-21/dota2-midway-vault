@@ -20,6 +20,13 @@ export function PrivacyDetails({ en }: { en: boolean }): JSX.Element {
               ? ' GitHub Pages logs visitor IPs for security. Find Player sends the account ID to OpenDota, which sees your IP. Sync reads public match details. Opting in displays your purchase times. Preview and manual tier labels clear on close. Check for updates contacts GitHub. Both features are optional.'
               : ' GitHub Pages 出于安全目的记录访问 IP。点「查询玩家」会向 OpenDota 发送好友 ID，对方可见请求 IP。确认同步后再查公开对局。勾选后显示本人购买时间，预览及自标难度在关闭时清除。查新会访问 GitHub。两项功能均可跳过。')}
         </p>
+        {!offline && (
+          <p><strong>{en ? 'Guide radar' : '攻略雷达'}</strong>
+            {en
+              ? ' Filters run on this page. Opening a source takes you to another site, which can see your IP.'
+              : ' 本页筛选不会上传搜索词。点原文或官方更新会前往其他网站，对方可见访问 IP。'}
+          </p>
+        )}
         <p><strong>{en ? 'Sharing' : '发给朋友之前'}</strong>
           {en
             ? ' Anyone with a compare link can read the shared progress. Posters show the name you enter. Keep JSON backups private. They can include your nickname and pins.'

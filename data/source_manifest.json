@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.26-v1.5.0",
+  "catalogVersion": "2026.12.26-v1.6.0",
   "dataUpdated": "2026-12-26",
   "gameVersion": "7052",
   "sources": [
@@ -128,7 +128,7 @@
     "zhItemsCovered": 155,
     "itemIdMapEntries": 481,
     "catalogLiteBytes": 153596,
-    "catalogLiteGzipBytes": 22371,
+    "catalogLiteGzipBytes": 22372,
     "catalogFullBytes": 841018,
     "aliasesBytes": 8756,
     "itemIdMapBytes": 52838,
