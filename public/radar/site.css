@@ -1,0 +1,56 @@
+*{box-sizing:border-box;min-width:0}button,input,select{font:inherit;color:inherit;background:none;border:none;line-height:1.4}button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:#f7dc9a18;touch-action:manipulation}button,select{min-height:44px}button:active,a:active{opacity:.73}:focus-visible{outline:2px solid #efce84;outline-offset:3px}[hidden]{display:none!important}body,html{margin:0;min-height:100%;color-scheme:dark;background:#181715;color:#f8f2e8;font:400 100%/1.6 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:root{--hint:#ccbdac;--gold:#efc480;--sage:#8ed3b7;--line:#d4ae7a33;--box:#26231f;--fg:#f8f2e8;--mute:#c8b59b}
+p,h1,h2,h3{margin:0}a{color:var(--gold);text-underline-offset:4px}button{text-align:center}a:hover{color:#ffe5a8}
+.page{max-width:840px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) clamp(14px,4.3vw,26px) max(34px,env(safe-area-inset-bottom))}
+.top,.bar,.results,.meta,.tagline,.byline,.bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.top,.bar,.results,.meta,.tagline,.bottom{flex-wrap:wrap}
+.top{padding:1px 0 9px;border-bottom:1px solid var(--line);gap:7px}
+.back,.compact,.outline,.out,.text{display:inline-flex;gap:3px;align-items:center;justify-content:center;min-height:44px;font-size:.94rem;text-decoration:none;font-weight:550;padding:7px 11px;border-radius:12px}
+.back{color:#e7d8c3;padding-left:0;gap:1px}
+.title{display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,26vw,128px);align-items:center;gap:5px;padding:20px 0 17px;background:radial-gradient(ellipse at 88% 60%,#e4a53c0f,transparent 60%)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;color:var(--gold)}
+h1,h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;line-height:1.23;font-weight:710;letter-spacing:.055em}
+h1{font-size:clamp(2.08rem,9vw,2.9rem);margin:6px 0}
+h2{font-size:1.4rem}#check{font-size:.84rem;color:var(--hint)}#compass{width:100%;filter:drop-shadow(0 5px 9px #0806048c)}
+.search{display:flex;align-items:center;gap:9px;flex:1 1 11rem}.search svg{flex:0 0 auto;color:var(--mute)}
+input,select,.search{display:block;width:100%;border:1px solid #554733;background:#211f1b;padding:10px 12px;border-radius:12px;min-height:46px;font-size:max(16px,1rem)}
+.search{display:flex;padding-block:0}.search:focus-within{border-color:var(--gold)}.search input{padding:0;min-height:44px;outline:0;background:transparent;border:0}
+input::placeholder,textarea::placeholder{color:#c4b5a3;opacity:1}option{color:var(--fg);background:#221f1a}.compact,.outline{color:#e4cfaa;border:1px solid #70593d;background:#302820}.outline{padding-inline:14px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.fields select{padding-inline:10px}select.picked{border-color:#d09b56;color:var(--gold)}
+.results{font-size:.95rem;color:var(--hint);margin:6px 0 4px}.results strong{font-weight:520}.text{color:var(--gold);padding:6px 0}.text[aria-pressed=true]{color:#9de0bf}
+.cards{display:grid;align-items:stretch;gap:12px}
+.card,.callout,.empty{position:relative;border-radius:18px;padding:16px;background:linear-gradient(136deg,#2c2823,#24211e);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 #fff1}
+.card{display:flex;flex-direction:column;gap:10px}
+.byline{align-items:center;justify-content:flex-start}
+.portrait,.glyph{display:grid;place-items:center;flex:none;width:60px;aspect-ratio:1.28;border-radius:11px;background-color:#3c3429;box-shadow:0 0 0 1px #917049,0 4px 14px #0003;position:relative;overflow:hidden}
+.portrait .cropper{position:absolute;width:139%;height:100%;background-image:url(../sprites/heroes.webp);background-size:800% 400%}
+.glyph{font:700 1.16rem "Songti SC","STSong",serif;background:radial-gradient(circle at 50% 50%,#57472f,#332a20);color:var(--gold);letter-spacing:.03em}
+.glyph::after{content:'';position:absolute;inset:4px;border:1px solid #f0b87344;border-radius:8px}
+h3{font-size:1.15rem;letter-spacing:.01em;line-height:1.42;font-weight:640;text-wrap:pretty}
+.label{font-size:.82rem;color:#e1bc81;margin-bottom:3px}
+.note,.notice{font-size:.96rem;color:#e3d6c4;line-height:1.72}.notice{margin:6px 0 12px;color:var(--hint)}
+.tagline{gap:6px;justify-content:flex-start}.tag{border-radius:7px;font-size:.83rem;padding:3px 8px;background:#40372b;color:#ecd2aa;max-width:100%}.tag.age{color:#f2b09c;background:#472c25}.tag.safe{color:#a8dfc4;background:#263f35}
+.meta{gap:6px;color:var(--hint);font-size:.84rem;line-height:1.55;margin-top:auto}
+.bottom{padding-top:7px;border-top:1px solid var(--line);justify-content:flex-start;gap:10px}
+.out{padding:4px 0;color:var(--gold);gap:8px;min-height:43px}.bottom a{margin-left:auto}
+.empty{display:grid;gap:10px;text-align:center;color:var(--hint);align-content:center;min-height:154px}.empty b{color:var(--fg)}
+.callout{margin:14px 0;border-left:3px solid var(--gold);border-radius:6px 14px 14px 6px}
+.callout b{color:#f4d39a}.callout p{font-size:.92rem;color:var(--hint);margin:5px 0}
+summary{min-height:44px;align-content:center;color:#efd49f;font-weight:540;padding:9px 0}
+details p,footer{color:var(--hint);font-size:.9rem}footer{border-top:1px solid var(--line);font-size:.84rem;margin-top:28px;padding:17px 0}footer p{padding:6px 0}footer span{color:#ede1cb}footer a{display:inline-block;min-height:44px;padding:8px 0}
+@media(min-width:42rem){.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}.card{padding:19px}.empty{grid-column:1/-1}.fields#filters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:22rem){.top{gap:3px}.back,.compact{font-size:.87rem}.card{padding:14px}.portrait,.glyph{width:48px}.title{grid-template-columns:minmax(0,1fr) 69px}.bar{gap:7px}}
+@media(max-width:18.8rem){.fields{grid-template-columns:1fr}.byline{flex-wrap:wrap}}
+.top .compact{display:inline-flex;text-decoration:none;padding:7px 13px}
+.out{min-height:44px}
+.card h2{font:550 1.12rem/1.5 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.01em}
+#controls{margin-top:6px}
+.tagline{justify-content:flex-start;gap:6px}
+.callout{margin-top:24px}
+.callout summary{font-size:1rem;color:var(--gold)}
+.compact,.outline{max-width:100%}
+.empty .outline{justify-self:center}
+.card .bottom{margin-top:auto}
+.card .byline h2{text-wrap:balance}
+@media (max-width:360px){.byline{align-items:flex-start}.fields select{padding-inline:6px}}

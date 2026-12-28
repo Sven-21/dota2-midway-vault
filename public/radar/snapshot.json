@@ -1,0 +1,66 @@
+{
+  "schema": "midway.guide-links/v1",
+  "reviewedOn": "2026-12-27",
+  "cards": [
+    {
+      "source": "哔哩哔哩 · 视频",
+      "title": "军团第一件大装怎么选",
+      "note": "重点看第一笔大额支出前留了哪些过渡装。视频标题提到难度 6 至 11，按 N5+ 收录。",
+      "evidence": "标题索引",
+      "url": "https://www.bilibili.com/video/BV1vSCpzJEJj/",
+      "heroes": [
+        "legion_commander"
+      ],
+      "relics": [],
+      "tiers": [
+        "N5+"
+      ],
+      "patch": null,
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "source": "Riggola · 互动指南",
+      "title": "按英雄对照 N5 路线",
+      "note": "先选英雄，再检查强化条件和商店选择。项目介绍写明适用难度 5，部分英雄的覆盖情况仍需核实。",
+      "evidence": "项目说明",
+      "url": "https://riggola.github.io/midway-of-madness/",
+      "heroes": [],
+      "relics": [],
+      "tiers": [
+        "N5+"
+      ],
+      "patch": null,
+      "publishedAt": null
+    },
+    {
+      "source": "Steam 社区 · 玩家攻略",
+      "title": "军团和玛西怎样分工",
+      "note": "队内先商量谁切入、谁负责续航，再看各自的核心装备。作者提到 12 月 12 日调整，后续改动需要另行核对。",
+      "evidence": "标题索引",
+      "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3855898861",
+      "heroes": [
+        "legion_commander",
+        "marci"
+      ],
+      "relics": [],
+      "tiers": [],
+      "patch": null,
+      "publishedAt": null
+    },
+    {
+      "source": "MidwayWiki · 图鉴",
+      "title": "石堂城护手与能手之爪",
+      "note": "先读条目里的触发条件，回到藏馆再比较和本局流派的配合。图鉴没有提供掉率或实战强度排名。",
+      "evidence": "目录核对",
+      "url": "https://midwaywiki.com/zh/souvenirs",
+      "heroes": [],
+      "relics": [
+        "item_dark_carnival_relic_stonehall_gauntlet",
+        "item_dark_carnival_relic_adepts_talon"
+      ],
+      "tiers": [],
+      "patch": null,
+      "publishedAt": null
+    }
+  ]
+}

@@ -1,14 +1,14 @@
 {
   "name": "迷乱奇境 · 奇珍藏馆",
   "short_name": "奇珍藏馆",
-  "description": "迷乱奇境的出装速查、纪念品对比、英雄历史排行与个人收藏",
+  "description": "迷乱奇境的出装速查、纪念品对比、历史样本、攻略雷达与个人收藏",
   "lang": "zh-CN",
   "id": "./",
   "scope": "./",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#121823",
-  "theme_color": "#121823",
+  "background_color": "#161413",
+  "theme_color": "#161413",
   "icons": [
     {
       "src": "./icons/vault-192.png",

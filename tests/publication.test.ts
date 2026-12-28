@@ -21,7 +21,9 @@ beforeEach(() => {
   }
   for (const name of spec.public) {
     put('public/' + name, {});
-    if (/\.(?:webp|png|svg)$/.test(name)) copyFileSync('public/' + name, join(root, 'public', name));
+    if (/\.(?:webp|png|svg)$/.test(name) || name.startsWith('radar/') || name === 'r6/index.html') {
+      copyFileSync('public/' + name, join(root, 'public', name));
+    }
   }
   for (const name of spec.probe) put('probe/' + name, {});
   expect(() => assertPublicInputs(root)).not.toThrow();
@@ -54,7 +56,19 @@ it('rejects a replacement image even when it has an approved name', () => {
   expect(() => assertPublicInputs(root)).toThrow('Unreviewed public image');
 });
 
+it('rejects an unreviewed preview and any additional report', () => {
+  put('public/r6/index.html', { unreviewed: true });
+  expect(() => assertPublicInputs(root)).toThrow('Unreviewed preview input');
+  put('public/r6/export.json', {});
+  expect(() => assertPublicInputs(root)).toThrow('Unapproved input');
+});
+
 it('blocks a recent match in a catalog even without a player name', () => {
   put('data/aliases.json', { version: 1, heroes: [{ match_id: 1 }], antiques: [], souvenirs: [], effects: [] });
   expect(() => assertPublicInputs(root)).toThrow('Private profile data');
+});
+
+it.each(['radar/index.html', 'radar/snapshot.json', 'radar/app.js', 'radar/site.css'])('rejects unreviewed replacement of %s', file => {
+  put('public/' + file, { unreviewed: true });
+  expect(() => assertPublicInputs(root)).toThrow('Unreviewed radar input');
 });

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-b9f/enCVzeQnHNDHcA4RaZg6N0G9cvwlmJKEYWIDp4k='; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#191613"><title>逐局复盘 R6 试玩 · 奇珍藏馆</title>
+<style>
+*{box-sizing:border-box;min-width:0}html{font:100%/1.56 "PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;background:#171513;color:#f9efde;color-scheme:dark;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at top right,#472921,transparent 32rem);min-height:100vh}main{margin:auto;max-width:720px;padding:16px clamp(12px,4vw,26px) 48px}header,.line,.switch,.inline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+header{color:#f5cd85;letter-spacing:.05em;font-weight:650}h1{font:700 2rem/1.35 "Songti SC","STSong",serif;letter-spacing:.05em;margin:20px 0 4px}h2,h3{font-size:1.12rem;margin:20px 0 10px}h3{border-top:1px solid #493c31;padding-top:16px}p{color:#d4c5b1;font-size:.95rem;margin:6px 0 14px}small,.hint,legend{font-size:.86rem;color:#c9b69c}small{display:block}b{font-weight:600}button,input,select,summary{font:inherit;color:inherit;min-height:44px;max-width:100%;accent-color:#eeca83}button,input,select{border:1px solid #64503b;border-radius:12px;background:#31261e;color:#fad89c;padding:8px 11px}button,summary,select,label{cursor:pointer;touch-action:manipulation}button:active{filter:brightness(1.23)}:focus-visible{outline:2px solid #a2e2cc;outline-offset:2px}
+#clear{background:none;border:none}#drop{display:grid;justify-items:center;background:#2c241e;border:1px dashed #c29867;gap:6px;border-radius:18px;margin:18px 0 12px;padding:23px 12px;font-size:1.1rem;width:100%}#drop.hot{background:#553e28}#drop i{font:1.45rem/1.4 system-ui;border-radius:14px;background:#493421;width:40px;height:40px}
+.pair,.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cols>:only-child{grid-column:1/-1}
+section,details{border:1px solid #45392d;background:#25211d;border-radius:18px;padding:clamp(12px,3.7vw,21px);margin:15px 0}summary{color:#ffd999;padding:9px 0}details{padding-block:6px}pre{white-space:pre-wrap;background:#191715;padding:12px;border-radius:12px;color:#e2cda9;font-size:.88rem}code{overflow-wrap:anywhere}
+.tag{display:inline-block;border-radius:12px;padding:5px 10px;font-size:.88rem;background:#42301f;color:#ffdc98}.authorized{background:#203635;color:#b5e5dc}.anonymous{color:#d6cbff;background:#383349}
+fieldset{padding:10px;border:1px solid #554534;border-radius:15px;margin:16px 0}fieldset small{margin-bottom:6px}.choice,#authline{display:flex;align-items:center;gap:8px;padding:9px;border-radius:12px;background:#191817}.choice:has(:checked){box-shadow:inset 0 0 0 1px #e4b572;background:#362c20}input[type=checkbox]{flex:none;min-height:20px;width:20px;height:20px;margin:0}#authline{margin:12px 0}.fill{display:grid;gap:5px;margin:7px 0 12px}.inline input{flex:1}.major,[aria-pressed=true]{background:#edc17b;color:#332519;font-weight:650}.switch{justify-content:flex-start;margin:15px 0}.pick label{font-size:.9rem}select{width:100%;font-size:1rem;padding:9px 5px;margin-top:6px}#info{margin:12px 2px;font-size:.92rem;color:#a6d4bf}#info.bad{color:#ffc1a8}#results{scroll-margin-top:12px}#stats{margin-top:13px}.stat,.slot,.tr{border-top:1px solid #473c33;padding:10px 0}.stat{text-align:center;font-size:1.12rem}.cols>span{display:block;padding:7px;background:#382c23;border-radius:9px;color:#ffda9b}.cols>span+span{background:#20332f;color:#a8dfcc}.stat .cols{margin-top:5px}.slot{display:grid;grid-template-columns:14px 1fr;align-items:center;gap:5px}.tr time{display:block;text-align:center;color:#d9c8ac;margin-bottom:5px}#done{width:100%}[hidden]{display:none!important}
+@media(max-width:360px){.choice{padding:7px;gap:6px;flex-wrap:wrap}.pair,.cols{gap:6px}fieldset{padding:7px}button{padding-inline:7px}.pick{grid-template-columns:1fr}}
+
+html{scroll-padding-top:7.75rem}header>span{flex:1}header button{padding:6px;font-size:.89rem}
+.sticky{position:sticky;top:0;z-index:4;background:#191613fa;margin:0 -4px 10px;padding:6px 4px;border-bottom:1px solid #62472f66}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:16px;background:#302820;padding:4px}
+nav button{border:0;padding:6px 2px;background:none;color:#e0c9af;font-size:.93rem;font-weight:600}
+nav button[aria-pressed=true]{background:linear-gradient(140deg,#fee1aa,#e9b267);color:#332013}nav [data-mode=n4][aria-pressed=true]{background:#a7ddc6;color:#1c3225}
+#scope{padding:5px 5px 1px;color:#d7c4a6}.pick{margin-block:10px}
+#mineView>p:first-child{margin:8px 0}.face{display:inline-block;aspect-ratio:16/9;width:min(100%,6.8rem);flex:none;vertical-align:middle;background-image:url("../sprites/heroes.webp");background-size:800% 400%;background-repeat:no-repeat;border-radius:10px;box-shadow:0 0 0 1px #ffe8c82e}
+.choice .face{display:block;margin:3px 0;width:min(100%,68px)}.faces>div{text-align:center;color:#f8d397}.faces>div+div{color:#a8dfca}.faces b{display:block;padding:6px 0 0}
+.shortcuts{margin:12px 0}.switch button{flex:1;padding:8px;min-width:min(5.2rem,100%)}.switch button[aria-pressed=true] small{color:inherit}
+.chief,.jump{display:flex;align-items:center;gap:10px}.chief .face{width:min(6rem,29vw)}.chief h2{font-size:1.24rem;margin:8px 0}
+#relics .tag{margin-bottom:6px}#record{color:#f1d4af}.note,#pin{background:#1c1916;border-radius:12px;padding:12px;margin:12px 0}#added b{color:#a2e1c4}#gone b,#pin{color:#f8c586}#gone{margin-top:6px}.wide{width:100%;padding:10px}.step{display:grid;align-items:center;grid-template-columns:auto 1fr auto;gap:8px;margin:9px 0}
+.step input{width:100%;margin:0;padding:0}#matrix>.cols{margin-top:6px}.jump{width:100%;justify-content:space-between;text-align:left;margin:7px 0}.jump b{flex:none}.jump[aria-pressed=true] small{color:inherit}button:disabled{opacity:.57;cursor:default}
+#results #done{width:auto}.line h2{margin:8px 0}.empty{padding:6px 0}#events time{color:#f8d8a6}.quiet{font-size:.8rem;color:#c8b29c;text-align:center;margin:14px 0}
+@media(max-width:24rem){.pick{grid-template-columns:1fr}.step button{padding:6px}.step{gap:4px}.choice{flex-wrap:wrap}.switch button{padding:5px}.faces .face{width:min(100%,5.6rem)}nav button{font-size:.86rem}.chief h2{font-size:1.08rem}}
+@media(max-height:430px){.sticky{position:static}html{scroll-padding-top:1rem}}
+
+.mark{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.9rem;color:#e9d5bc}.mark select{width:auto;flex:1}#roster{margin-block:10px}#roster summary{display:list-item}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.player{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:9px 7px;margin-block:6px;width:100%;text-align:left}.player .face{width:42px}.player i{height:4px;display:block;background:currentColor;margin-top:6px;border-radius:4px}.player b{font-variant-numeric:tabular-nums}.faces{margin-top:17px}.mark small{flex-shrink:0}
+@media(max-width:22rem){.player{grid-template-columns:minmax(0,1fr) auto}.player .face{display:none}.tabs button{padding-inline:1px}}
+
+a{color:#eac789;text-underline-offset:4px}.home{display:flex;align-items:center;min-height:44px;margin-right:auto;text-decoration:none}
+.title h1{margin:10px 0}.title{margin-bottom:4px}#drop{position:relative;text-align:center;background:#2c241e;color:#ffda9b;cursor:pointer}#drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#drop:focus-within{outline:2px solid #a2e2cc;outline-offset:3px}
+#roster{margin:12px 0}.faces .face{box-shadow:0 0 0 1px #ffe8c82e,0 5px 15px #12090559}
+.cardtitle{font-size:1rem;color:#f1d19a}#scope{text-align:center}
+@media(min-width:560px){.faces .face{width:9rem}.pick select{padding:10px}.title h1{font-size:2.25rem}}
+@media(max-width:420px){section{padding:12px}.pick{grid-template-columns:repeat(2,minmax(0,1fr))}.pick select{padding-inline:4px}.faces .face{width:min(100%,7rem)}.title h1{font-size:1.7rem}}
+@media(max-width:20rem){.pick{grid-template-columns:1fr}.title h1{font-size:1.5rem}}
+</style></head>
+<body><main id="top" tabindex="-1">
+<header><a class="home" href="../">‹ 奇珍藏馆</a><button id="font" aria-label="切换阅读字号">100%</button><button id="clear">清空本页</button></header>
+<div class="line title"><h1>逐局复盘</h1><span class="tag">R6 试玩</span></div>
+<div class="sticky"><nav aria-label="选择来源"><button data-mode="demo">小队演示</button><button data-mode="n4">军团 N4</button><button data-mode="mine">我的战报</button></nav><small id="scope" role="status"></small></div>
+<div id="mineView" hidden><p>战报只在当前页面处理，不上传文件，不访问你的收藏。请选择有权查看的精简文件。</p>
+<label id="drop"><input type="file" accept=".json,application/json" aria-label="选择本地战报 JSON" autocomplete="off" id="file"><i aria-hidden="true">↓</i><b>选择文件或拖入这里</b><small>一份 JSON · 最多 96 KiB · 1 至 5 局</small></label><button id="trySample" class="wide">没有文件？用模拟数据试导入</button>
+
+<p id="info" role="status" aria-live="polite">请先移除账号、昵称、密钥和无关成员。</p>
+<section id="pending" hidden><h2>选择复盘成员</h2><div id="choices"></div>
+<label id="authline"><input id="auth" type="checkbox" autocomplete="off">我有权在这台设备查看所选成员的记录。</label>
+<div class="pair"><button id="cancel">取消</button><button id="confirm" class="major">查看所选</button></div></section>
+<section id="lookup" hidden><label for="manual">按编号查找本页已导入的对局</label><div class="inline"><input id="manual" type="password" inputmode="numeric" autocomplete="off" placeholder="仅本机查找"><button id="search">定位</button></div></section>
+</div><section id="results" hidden tabindex="-1"></section>
+<section id="trace" hidden></section>
+<details id="help"><summary>支持哪些文件？如何保护隐私？</summary>
+<p>仅导入自己有权使用的精简文件。拒绝完整账号导出、额外字段、不同来源混装。选择或拖入后会先在本机检查整份文件，确认后只保留勾选项。未勾选的局会跳过。</p>
+<p>下例只说明格式，数值为合成示意。已有授权的本地记录用 authorized，匿名单人观察用 anonymous，模拟用 synthetic。后两种不接受编号。</p>
+<pre>{"schema":"midway.local/1",
+ "source":"synthetic",
+ "matches":[{"difficulty":"N4",
+ "players":[{"player_slot":0,
+ "hero_id":104,"deaths":0,
+ "item_0":"item_blink",
+ "purchase_log":[{"time":240,
+ "key":"blink"}]}]}]}</pre>
+<p>每局需有 players，另可提供 match_id、duration（秒）和 difficulty（N1 至 N5、N5+）。授权文件缺少对局编号时，勾选后需补填。成员用 0–3 的同边位置，匿名单人可不填。要增加成员，复制 players 内的对象并分配不同位置。可选 hero_id、hero_damage、hero_healing、deaths、item_0 至 item_5、item_neutral、purchase_log。事件 time 是 −86400 至 86400 内的整数秒。开局前和超出局长的时间单独标注，每人最多 96 条。空栏填 0，未采集可省略或填 null。无法识别的事件物品不保留原始名称。</p>
+<p>也可导入精简的单局对象，顶层同时提供 game_mode 19、lobby_type 12 和 players，按本地授权文件处理。该标记仅作格式筛选，未在线验证。编号仅用于本页去重与定位。</p>
+<p>导入只在本页内存处理，不上传或记入收藏。切换来源会取消未确认的选择，已确认的战报保留到清空或离开页面。未勾选成员不进入复盘。文件来源由你声明，不代表官方认证。</p>
+</details>
+<p class="quiet">R6 试玩 · 战报仅在本页处理<br>玩家自制 · <a href="../credits.txt">来源与署名</a></p><noscript>请启用 JavaScript 查看互动复盘。</noscript></main>
+<script type="application/json" id="book">{"heroes":{"113":"天穹守望者","2":"斧王","150":"贝格至友","5":"水晶室女","55":"黑暗贤者","135":"破晓辰星","50":"戴泽","72":"矮人直升机","123":"森海飞霞","74":"祈求者","90":"光之守卫","145":"凯","23":"昆卡","155":"朗戈","104":"军团指挥官","25":"莉娜","136":"玛西","129":"玛尔斯","9":"米拉娜","138":"琼英碧灵","111":"神谕者","98":"伐木机","128":"电炎绝手","35":"狙击手","71":"裂魂人","105":"工程师","95":"巨魔战将","70":"熊战士","40":"剧毒术士","126":"虚无之灵","21":"风行者"},"names":{"aether_lens":"以太透镜","aghanims_shard":"阿哈利姆魔晶","ancient_janggo":"韧鼓","arcane_blink":"秘奥闪光","arcane_boots":"奥术鞋","armlet":"莫尔迪基安的臂章","assault":"强袭胸甲","belt_of_strength":"力量腰带","berserkers_sabatons":"莫尔迪基安的护足","bfury":"狂战斧","black_king_bar":"黑皇杖","blade_of_alacrity":"欢欣之刃","blades_of_attack":"攻击之爪","blight_stone":"枯萎之珠","blink":"闪烁匕首","blitz_knuckles":"闪电指套","bloodstone":"血精石","bloodthorn":"血棘","boots":"速度之靴","boots_of_bearing":"宽容之靴","boots_of_elves":"精灵布带","bracer":"护腕","broadsword":"阔剑","broom_handle":"扫帚柄","buckler":"玄冥盾牌","butterfly":"蝴蝶","caduceus":"双蛇杖","chainmail":"锁子甲","chasm_stone":"裂隙之石","circlet":"圆环","claymore":"大剑","cloak":"抗魔斗篷","consecrated_wraps":"圣化护服","crellas_crozier":"克莱拉牧杖","crimson_guard":"赤红甲","crown":"王冠","cyclone":"Eul的神圣法杖","dagon_5":"达贡之神力","dark_carnival_socket_tool_cleanse":"清洗工具","dark_carnival_socket_tool_duplicate":"复制工具","dark_carnival_socket_tool_extract":"提取工具","dark_carnival_socket_tool_upgrade":"升级工具","dc_boots_of_bearing":"宽容之靴","dc_tranquil_boots":"静谧之鞋","demon_edge":"恶魔刀锋","desolator":"黯灭","devastator":"圣斧","diadem":"宝冕","dragon_lance":"魔龙枪","eagle":"鹰歌弓","echo_sabre":"回音战刃","energy_booster":"能量之球","ethereal_blade":"虚灵之刃","falcon_blade":"猎鹰战刃","fluffy_hat":"毛毛帽","force_staff":"原力法杖","gauntlets":"力量手套","ghost":"幽魂权杖","glimmer_cape":"微光披风","gloves":"加速手套","greater_crit":"代达罗斯之殇","guardian_greaves":"卫士胫甲","gungir":"缚灵索","harpoon":"鱼叉","headdress":"恢复头巾","helm_of_iron_will":"铁意头盔","hurricane_pike":"飓风长戟","hydras_breath":"怪蛇之息","hyperstone":"振奋宝石","kaya":"慧光","kaya_and_sange":"散慧对剑","lesser_crit":"水晶剑","lifesteal":"吸血面具","maelstrom":"漩涡","mage_slayer":"法师克星","manta":"幻影斧","mantle":"智力斗篷","mask_of_madness":"疯狂面具","mekansm":"梅肯斯姆","meteor_hammer":"陨星锤","mithril_hammer":"秘银锤","mjollnir":"雷神之锤","monkey_king_bar":"金箍棒","moon_shard":"银月之晶","mystic_staff":"神秘法杖","necronomicon":"死灵书","necronomicon_2":"死灵书","necronomicon_3":"死灵书","null_talisman":"空灵挂件","oblivion_staff":"空明杖","octarine_core":"玲珑心","ogre_axe":"食人魔之斧","orb_of_frost":"冰霜之珠","orb_of_venom":"淬毒之珠","orchid":"紫怨","overwhelming_blink":"盛势闪光","pavise":"长盾","pers":"坚韧球","phase_boots":"相位鞋","phylactery":"灵匣","pipe":"洞察烟斗","platemail":"板甲","point_booster":"精气之球","power_treads":"动力鞋","quarterstaff":"短棍","quelling_blade":"压制之刃","radiance":"辉耀","reaver":"掠夺者之斧","recipe_necronomicon":"图纸（死灵书）","refresher":"刷新球","relic":"圣者遗物","ring_of_basilius":"王者之戒","ring_of_health":"治疗指环","ring_of_protection":"守护指环","ring_of_regen":"回复戒指","ring_of_tarrasque":"恐鳌之戒","ristuls_devotion":"瑞斯图尔的奉献","robe":"法师长袍","rod_of_atos":"阿托斯之棍","sange":"散华","sange_and_yasha":"散夜对剑","satanic":"撒旦之邪力","shadow_amulet":"暗影护符","shawl":"披巾","shivas_guard":"希瓦的守护","skadi":"斯嘉蒂之眼","slippers":"敏捷便鞋","sobi_mask":"贤者面罩","solar_crest":"炎阳纹章","soul_booster":"振魂石","soul_ring":"灵魂之戒","specialists_array":"行家阵列","splintmail":"片甲","staff_of_wizardry":"魔力法杖","starforge":"锻星炉","swift_blink":"迅疾闪光","talisman_of_evasion":"闪避护符","tiara_of_selemene":"赛莉蒙妮之冠","tranquil_boots":"静谧之鞋","ultimate_orb":"极限法球","ultimate_scepter":"阿哈利姆神杖","vampire_fangs":"吸血鬼獠牙","vanguard":"先锋盾","veil_of_discord":"纷争面纱","vitality_booster":"活力之球","vladmir":"弗拉迪米尔的祭品","void_stone":"虚无宝石","voodoo_mask":"巫毒面具","wind_lace":"风灵之纹","wind_waker":"风之杖","witch_blade":"巫师之刃","wizard_hat":"巫师帽","wraith_band":"怨灵系带","yasha":"夜叉","yasha_and_kaya":"慧夜对剑","dc_vermillion_robe":"朱红长袍","dc_devils_will":"魔鬼意志","dc_arcanists_armor":"秘术师铠甲","dc_apex":"极","dc_trident":"三叉戟","dc_ballista":"弩炮","dc_penta_edged_sword":"五锋长剑","necronomicon_4":"冥灵书","dc_vindicators_axe":"正义之斧","watchers_gaze":"守卫之眼","dc_trickster_cloak":"欺诈师斗篷","slippers_of_the_abyss":"深渊便鞋","dc_giants_ring":"巨人之戒","dc_telescope":"望远镜","dc_elven_tunic":"精灵外衣","wand_of_the_brine":"苍洋魔杖","dc_spell_prism":"法术棱镜","treads_of_ermacor":"艾莫克之鞋","dc_havoc_hammer":"浩劫巨锤","dc_paladin_sword":"骑士剑","dc_force_boots":"原力鞋","dc_princes_knife":"亲王短刀","dc_timeless_relic":"永恒遗物","dc_khanda":"绝刃","dc_minotaur_horn":"恶牛角","dc_enchanted_quiver":"魔力箭袋","dc_quickening_charm":"加速护符","dc_vambrace":"臂甲","pelt_of_the_old_wolf":"暮狼毛皮","dc_fairy_trinket":"仙灵饰品","dc_keen_optic":"基恩镜片"},"itemIds":{"1":"blink","2":"blades_of_attack","3":"broadsword","4":"chainmail","5":"claymore","6":"helm_of_iron_will","8":"mithril_hammer","9":"platemail","10":"quarterstaff","11":"quelling_blade","12":"ring_of_protection","13":"gauntlets","14":"slippers","15":"mantle","17":"belt_of_strength","18":"boots_of_elves","19":"robe","20":"circlet","21":"ogre_axe","22":"blade_of_alacrity","23":"staff_of_wizardry","24":"ultimate_orb","25":"gloves","26":"lifesteal","27":"ring_of_regen","28":"sobi_mask","29":"boots","31":"cloak","32":"talisman_of_evasion","37":"ghost","50":"phase_boots","51":"demon_edge","52":"eagle","53":"reaver","54":"relic","55":"hyperstone","56":"ring_of_health","57":"void_stone","58":"mystic_staff","59":"energy_booster","60":"point_booster","61":"vitality_booster","63":"power_treads","67":"oblivion_staff","69":"pers","73":"bracer","75":"wraith_band","77":"null_talisman","79":"mekansm","81":"vladmir","86":"buckler","88":"ring_of_basilius","90":"pipe","94":"headdress","98":"orchid","100":"cyclone","102":"force_staff","106":"necronomicon","108":"ultimate_scepter","110":"refresher","112":"assault","116":"black_king_bar","119":"shivas_guard","121":"bloodstone","125":"vanguard","129":"soul_booster","135":"monkey_king_bar","137":"radiance","139":"butterfly","141":"greater_crit","145":"bfury","147":"manta","149":"lesser_crit","151":"armlet","154":"sange_and_yasha","156":"satanic","158":"mjollnir","160":"skadi","162":"sange","166":"maelstrom","168":"desolator","170":"yasha","172":"mask_of_madness","176":"ethereal_blade","178":"soul_ring","180":"arcane_boots","181":"orb_of_venom","185":"ancient_janggo","190":"veil_of_discord","193":"necronomicon_2","194":"necronomicon_3","204":"dagon_5","206":"rod_of_atos","214":"tranquil_boots","215":"shadow_amulet","223":"meteor_hammer","229":"solar_crest","231":"guardian_greaves","232":"aether_lens","235":"octarine_core","236":"dragon_lance","240":"blight_stone","242":"crimson_guard","244":"wind_lace","247":"moon_shard","250":"bloodthorn","252":"echo_sabre","254":"glimmer_cape","259":"kaya","261":"crown","263":"hurricane_pike","273":"kaya_and_sange","277":"yasha_and_kaya","279":"ring_of_tarrasque","297":"vampire_fangs","355":"broom_handle","473":"voodoo_mask","485":"blitz_knuckles","534":"witch_blade","593":"fluffy_hat","596":"falcon_blade","598":"mage_slayer","600":"overwhelming_blink","603":"swift_blink","604":"arcane_blink","609":"aghanims_shard","610":"wind_waker","931":"boots_of_bearing","939":"harpoon","940":"wand_of_the_brine","1076":"specialists_array","1107":"phylactery","1122":"diadem","1128":"pavise","1466":"gungir","1575":"orb_of_frost","1802":"tiara_of_selemene","1806":"devastator","1847":"splintmail","1848":"shawl","1849":"wizard_hat","1854":"consecrated_wraps","1856":"crellas_crozier","1858":"hydras_breath","1872":"chasm_stone","1944":"ristuls_devotion","1946":"starforge","1953":"berserkers_sabatons","1955":"caduceus","12330":"slippers_of_the_abyss","13454":"dc_vindicators_axe","13456":"dc_vermillion_robe","13404":"dc_devils_will","13452":"dc_arcanists_armor","13450":"dc_apex","13244":"dc_trident","12354":"dc_ballista","12340":"dc_penta_edged_sword","12335":"necronomicon_4","12322":"watchers_gaze","12342":"dc_trickster_cloak","12356":"dc_giants_ring","12348":"dc_telescope","12311":"dc_elven_tunic","12305":"dc_spell_prism","12326":"treads_of_ermacor","12344":"dc_havoc_hammer","12299":"dc_paladin_sword","12709":"dc_force_boots","12761":"dc_princes_knife","12307":"dc_timeless_relic","12724":"dc_khanda","12657":"dc_minotaur_horn","12352":"dc_enchanted_quiver","12303":"dc_quickening_charm","12328":"dc_vambrace","12309":"pelt_of_the_old_wolf","12301":"dc_fairy_trinket","12346":"dc_keen_optic"},"relics":{"12438":"能手之爪","12375":"统帅的弯刀","13097":"以太回响","12364":"阿格隆的幸运胫骨","12394":"天裔之杖","12414":"北极外套","13173":"调谐核心","13085":"自动火炮","12430":"飞行员电台","12404":"强盗之网","12444":"带刺护板","13205":"熊童军肩带","13343":"巨兽之筋","12396":"虚无之矛","13115":"狂战士器具","12397":"尤涅若的太刀","13344":"带刃箭羽","13172":"爆火幽魂","13486":"胆囊肿胀","13033":"血腥浓汤","13068":"爆炸性军械","12398":"骷髅魔典","13358":"猎枪","13099":"无底食道","12434":"最亮核心","12421":"瑞格沃的背甲","12410":"古铜军团徽章","12401":"船长舵轮","12417":"王之钳","12784":"天界鞍座","12373":"混沌献身","12412":"极寒手杖","12402":"铁帆弯刀","12366":"超维视界披风","13066":"集束电荷","13361":"大角斗场","12413":"指挥官战号","12405":"针叶铁蒺藜","12415":"斧王","12419":"大魔导师法杖","13488":"诅咒口哨","12425":"达玛瑞克斯的腰带","12433":"龙翼","12390":"艾兹尤格镰刀","13056":"神枪手燧发枪","13016":"巫毒法杖","12424":"基恩信标","13037":"德尊护符","13091":"跨维度之刃","13206":"脏脏利爪","13167":"双倍泡泡","13086":"龙炎炮弹","13072":"弹鼓","12358":"斯莱瑞克之心","13218":"盖斯特的聚焦透镜","13489":"鲸吞宝珠","13020":"刽子手的磨刀石","13276":"虚妄先知的手稿","12513":"秘湮地狱锁链","13274":"命运纺织者的丝线","13487":"丰饶外衣","13018":"炘之烈焰","13079":"高射炮弹","12105":"乱流电容器","13041":"狂乱哨声","13101":"蛙仔脚蹼","13017":"青蛙铃铛","12384":"霜燃颅骨","13187":"塞卓昂的四重碎片","12407":"霜冻吊坠","12371":"加特林核心","13417":"闪光重锤","12374":"拉泽尔的迈达斯补剂","12367":"蛇发女妖宝石","13038":"掘墓人斗篷","12363":"维生素软糖","12381":"完人之锤","13014":"安抚面具","13043":"沉重骰子","13039":"咒术兰华","12377":"爱由莎的吊坠","13120":"迷幻盐","13042":"统帅华服","12427":"依什卡菲尔的万花筒","12391":"邪恶之颚","12861":"阿兹瑞斯的长矛","12383":"陆行太刀","12420":"鱼竿","12440":"克洛的老伙计","13360":"军团战旗","12439":"生命锯链","12395":"奥林匹斯护手","12380":"翔影短刀","13062":"医疗弹簧","13233":"塔拉克的三重天球","12841":"瘴毒之牙","12408":"微型冰屋","12372":"猴爪","12360":"银夜战刃","12692":"月光箭羽","12693":"月行者鞍座","12431":"燃油阵列","12843":"巢居之瓮","12386":"尼西埃图腾","13040":"虚无徽记","12387":"老石头","12378":"闪电将军之帽","12359":"奥尤社麦芽生啤","13044":"位面转移护手","12428":"袖珍镜","13127":"搬运工护手","12920":"念珠","12423":"爆炸靴","13443":"脉冲星爆炸","12393":"全能之神的圆环","12409":"焚火烙印","13275":"织焰者的火花","12426":"量子指套","13116":"狂暴乐队","13122":"狂暴旋翼","13204":"横行之爪","13019":"血腥战旗","12441":"共鸣打刀","13188":"布鲁冯特之金辉光环","13058":"无休之弹","13054":"亡魂护符","13095":"回荡手套","13093":"裂隙急救包","12868":"影墟水晶","12429":"火箭装置","13129":"皇家护卫肩带","12418":"神符宝库","12919":"神圣法衣","13074":"短管枪筒","13345":"散射棱镜","12400":"深海之足","12399":"种子连发器","12842":"毒蛇挂坠","13015":"暗影牧师的祭披","12442":"隼影护符","13207":"利爪撕碎者","12389":"神秘商人的恩惠","13154":"织机卫士的护腿","12365":"侧翼机枪","12435":"隐燃之魂","13444":"太阳能电池","13239":"邪阳之镜","13064":"备用线圈","12368":"幽影潜行者","12844":"怨血腺体","12436":"碎裂之矢","13083":"散射铁手","13128":"弹跳之靴","12406":"松鼠瞄准镜","12512":"唤星者之视","13105":"跺脚节拍器","12411":"石堂城护手","12369":"风暴术师的护甲","12361":"史德利古尔之牙","13084":"翻糖饼干","12416":"夺目之羽","13342":"晴风细绳","12694":"旭日箭袋","13439":"向阳铠甲","12388":"凤凰余烬","13103":"绝唱乐谱","12392":"钴蓝雪球","12382":"扎茹吉娜披风","13174":"风暴束衣","12362":"基本法则之线","12403":"小船","13359":"全面谴戒","13077":"训练瞄准镜","12370":"踏之爪","13114":"飞斧戏法","12869":"独轮车","12385":"魔霭面纱","13060":"越界行者之衣","12443":"扭曲锯刃","13273":"命运之轮","13178":"瑞兹拉克的电锯","12437":"旋风装置","12376":"斯洛姆哨声","12432":"僚机徽章","12859":"光之球","12923":"巫师法杖"},"portrait":{"113":[0,0],"2":[1,0],"150":[2,0],"5":[3,0],"55":[4,0],"135":[5,0],"50":[6,0],"72":[7,0],"123":[0,1],"74":[1,1],"90":[2,1],"145":[3,1],"23":[4,1],"155":[5,1],"104":[6,1],"25":[7,1],"136":[0,2],"129":[1,2],"9":[2,2],"138":[3,2],"111":[4,2],"98":[5,2],"128":[6,2],"35":[7,2],"71":[0,3],"105":[1,3],"95":[2,3],"70":[3,3],"40":[4,3],"126":[5,3],"21":[6,3]}}</script>
+<script type="application/json" id="demoData">{"schema":"midway.local/1","source":"synthetic","matches":[{"duration":1782,"players":[{"player_slot":0,"hero_id":104,"hero_damage":182630,"hero_healing":0,"deaths":1,"item_neutral":12438,"item_0":"item_boots","item_1":"item_blink","item_2":"item_assault","item_3":"item_greater_crit","item_4":"item_black_king_bar","item_5":"item_desolator","purchase_log":[{"time":29,"key":"boots"},{"time":141,"key":"chainmail"},{"time":141,"key":"blades_of_attack"},{"time":367,"key":"blink"},{"time":685,"key":"desolator"}]},{"player_slot":1,"hero_id":111,"hero_damage":72305,"hero_healing":39712,"deaths":2,"item_neutral":13097,"item_0":"item_blink","item_1":"item_assault","item_2":"item_greater_crit","item_3":"item_black_king_bar","item_4":"item_desolator","item_5":"item_boots","purchase_log":[]},{"player_slot":2,"hero_id":136,"hero_damage":154402,"hero_healing":3400,"deaths":0,"item_neutral":12394,"item_0":"item_assault","item_1":"item_greater_crit","item_2":"item_black_king_bar","item_3":"item_desolator","item_4":"item_boots","item_5":"item_blink","purchase_log":[{"time":90,"key":"boots"},{"time":390,"key":"blink"}]},{"player_slot":3,"hero_id":21,"hero_damage":114650,"hero_healing":0,"deaths":3,"item_neutral":null,"item_0":"item_greater_crit","item_1":"item_black_king_bar","item_2":"item_desolator","item_3":"item_boots","item_4":"item_blink","item_5":"item_assault"}],"difficulty":"N4"},{"duration":1592,"players":[{"player_slot":0,"hero_id":111,"hero_damage":68090,"hero_healing":0,"deaths":1,"item_neutral":12404,"item_0":"item_boots","item_1":"item_blink","item_2":"item_assault","item_3":"item_greater_crit","item_4":"item_black_king_bar","item_5":null},{"player_slot":1,"hero_id":2,"hero_damage":116900,"hero_healing":39712,"deaths":2,"item_neutral":13205,"item_0":"item_blink","item_1":"item_assault","item_2":"item_greater_crit","item_3":"item_black_king_bar","item_4":"item_desolator","item_5":"item_boots"},{"player_slot":2,"hero_id":25,"hero_damage":204720,"hero_healing":null,"deaths":0,"item_neutral":12396,"item_0":"item_assault","item_1":"item_greater_crit","item_2":"item_black_king_bar","item_3":"item_desolator","item_4":"item_boots","item_5":"item_blink"},{"player_slot":3,"hero_id":104,"hero_damage":178260,"hero_healing":0,"deaths":3,"item_neutral":null,"item_0":"item_greater_crit","item_1":"item_black_king_bar","item_2":"item_desolator","item_3":"item_boots","item_4":"item_blink","item_5":"item_assault"}],"difficulty":"N5+"}]}</script>
+<script type="application/json" id="traces">{"kind":"synthetic","keys":[null,"速度之靴","锁子甲","攻击之爪","闪烁匕首","黯灭","强袭胸甲","黑皇杖","代达罗斯之殇"],"rows":[{"label":"A","relics":["能手之爪"],"frames":[[0,0,0,0,0,0],[1,0,0,0,0,0],[1,2,0,0,0,0],[1,2,3,0,0,0],[1,2,3,0,0,0],[1,2,3,4,0,0],[1,2,3,4,0,0],[1,5,4,0,0,0],[1,5,4,0,0,0],[1,5,4,6,0,0],[1,5,4,6,0,0],[1,5,4,6,7,0],[1,5,4,6,7,0],[1,5,4,6,7,8],[1,5,4,6,7,8]]},{"label":"B","relics":["统帅的弯刀","以太回响"],"frames":[[1,0,0,0,0,0],[1,0,0,0,0,0],[1,2,2,0,0,0],[1,2,2,0,0,0],[1,2,2,4,0,0],[4,1,2,2,0,0],[4,1,6,0,0,0],[4,1,6,0,0,0],[4,1,6,7,0,0],[4,1,6,7,0,0],[4,1,6,7,0,0],[4,1,6,7,0,0],[4,1,6,7,8,0],[4,1,6,7,8,0],[4,1,6,7,8,0]]}]}</script>
+<script>(()=>{'use strict';const book=JSON.parse(document.getElementById('book').textContent);
+'use strict';
+const fmtSchema='midway.local/1',byteLimit=96*1024,limit=5;
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const sourceNames={authorized:'本机导入 · 用户声明',anonymous:'匿名观察 · 单人',synthetic:'合成演示 · 非实况'};
+const reject=(m='字段或格式不符合模板。请仅保留约定字段，不要包含账号、昵称或其他身份信息。')=>{throw new Error(m)};
+const object=(o,keys)=>{if(!o||typeof o!=='object'||Array.isArray(o)||Object.keys(o).some(k=>!keys.includes(k)))reject()};
+const nat=(n,cap=999_999_999)=>{if(n==null)return null;if(!Number.isSafeInteger(n)||n<0||n>cap)reject('数值须为范围内的非负整数。');return n};
+function identity(x){
+ if(typeof x==='number'&&Number.isSafeInteger(x))x=String(x);
+ if(typeof x!=='string'||!/^[1-9]\d{0,19}$/.test(x)||x.length===17||BigInt(x)>18_446_744_073_709_551_615n)reject('比赛编号无效。请填无空格和前导零的正整数，勿填 Steam ID 或链接。');
+ return x;
+}
+// Check duplicate keys (including escaped spellings) before native JSON parsing.
+function decode(text){
+ if(typeof text!=='string'||!text.trim()||text.length>byteLimit)reject('文件为空或过大。');
+ let v;
+ try{
+  const stack=[],rx=/"(?:\\.|[^"\\])*"|[{}\[\]]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+  for(const m of text.matchAll(rx)){
+   const t=m[0];
+   if(t==='{'||t==='['){if(stack.length>=9)throw 0;stack.push(t==='{'?new Set():null)}
+   else if(t==='}'||t===']')stack.pop();
+   else if(t[0]==='"'){
+    if(t.length>144)throw 0;
+    let j=m.index+t.length;while(j<text.length&&/\s/.test(text[j]))j++;
+    if(text[j]===':'){const k=JSON.parse(t),keys=stack.at(-1);if(!keys||keys.has(k))throw 0;keys.add(k)}
+   }else if(!/^(0|-?[1-9]\d*)$/.test(t))throw 0;
+  }
+  v=JSON.parse(text)
+ }catch{reject('JSON 无效、键重复、数值不规范或嵌套过深。')}
+ return v;
+}
+const fields=Array.from({length:6},(_,i)=>'item_'+i);
+function gear(k){
+ if(k==null)return null;if(k===0)return 'empty';
+ if(typeof k==='number'){nat(k,999999);return book.itemIds[k]||(own(book.relics,k)?'@'+k:'?')}
+ if(typeof k!=='string'||!/^[a-z][a-z0-9_]{0,95}$/.test(k))reject('物品标识无效。仅接受目录中的物品键或数值编号。');
+ const x=k.replace(/^item_/,'');
+ if(!own(book.names,x))reject('无法识别物品键。请核对模板，无法确定的栏位可留空。');
+ return x;
+}
+function member(p,duration,kind){
+ object(p,['player_slot','hero_id','hero_damage','hero_healing','deaths','item_neutral','purchase_log',...fields]);
+ const place=nat(p.player_slot,3);
+ if(place===null&&kind!=='anonymous')reject('每位成员都需要明确的同边位置 0 至 3。');
+ const h=nat(p.hero_id,9999),n=nat(p.item_neutral,999999);
+ if(h&&!own(book.heroes,h))reject('英雄不在本地 31 人目录中。请核对编号或留空。');
+ let log=null;
+ if(p.purchase_log!=null){
+  if(!Array.isArray(p.purchase_log)||p.purchase_log.length>96)reject('每位成员最多 96 条购买事件。');
+  log=p.purchase_log.map(e=>{
+   object(e,['time','key']);
+   const t=e.time;
+   if(!Number.isSafeInteger(t)||Math.abs(t)>86400)reject('购买时间应为 ±86400 内的整数秒。');
+   if(typeof e.key==='number'&&e.key>0)return [t,gear(e.key)];
+   if(typeof e.key!=='string'||!/^[a-z][a-z0-9_]{0,95}$/.test(e.key))reject('购买事件需要合法的物品键。');
+   const rawKey=e.key.replace(/^item_/,'');
+   const k=own(book.names,rawKey)?rawKey:'?';
+   return [t,k];
+  }).sort((a,b)=>a[0]-b[0]);
+ }
+ const stats=[nat(p.hero_damage),nat(p.hero_healing),nat(p.deaths,9999)],slots=fields.map(k=>gear(p[k]));
+ if(!h&&!n&&!log?.length&&!slots.some(v=>v!==null)&&stats.every(v=>v==null))reject('请先填入至少一项成员数据。空白模板没有可复盘的内容。');
+ return {place,h:h||null,stats,relic:n?(book.relics[n]||'未识别'):n===0?'空格':null,slots,log};
+}
+function single(o,kind,direct){
+ object(o,['match_id','duration','difficulty','players','game_mode','lobby_type']);
+ if(direct||own(o,'game_mode')||own(o,'lobby_type')){
+  if(o.game_mode!==19||o.lobby_type!==12)reject('无法确认玩法。精简对局文件需同时标注 game_mode 19 和 lobby_type 12。');
+ }
+ if(kind!=='authorized'&&own(o,'match_id'))reject('匿名或合成文件不能带比赛编号。');
+ const id=o.match_id==null?null:identity(o.match_id);
+ const duration=nat(o.duration,86400),level=o.difficulty??null;
+ if(level!==null&&!['N1','N2','N3','N4','N5','N5+'].includes(level))reject('难度无效，未知时请留空。');
+ if(!Array.isArray(o.players)||o.players.length<1||o.players.length>4)reject('每局仅接收 1 至 4 位明确选定的成员。');
+ if(kind==='anonymous'&&o.players.length!==1)reject('匿名观察一次只接收一名英雄，不能建立队友关系。');
+ const people=o.players.map(p=>member(p,duration,kind)).sort((a,b)=>a.place-b.place);
+ if(new Set(people.map(p=>p.place)).size!==people.length)reject('同一局内成员位置重复。');
+ return {id,duration,level,people};
+}
+function unique(ms,prev=[]){
+ const ids=new Set(),anon=new Set();
+ for(const g of [...prev,...ms]){
+  if(g.id===null){const fp=JSON.stringify([g.duration,g.level,g.people]);if(anon.has(fp))reject('出现重复记录。请先去重，或清空原预览。');anon.add(fp)}
+  else {if(ids.has(g.id))reject('比赛编号重复。请检查文件，或清空后重新导入。');ids.add(g.id)}
+ }
+}
+function parse(text){
+ const v=decode(text);
+ const direct=!!v&&own(v,'players');
+ if(!direct)object(v,['schema','source','matches']);
+ if(!direct&&(v.schema!==fmtSchema||typeof v.source!=='string'||!own(sourceNames,v.source)))reject('请标明受支持的文件版本和唯一来源。');
+ const kind=direct?'authorized':v.source,records=direct?[v]:v.matches;
+ if(!Array.isArray(records)||records.length<1||records.length>limit)reject('每次仅接收 1 至 5 局。');
+ const matches=records.map(o=>single(o,kind,direct));
+ unique(matches.filter(g=>kind!=='authorized'||g.id!==null));
+ return {kind,matches};
+}
+function select(data,picks,ids,prior){
+ if(!data||picks.length!==data.matches.length)reject();
+ const matches=[];
+ data.matches.forEach((g,i)=>{
+  const people=g.people.filter((_,j)=>picks[i].includes(j));
+  if(!people.length)return;
+  const id=data.kind==='authorized'?identity(g.id??ids[i]):null;
+  matches.push({...g,id,people,ordinal:i+1});
+ });
+ if(!matches.length)reject('请至少选择一名已获授权的成员。');
+ unique(matches,prior?.kind===data.kind?prior.matches:[]);
+ return {kind:data.kind,matches};
+}
+
+const $=id=>document.getElementById(id);
+const labels=['伤害','治疗','死亡'];
+const num=n=>n===null?'未采集':n.toLocaleString('en-US');
+const clock=t=>t===null?'时长未知':(t<0?'−':'')+String(Math.floor(Math.abs(t)/60)).padStart(2,'0')+':'+String(Math.abs(t)%60).padStart(2,'0');
+const hero=m=>book.heroes[m.h]||'英雄未知';
+const seat=m=>m.place===null?'单人观察':'槽位 '+m.place;
+const item=k=>k===null?'未采集':k==='empty'?'空格':k[0]==='@'?book.relics[k.slice(1)]:book.names[k]||'未识别';
+const face=h=>{const p=book.portrait[h];return p?'<span class="face" aria-hidden="true" style="background-position:'+p[0]*100/7+'% '+p[1]*100/3+'%"></span>':''};
+let mode='mine',personal=null,who='all',band='all',lastView=null;
+let track=null,demo=null;
+try{
+ const t=JSON.parse($('traces').textContent),str=v=>typeof v==='string'&&!/[<>&]/.test(v);
+ if(t.kind==='synthetic'&&t.rows.map(r=>r.label).join('')==='AB'&&t.rows.length===2&&
+ t.keys[0]===null&&t.keys.slice(1).every(str)&&t.rows.flatMap(r=>r.relics).length===3&&t.rows.every(r=>r.relics.every(str)&&r.frames.length===15&&r.frames.every(f=>f.length===6&&f.every(k=>Number.isInteger(k)&&k>=0&&k<t.keys.length))))track=t;
+}catch{}
+try{
+ const data=parse($('demoData').textContent);
+ if(data.kind==='synthetic'&&data.matches.length===2&&data.matches.every(g=>g.people.length===4)){
+  demo=data;demo.matches.forEach((m,i)=>m.ordinal=i+1);
+ }
+}catch{}
+const resetFilter=()=>{who='all';band='all'};
+const jump=el=>{el.focus({preventScroll:true});el.scrollIntoView?.({block:'start'})};
+const err=(msg,bad=false)=>{$('info').textContent=msg;$('info').className=bad?'bad':''};
+let pending=null,active=null,ticket=0,at=0,left=0,right=1;
+function cancel(){
+ ticket++;pending=null;$('file').value='';$('choices').replaceChildren();$('pending').hidden=true;$('auth').checked=false;$('drop').classList.remove('hot');
+}
+function wipe(){
+ cancel();marks=new WeakMap();metric=0;row=0;from=4;to=5;pin=-1;personal=null;active=null;lastView=null;at=0;left=0;right=1;setMode('mine',true);$('results').replaceChildren();$('results').hidden=true;$('manual').value='';$('lookup').hidden=true;$('help').open=false;
+ err('本页的选择、编号与预览已清空。原文件未改动。');
+}
+function fail(e){err((e?.message||'导入未完成。')+(active?' 当前复盘已保留。':''),true)}
+function stage(v){
+ cancel();pending=v;
+ $('choices').innerHTML='<div class="tag '+v.kind+'">'+sourceNames[v.kind]+' · '+v.matches.length+' 条</div>'+v.matches.map((g,i)=>
+  '<fieldset><legend>记录 '+(i+1)+' · '+(g.level||'难度未知')+' · '+clock(g.duration)+'</legend>'+
+  (v.kind!=='authorized'?'':g.id?'<small>文件内已有编号 · 已遮蔽</small>':'<label class="fill">补填本局编号<input autocomplete="off" spellcheck="false" inputmode="numeric" type="password" id="mid'+i+'" placeholder="仅本页使用"></label>')+
+  '<div class="pair">'+g.people.map((m,j)=>'<label class="choice"><input type="checkbox" data-game="'+i+'" value="'+j+'" autocomplete="off"><span><small>'+seat(m)+'</small>'+face(m.h)+'<b>'+hero(m)+'</b></span></label>').join('')+'</div></fieldset>').join('');
+ $('authline').hidden=v.kind!=='authorized';
+ $('pending').hidden=false;
+ err('勾选想复盘的成员。未选整局会跳过，确认后替换当前预览。');
+}
+async function loadFiles(files){
+ if(mode!=='mine')return;
+ cancel();const stamp=ticket;
+ if(!files||files.length!==1){err('一次请选择一份 JSON 文件。',true);return}
+ const f=files[0];
+ if(!/\.json$/i.test(f.name)||f.size<1||f.size>byteLimit){err('请选择一份非空 .json 文件，最多 96 KiB。',true);return}
+ err('正在本机检查文件…');
+ let text;
+ try{
+  const bytes=await f.arrayBuffer();
+  if(stamp!==ticket)return;
+  if(bytes.byteLength!==f.size||bytes.byteLength>byteLimit)throw 0;
+  text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ }catch{if(stamp===ticket)err('文件读取失败。请使用 UTF-8 JSON 文件。',true);return}
+ try{stage(parse(text))}catch(e){fail(e)}
+}
+function confirm(){
+ if(!pending)return;
+ try{
+  if(pending.kind==='authorized'&&!$('auth').checked)reject('请先确认所选记录已获本机查看授权。');
+  const picks=pending.matches.map((g,i)=>[...$('choices').querySelectorAll('[data-game="'+i+'"]:checked')].map(n=>Number(n.value)));
+  const ids=pending.matches.map((g,i)=>$('mid'+i)?.value);
+  personal=select(pending,picks,ids,personal);active=personal;$('scope').textContent=sourceNames[active.kind];resetFilter();lastView=null;cancel();$('manual').value='';show(0);err('已载入所选成员。只保留本次预览，离开页面自动清空。');
+  $('results').focus({preventScroll:true});$('results').scrollIntoView?.({block:'start'});
+ }catch(e){fail(e)}
+}
+function timeline(members,kind,duration){
+ const times=[...new Set(members.flatMap(m=>(m.log||[]).map(([t])=>t)))].sort((a,b)=>a-b);
+ const status=m=>m.log===null?'未采集或未开放':m.log.length?m.log.length+' 条':'日志为空';
+ const head='<div class="cols">'+members.map(m=>'<span>'+hero(m)+' · '+status(m)+'</span>').join('')+'</div>';
+ if(!times.length)return head+'<p class="hint">没有可对照的逐笔事件。终局格位和物品首见回合均不能推出购买顺序。</p>';
+ return head+times.map(t=>'<div class="tr"><time>'+clock(t)+(t<0?' · 开局前':duration!==null&&t>duration?' · 超出局长':'')+'</time><div class="cols">'+members.map(m=>{
+  const entries=(m.log||[]).filter(e=>e[0]===t);
+  return '<span>'+(entries.map(e=>item(e[1])).join('、')||'—')+(entries.length>1?'<small>同秒 · 先后未知</small>':'')+'</span>';
+ }).join('')+'</div>').join('')+'<p class="hint">'+(kind==='synthetic'?'以上全为模拟事件。':'按所选文件记载的时间排列，未独立核实。')+'同秒合并，缺失不代表没有购买。</p>';
+}
+
+
+const opts=(choices,current)=>choices.map(([k,n])=>'<option value="'+k+'"'+(k===current?' selected':'')+'>'+n+'</option>').join('');
+const filterHero=p=>who==='all'||String(p.h)===who;
+const bands=[['all','全部难度'],['low','N1–3'],['mid','N4'],['high','N5+'],['unknown','难度未知']];
+const bandOf=s=>!s?'unknown':s==='N4'?'mid':s.startsWith('N5')?'high':'low';
+
+let marks=new WeakMap(),metric=0;
+const getLevel=g=>g.level||marks.get(g)||null;
+const levelText=g=>g.level||(marks.has(g)?'手标 '+marks.get(g):'难度未知');
+function roster(team){
+ if(team.length<2)return '';
+ const values=team.map(p=>p.stats[metric]),total=values.includes(null)?'未采集':num(values.reduce((s,v)=>s+v,0)),max=Math.max(1,...values.filter(v=>v!==null));
+ const pills=labels.map((l,i)=>'<button data-metric="'+i+'" aria-pressed="'+(metric===i)+'">'+l+'</button>').join('');
+ const rows=team.map((m,i)=>'<button class="player" data-person="'+i+'" aria-pressed="'+(i===left)+'">'+face(m.h)+'<span>'+hero(m)+(values[i]===null?'':'<i style="width:'+(100*values[i]/max)+'%"></i>')+'</span><b>'+num(values[i])+'</b></button>').join('');
+ return '<details id="roster"><summary>已选 '+team.length+' 人 · '+labels[metric]+'合计 '+total+'</summary><div class="pair tabs">'+pills+'</div>'+rows+'<p class="hint">按槽位显示。横条相对已选最高值，缺一项即不合计。点英雄切换主看。</p></details>';
+}
+const hits=()=>active.matches.map((g,i)=>g.people.some(filterHero)&&(band==='all'||band===bandOf(getLevel(g)))?i:-1).filter(i=>i>=0);
+function show(i){
+ if(!active)return;
+ const eligible=hits();
+ at=eligible.includes(i)?i:(eligible[0]??-1);
+ if(at!==-1){
+  const team=active.matches[at].people;left=team.findIndex(filterHero);right=team.findIndex((_,j)=>j!==left);
+ }
+ render();
+}
+function render(){
+ const {kind,matches}=active,indices=hits(),g=matches[at],out=$('results');
+ const available=[...new Set(matches.flatMap(g=>g.people.map(p=>p.h)))];
+ const people=[['all','全部英雄'],...available.map(h=>[String(h),book.heroes[h]||'英雄未知'])];
+ const name=i=>mode==='demo'?'对局 '+'AB'[i]:'记录 '+matches[i].ordinal;
+ out.hidden=false;$('lookup').hidden=kind!=='authorized'||matches.length<2;
+ const bar='<div class="line"><span class="tag '+kind+'">'+sourceNames[kind]+'</span><small>'+indices.length+' / '+matches.length+' 条</small></div>'+
+ '<div class="cols pick"><label>英雄<select id="heroFilter">'+opts(people,who)+'</select></label><label>难度<select id="diffFilter">'+opts(bands,band)+'</select></label></div>';
+ if(!g){out.innerHTML=bar+'<div class="empty"><h3>没有符合条件的记录</h3><p>难度未知的记录单独列出，不会归到 N4。试试放宽筛选条件。</p><button id="resetFilter">清除筛选</button></div>';return}
+ const team=g.people,ms=right<0?[team[left]]:[team[left],team[right]];
+ const cols=fn=>'<div class="cols">'+ms.map(m=>'<span>'+fn(m)+'</span>').join('')+'</div>';
+ const sel=(who,j)=>'<label>'+who+'<select aria-label="'+who+'" data-side="'+j+'">'+opts(team.map((m,n)=>[n,seat(m)+' · '+hero(m)]),j?right:left)+'</select></label>';
+ const switches=indices.map(i=>'<button data-at="'+i+'" aria-pressed="'+(at===i)+'">'+name(i)+'<small>'+levelText(matches[i])+'</small></button>').join('');
+ const mark=g.level?(kind==='synthetic'?'':'<small>难度来自文件，未经在线核实</small>'):'<label class="mark">本局手动标注<select id="mark">'+opts([['','未标注'],...['N1','N2','N3','N4','N5+'].map(x=>[x,x])],marks.get(g)||'')+'</select><small>仅在本页有效</small></label>';
+ const positions=ms.map(m=>'<div>'+face(m.h)+'<b>'+hero(m)+'</b><small>'+seat(m)+'</small></div>').join('');
+ const stats=labels.map((l,j)=>'<div class="stat"><small>'+l+'</small>'+cols(m=>num(m.stats[j]))+'</div>').join('');
+ const slots=fields.map((_,j)=>'<div class="slot"><small>'+(j+1)+'</small>'+cols(m=>item(m.slots[j]))+'</div>').join('');
+ const hasEvents=ms.some(m=>m.log?.length);
+ out.innerHTML=bar+'<div class="switch">'+switches+'</div><div class="line"><h2>'+name(at)+' · '+levelText(g)+'</h2><small>'+clock(g.duration)+'</small></div>'+
+ '<p class="hint">'+(kind==='anonymous'?'单人观察，未关联队友。':kind==='synthetic'?'展开已选成员，点英雄切换主看。':'本机文件中的同局记录，未在线核实。')+' 通关结果未知。</p>'+
+ mark+roster(team)+'<div class="cols faces">'+positions+'</div>'+(right>=0?'<div class="cols pick">'+sel('主看',0)+sel('同局对照',1)+'</div>':'')+
+ '<div class="pair shortcuts"><button data-go="events">'+(hasEvents?'购买时间 ↓':'日志缺项 ↓')+'</button><button data-go="gear">装备与纪念品 ↓</button></div>'+
+ '<div id="stats" tabindex="-1">'+stats+'</div><div id="gear" tabindex="-1"><h3>末次纪念品</h3>'+cols(m=>m.relic||'未采集')+
+ '<h3>末次六格 <small>栏位顺序不能推算购买顺序</small></h3>'+slots+'</div>'+
+ '<div id="events" tabindex="-1"><h3>'+(kind==='synthetic'?'模拟购买记录':'文件中的购买事件')+'</h3>'+timeline(ms,kind,g.duration)+'</div>'+
+ '<div class="line"><button data-go="results">回到筛选 ↑</button>'+(mode==='mine'?'<button id="done">清空本页</button>':'<button id="useMine">导入自己的战报</button>')+'</div>';
+}
+$('results').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.id==='done')wipe();
+ else if(b.dataset.at!=null)show(Number(b.dataset.at));
+ else if(b.dataset.metric!=null){metric=Number(b.dataset.metric);render();$('roster').open=true;document.querySelector('[data-metric="'+metric+'"]').focus({preventScroll:true})}
+ else if(b.dataset.person!=null){
+  const n=Number(b.dataset.person);
+  if(n===right)right=left;left=n;
+  if(who!=='all')who=String(active.matches[at].people[left].h);
+  render();jump($('stats'));
+ }
+ else if(b.id==='resetFilter'){resetFilter();show(0)}
+ else if(b.id==='useMine'){setMode('mine');jump($('drop'))}
+ else if(b.dataset.go)jump($(b.dataset.go));
+});
+$('results').addEventListener('change',e=>{
+ const s=e.target;if(!active)return;
+ if(s.id==='heroFilter'||s.id==='diffFilter'){
+  if(s.id==='heroFilter')who=s.value;else band=s.value;
+  show(at);$(s.id).focus({preventScroll:true});return
+ }
+ if(s.id==='mark'&&at>=0){
+   const g=active.matches[at];if(g.level)return;
+   if(s.value)marks.set(g,s.value);else marks.delete(g);
+   if(!hits().includes(at))band='all';render();$('mark').focus({preventScroll:true});return;
+ }
+ if(s.dataset.side==null||at<0)return;
+ const x=Number(s.value),peer=s.dataset.side==='1',team=active.matches[at].people;
+ if(!team[x])return;
+ if(x===(peer?left:right))[left,right]=[right,left];else if(peer)right=x;else left=x;
+ if(who!=='all')who=String(team[left].h);
+ render();document.querySelector('[data-side="'+s.dataset.side+'"]')?.focus({preventScroll:true});
+});
+$('search').onclick=()=>{if(active?.kind!=='authorized')return;
+ try{const id=identity($('manual').value);const i=active.matches.findIndex(m=>m.id===id);
+ if(i<0)reject('本次选择中没有该编号。不会发起在线查询。');resetFilter();show(i);err('已定位到记录 '+active.matches[i].ordinal+'。');jump($('results'))}
+ catch(e){fail(e)}finally{$('manual').value=''}
+};
+
+
+let row=0,from=4,to=5,pin=-1;
+function changes(a,b){
+ const n=x=>a.filter(v=>v===x).length-b.filter(v=>v===x).length;
+ return [...new Set(a)].filter(x=>x&&n(x)>0).map(x=>track.keys[x]+(n(x)>1?' ×'+n(x):'')).join('、')||'未观察到';
+}
+function traceView(){
+ const r=track.rows[row],f=r.frames,a=f[from],b=f[to],end=f[14];
+ const first=id=>f.findIndex(x=>x.includes(id));
+ const select=(k,l,options,v)=>'<label>'+l+'<select id="'+k+'">'+opts(options,v)+'</select></label>';
+ const rounds=f.map((_,i)=>[i,i?'R'+i:'初始 R0']);
+ const diff='<div class="note" aria-live="polite"><div id="added"><b>新可见　</b>'+changes(b,a)+'</div><div id="gone"><b>不再可见　</b>'+changes(a,b)+'</div></div>';
+ const slot=(i,k)=>'<span><small>格 '+(i+1)+'</small>'+ (track.keys[k]||'未采集')+'</span>';
+ const slotRows=a.map((x,i)=>'<div class="cols">'+slot(i,x)+slot(i,b[i])+'</div>').join('');
+ const jumps=end.map((x,i)=>'<button class="jump" data-slot="'+i+'" aria-pressed="'+(i===pin)+'"'+(x?'':' disabled')+'><span><small>格 '+(i+1)+'</small>'+(track.keys[x]||'未采集')+'</span><b>'+(x?'R'+first(x)+' ↗':'未知')+'</b></button>').join('');
+ const chosen=pin<0?'':'<p id="pin">'+track.keys[end[pin]]+' · R'+first(end[pin])+' 首见。同名装备可能有多件，无法确认具体是哪一件。</p>';
+ const prev='<button id="prev"'+(to===1?' disabled':'')+'>上一轮</button>',next='<button id="next"'+(to===14?' disabled':'')+'>下一轮</button>';
+ $('trace').innerHTML='<div class="line"><div class="chief">'+face(104)+'<h2>军团指挥官</h2></div><span class="tag anonymous">N4 · 模拟</span></div>'+
+ '<p>模拟两个装备变化场景。拖动回合滑杆，或点下方装备查看首次出现的回合。</p>'+
+ select('record','选择模拟场景',track.rows.map((x,i)=>[i,'示例 '+x.label+(i?' · 换格与缺项':' · 新增装备')]),row)+
+ '<div id="relics"><h3>末次纪念品</h3>'+r.relics.map(k=>'<span class="tag">'+k+'</span>').join(' ')+'</div>'+
+ '<p class="hint">没有候选池和获得时间，不能计算选择率。</p>'+
+ '<button class="wide" data-go="first">从末次装备跳到首见回合 ↓</button>'+
+ '<div id="snap" tabindex="-1"><h3>示例 '+r.label+' · 主栏变化</h3>'+chosen+
+ '<div class="cols">'+select('from','较早回合',rounds.slice(0,to),from)+select('to','较晚回合',rounds.slice(from+1),to)+'</div>'+
+ '<div class="step">'+prev+'<input id="slide" type="range" min="1" max="14" value="'+to+'" aria-label="选择相邻两轮">'+next+'</div>'+
+ diff+'<p class="hint">只比较两帧，同名按件数计算。换格不算新增，消失也可能来自合成。</p>'+
+ '<div class="cols"><b>R'+from+'</b><b>R'+to+'</b></div><div id="matrix">'+slotRows+'</div></div>'+
+ '<div id="first" tabindex="-1"><h3>末次六格 · 点装备看首见</h3><p>按 R14 栏位排列。首次看见的回合无法证明购买时间。</p>'+jumps+
+ '</div><details><summary>如何读这条路线？</summary><p>这是为测试交互编写的模拟快照，没有使用真人对局。每个回合只能说明物品在当时可见。要确定购买先后，需要带有时间的购买事件。</p></details>';
+}
+$('trace').addEventListener('change',e=>{
+ const t=e.target,i=Number(t.value);
+ if(!Number.isInteger(i))return;
+ if(t.id==='record'&&track.rows[i]){row=i;from=4;to=5}
+ else if(t.id==='slide'&&i>=1&&i<=14){to=i;from=i-1}
+ else if(t.id==='from'&&i>=0&&i<to)from=i;
+ else if(t.id==='to'&&i>from&&i<=14)to=i;
+ else return;
+ pin=-1;traceView();$(t.id).focus({preventScroll:true});
+});
+$('trace').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.go){jump($(b.dataset.go));return}
+ if(b.dataset.slot!=null){
+  const f=track.rows[row].frames;pin=Number(b.dataset.slot);
+  const x=f[14][pin];if(!x)return;
+  to=Math.max(1,f.findIndex(a=>a.includes(x)));from=to-1;
+  traceView();jump($('snap'));return;
+ }
+ if(b.id==='prev'||b.id==='next'){
+  to=Math.min(14,Math.max(1,to+(b.id==='prev'?-1:1)));from=to-1;pin=-1;traceView();$(b.id).focus({preventScroll:true});
+ }
+});
+
+$('file').onchange=e=>loadFiles(Array.from(e.target.files||[]));
+for(const type of ['dragover','drop'])window.addEventListener(type,e=>{e.preventDefault()});
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('hot')};
+$('drop').ondragleave=()=>$('drop').classList.remove('hot');
+$('drop').ondrop=e=>{e.preventDefault();loadFiles(Array.from(e.dataTransfer?.files||[]))};
+$('clear').onclick=wipe;$('confirm').onclick=confirm;$('cancel').onclick=()=>{cancel();err('已取消本次选择。')};
+
+$('trySample').onclick=()=>{stage(parse($('demoData').textContent));jump($('info'))};
+
+
+function setMode(next,force=false){
+ if(!['mine','demo','n4'].includes(next)||(!force&&next===mode))return;
+ if(mode==='mine'&&active&&personal===active)lastView={at,left,right,who,band};
+ cancel();$('manual').value='';$('lookup').hidden=true;
+ $('results').replaceChildren();$('results').hidden=true;
+ $('trace').replaceChildren();$('trace').hidden=next!=='n4';
+ $('mineView').hidden=next!=='mine';$('help').hidden=next!=='mine';
+ mode=next;active=mode==='mine'?personal:mode==='demo'?demo:null;
+ for(const t of document.querySelectorAll('[data-mode]'))t.setAttribute('aria-pressed',String(mode===t.dataset.mode));
+ $('scope').textContent=mode==='n4'?'模拟快照 · 不代表真实购买':mode==='demo'?'模拟对局 · 仅供试玩':active?sourceNames[active.kind]:'本页处理 · 不上传战报';
+ resetFilter();
+ if((mode==='n4'&&!track)||(mode==='demo'&&!demo)){
+  const box=$(mode==='n4'?'trace':'results');box.hidden=false;
+  box.textContent='内置样本不完整，已停止展示。仍可切换到「我的战报」导入自己的文件。';return;
+ }
+ if(mode==='n4'){traceView();return}
+ if(mode==='mine'){
+  err(active?'已恢复本页先前选择。清空后不再保留。':'先移除账号、昵称与无关字段，只选你有权查看的记录。');
+  if(active&&lastView){({at,left,right,who,band}=lastView);render();return}
+ }
+ if(active)show(0);
+}
+for(const t of document.querySelectorAll('[data-mode]'))t.onclick=()=>{setMode(t.dataset.mode);jump($('top'))};
+$('font').onclick=()=>{const v=({'100%':'125%','125%':'150%','150%':'100%'})[$('font').textContent]||'100%';$('font').textContent=v;document.documentElement.style.fontSize=v};
+window.addEventListener('pagehide',wipe);
+window.addEventListener('pageshow',e=>{if(e.persisted)wipe()});
+function direct(){setMode(location.hash==='#n4'?'n4':location.hash==='#mine'?'mine':'demo',true)}
+window.addEventListener('hashchange',direct);direct();
+
+})();</script></body></html>

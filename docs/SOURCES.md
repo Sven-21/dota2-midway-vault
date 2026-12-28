@@ -6,7 +6,7 @@
 
 ## 这版用到了什么
 
-v1.5.0 于 2026-12-26 复核。客户端构建号为 7052，主要社区统计快照为 2026-12-15。查新页面显示来源的更新情况，任何一项日期都不能代表攻略在实时跟随对局。
+v1.6.0 沿用 2026-12-26 复核的目录和游戏数据。客户端构建号为 7052，主要社区统计快照为 2026-12-15。查新页面显示来源的更新情况，任何一项日期都不能代表攻略在实时跟随对局。
 
 | 想核对什么 | 依据与使用范围 |
 | --- | --- |
@@ -30,3 +30,14 @@ v1.5.0 于 2026-12-26 复核。客户端构建号为 7052，主要社区统计�
 - **报告错误**请用[公开纠错表](https://github.com/Sven-21/dota2-midway-vault/issues/new/choose)，说明版本、条目、操作和能公开的依据。先去掉昵称、好友 ID、二维码和群名。不要提交完整存档。泄露风险走[私密渠道](https://github.com/Sven-21/dota2-midway-vault/security/advisories/new)。
 
 [版本与质量记录](../data/source_manifest.json) · [输入校验值](../scripts/etl/inputs.lock.json) · [权属说明](../THIRD_PARTY_NOTICES.md) · [如何更新](DEVELOPMENT.md)
+
+## 攻略雷达
+
+[公开索引](../public/radar/snapshot.json)仅含编辑撰写的标题、阅读提示、来源链接和核对标签。点击原文后访问来源网站。视频按标题线索收录，目录按条目索引，作者经验没有计入统计。首批四个入口都缺少已核实的玩法补丁，指定补丁后会显示空结果。未列出的英雄和难度也不会自动套用通用攻略。
+
+- [军团高难度视频](https://www.bilibili.com/video/BV1vSCpzJEJj/)仅按作者标题标为 N5+。
+- [互动指南](https://riggola.github.io/midway-of-madness/)收录项目说明的难度范围。
+- [Steam 社区攻略](https://steamcommunity.com/sharedfiles/filedetails/?id=3855898861)供军团与玛西查阅，链接参数是公开攻略的内容标识。
+- [纪念品目录](https://midwaywiki.com/zh/souvenirs)供查找条目，不提供掉率或强度排名。
+
+[官方补丁](https://www.dota2.com/patches)和[官方新闻](https://store.steampowered.com/news/app/570)由读者主动打开。本站不转存新闻接口内容、论坛正文、评论、视频或作者头像。索引日期超过 14 天会提示复核，时间只说明编辑检查日期。

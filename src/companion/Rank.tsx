@@ -38,6 +38,8 @@ function Pool({ v }: { v: VM }) {
   );
 }
 const utc = (seconds: number) => new Date(seconds * 1000).toISOString().slice(0, 19).replace('T', ' ');
+// Beijing time is fixed at UTC+8 for the match window in this archive.
+const beijing = (seconds: number) => utc(seconds + 8 * 3600);
 function missing(v: VM, band: Band) {
   const reasons: string[] = [];
   if (band !== 'all') reasons.push(v.bandName(band));
@@ -92,20 +94,26 @@ function Stamp({ v }: { v: VM }) {
   const data = validatedSnapshot(v.cat.meta.matchSnapshot);
   if (!data) return null;
   const high = m.view.pool === 'highRank';
-  const start = utc(data.start).slice(0, 10),
-    end = utc(data.end).slice(0, 10);
-  const range = start.slice(0, 8) === end.slice(0, 8) ? start + ' – ' + end.slice(8) : start + ' – ' + end;
+  const begin = beijing(data.start).slice(0, 10);
+  const end = beijing(data.end).slice(0, 10);
+  const range = begin.slice(0, 8) === end.slice(0, 8) ? begin + '–' + end.slice(8) : begin + ' – ' + end;
   return (
-    <div class="tv-line tv-stamp">
-      <span>
-        {high ? l('高分段', 'High rank') : l('全段位', 'All ranks')} ·{' '}
+    <section class="cr-stamp" data-age="archive">
+      <div>
+        <b>{l('历史快照 · 已过期', 'Historical snapshot · stale')}</b>
+        <button class="tv-link" onClick={() => m.open('source')}>
+          {l('统计口径', 'Source')} <Icon id="info" size={15} />
+        </button>
+      </div>
+      <p>
+        {range} · {high ? l('高分段', 'High rank') : l('全段位', 'All ranks')} ·{' '}
         {digits(high ? data.highRankRuns : data.runs)} {l('队局', 'runs')}
-        <span class="tv-window"> {range} UTC</span>
-      </span>
-      <button class="tv-link" onClick={() => m.open('source')}>
-        {l('来源', 'Source')} <Icon id="info" size={15} />
-      </button>
-    </div>
+      </p>
+      <small>
+        {l('天辉判胜标志，通关未知', 'Radiant flag only, clears unknown')}
+        {!high && l(' · 判胜次数未收录', ' · No exact counts')}
+      </small>
+    </section>
   );
 }
 export function Source({ v }: { v: VM }) {
@@ -118,10 +126,13 @@ export function Source({ v }: { v: VM }) {
         <b>{l('历史样本，覆盖范围未核实', 'Historical sample · coverage unknown')}</b>
         <p>ImBIOS · OpenDota public_matches</p>
         <p>
+          {l('北京时间', 'UTC+8')} {beijing(stats.start)} — {beijing(stats.end)}
+        </p>
+        <p>
           {utc(stats.start)} – {utc(stats.end)} UTC
         </p>
         <p>
-          {l('生成于', 'Generated')} {utc(Date.parse(stats.generated) / 1000)} UTC ·{' '}
+          {l('生成于', 'Generated')} {beijing(Date.parse(stats.generated) / 1000)} UTC+8 ·{' '}
           {stats.revision.slice(0, 8)}
         </p>
       </div>
@@ -160,7 +171,7 @@ export function Source({ v }: { v: VM }) {
         <h3>{l('样本与排序', 'Small samples')}</h3>
         <p>
           {l(
-            '至少 100 次出场才入榜。全段位按图鉴保留的一位小数排序，同值并列，不倒推判胜场数。高分段按判胜场数与出场次数的比值排序，详情给出 95% Wilson 区间。区间不能消除重复玩家、组队和采样偏差。',
+            '至少 100 次出场才入榜。全段位未收录精确判胜次数，按图鉴保留的一位小数排序，同值并列，不倒推判胜场数。高分段按判胜场数与出场次数的比值排序，详情给出 95% Wilson 区间。区间不能消除重复玩家、组队和采样偏差。',
             'At least 100 appearances. All-rank flag rates use the catalog’s one decimal with tied ranks. High-rank rates use counts with 95% Wilson intervals. Repeated players, parties and selection bias remain.'
           )}
         </p>
@@ -209,7 +220,7 @@ export function Rank({ v }: { v: VM }) {
   const { m, l, name, cat } = v;
   const { rBand, ranking, sort, rankQuery: q, guideSort } = m.view;
   const ok = !!validatedSnapshot(cat.meta.matchSnapshot) && !missing(v, rBand);
-  const titles = { rate: l('判胜率', 'Win flag'), games: l('出场次数', 'Games'), pick: l('出场率', 'Appear.') };
+  const titles = { rate: l('天辉判胜率', 'Win flag'), games: l('出场次数', 'Games'), pick: l('出场率', 'Appear.') };
   const rows = ranks(cat, m.view.pool, sort);
   const filter = v.match(q, 'hero');
   const match = (id: string) => !filter || filter.has(id);
@@ -240,6 +251,7 @@ export function Rank({ v }: { v: VM }) {
       <Difficulty v={v} rank />
       {ranking === 'hero' ? (
         <>
+          {ok && <Stamp v={v} />}
           <Periods v={v} />
           {ok && <Pool v={v} />}
           <Seg
@@ -257,7 +269,6 @@ export function Rank({ v }: { v: VM }) {
           />
           {ok ? (
             <section class="tv-flow">
-              <Stamp v={v} />
               {filtered.length > 0 && !list.length && (
                 <Empty text={l('没有达到样本门槛的英雄', 'No qualifying samples')} />
               )}
@@ -284,14 +295,14 @@ export function Rank({ v }: { v: VM }) {
                       </span>
                       <span>
                         <i>{sort === 'games' ? titles.rate : titles.games} </i>
-                        {sort === 'games' ? r.percent.toFixed(1) + '%' : digits(r.games)}
+                        {sort === 'games' ? r.percent.toFixed(m.view.pool === 'highRank' ? 2 : 1) + '%' : digits(r.games)}
                       </span>
                       <strong>
                         <i>{titles[sort]} </i>
                         {sort === 'games'
                           ? digits(r.games)
                           : sort === 'rate'
-                            ? r.percent.toFixed(1) + '%'
+                            ? r.percent.toFixed(m.view.pool === 'highRank' ? 2 : 1) + '%'
                             : rate(r.games, r.runs)}
                       </strong>
                     </button>
@@ -476,7 +487,7 @@ export function Observed({ v }: { v: VM }) {
             </div>
             <div>
               <small>{l('判胜率', 'Win flag')}</small>
-              <b>{item.percent.toFixed(1) + '%'}</b>
+              <b>{item.percent.toFixed(m.view.pool === 'highRank' ? 2 : 1) + '%'}</b>
             </div>
             <div>
               <small>{l('出场率', 'Appear.')}</small>
