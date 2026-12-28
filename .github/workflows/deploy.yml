@@ -2,6 +2,10 @@ name: Deploy Midway Vault
 
 # Publishing is always manual. Pushing work or a tag never reopens a paused site.
 on:
+  # A release PR tests GitHub's proposed merge tree. This never publishes.
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
   workflow_dispatch:
     inputs:
       github_pages:
@@ -21,16 +25,20 @@ permissions:
   contents: read
 
 concurrency:
-  group: midway-release
+  group: ${{ github.event_name == 'pull_request' && format('midway-check-{0}', github.event.number) || 'midway-release' }}
   cancel-in-progress: false
 
 jobs:
   build:
     # A release branch can run the same verification, never a publishing job.
     if: >-
-      github.ref == 'refs/heads/main' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release/')) ||
+      (github.event_name == 'workflow_dispatch' &&
+      (github.ref == 'refs/heads/main' ||
       (startsWith(github.ref, 'refs/heads/release/') &&
-      !inputs.github_pages && !inputs.publish_offline && !inputs.cloudflare_pages)
+      !inputs.github_pages && !inputs.publish_offline && !inputs.cloudflare_pages)))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -58,12 +66,12 @@ jobs:
           version="$(node -p "require('./package.json').version")"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=v$version" >> "$GITHUB_OUTPUT"
-      - if: inputs.github_pages
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.github_pages
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
           retention-days: 1
-      - if: inputs.publish_offline
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_offline
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: offline
@@ -73,7 +81,7 @@ jobs:
             dist-single/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 1
-      - if: inputs.cloudflare_pages
+      - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.cloudflare_pages
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cloudflare-web
@@ -81,7 +89,7 @@ jobs:
           retention-days: 1
 
   github-pages:
-    if: github.ref == 'refs/heads/main' && inputs.github_pages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.github_pages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -96,7 +104,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   github-release:
-    if: github.ref == 'refs/heads/main' && inputs.publish_offline
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish_offline
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -121,7 +129,7 @@ jobs:
             dota2-midway-vault-offline.html dota2-midway-vault-offline.zip SHA256SUMS.txt
 
   cloudflare-pages:
-    if: github.ref == 'refs/heads/main' && inputs.cloudflare_pages
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.cloudflare_pages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -23,7 +23,7 @@ python3 -B scripts/verify_release.py
 
 1. 按文件选择改动。核对 `git diff --cached --name-status`、`git diff --cached --check` 和 `git diff --cached`。确认没有个人目录、私人账号、截图原件、日志、备份或诊断回执。
 2. 在 Git 工作副本执行 `python3 -B scripts/check_public.py`。它逐个读取索引中的对象，检查常见私密路径、账号与存档标记、异常图片和链接。发布维护者加 `--maintainer`，检查将使用的作者及提交者是否一致且匹配 GitHub 隐藏邮箱。它不验证他人历史，仍要复查准备推送的每个提交。
-3. 两个构建共用 [release-inputs.json](../scripts/release-inputs.json)。只收录六份目录 JSON、十四个静态资源和一个诊断页。构建拒收额外文件、链接和个人存档结构，忽略不参与发布的 Finder 元数据。新增图标或展示截图时先审查画面及元数据，再更新文件指纹。图集继续使用外部输入锁核验。
+3. 两个构建共用 [release-inputs.json](../scripts/release-inputs.json)。只收录六份目录 JSON、十五个静态资源和一个诊断页。构建拒收额外文件、链接和个人存档结构，忽略不参与发布的 Finder 元数据。新增图标或展示截图时先审查画面及元数据，再更新文件指纹。图集继续使用外部输入锁核验。网页版的 `r6/index.html` 仅含模拟案例，改动后须复核演示来源、内联脚本摘要和文件摘要。
 4. 更新应用版本时一起修改 `package.json` 与锁文件，再按数据流程生成新目录。页脚读取应用版本，验包时核对版本、Web 目录、离线内嵌数据、四张图集、许可和 ZIP。最后检查更新日志及工作流版本标签。
 
 ## 数据更新
