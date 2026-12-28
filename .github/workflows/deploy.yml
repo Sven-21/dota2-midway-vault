@@ -26,7 +26,11 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    # A release branch can run the same verification, never a publishing job.
+    if: >-
+      github.ref == 'refs/heads/main' ||
+      (startsWith(github.ref, 'refs/heads/release/') &&
+      !inputs.github_pages && !inputs.publish_offline && !inputs.cloudflare_pages)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -77,7 +81,7 @@ jobs:
           retention-days: 1
 
   github-pages:
-    if: inputs.github_pages
+    if: github.ref == 'refs/heads/main' && inputs.github_pages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -92,7 +96,7 @@ jobs:
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   github-release:
-    if: inputs.publish_offline
+    if: github.ref == 'refs/heads/main' && inputs.publish_offline
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -117,7 +121,7 @@ jobs:
             dota2-midway-vault-offline.html dota2-midway-vault-offline.zip SHA256SUMS.txt
 
   cloudflare-pages:
-    if: inputs.cloudflare_pages
+    if: github.ref == 'refs/heads/main' && inputs.cloudflare_pages
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10

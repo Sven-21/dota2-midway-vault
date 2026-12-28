@@ -38,6 +38,12 @@ export function assertPublicInputs(root: string): void {
   checkDirectory(root, 'data', REQUIRED_DATA);
   checkDirectory(root, 'public', PUBLIC_FILES);
   checkDirectory(root, 'probe', inputSpec.probe);
+  const preview = 'r6/index.html';
+  if (!PUBLIC_FILES.includes(preview) || PUBLIC_FILES.filter(p => p.startsWith('r6/')).length !== 1) {
+    throw new Error('Unexpected preview inventory');
+  }
+  const previewHash = createHash('sha256').update(readFileSync(resolve(root, 'public', preview))).digest('hex');
+  if (previewHash !== inputSpec.reviewedPreview['public/r6/index.html']) throw new Error('Unreviewed preview input');
   const radar = new Map(Object.entries(inputSpec.reviewedRadar));
   for (const required of ['radar/index.html', 'radar/snapshot.json', 'radar/app.js', 'radar/site.css']) {
     if (!PUBLIC_FILES.includes(required)) throw new Error('Missing approved radar file');

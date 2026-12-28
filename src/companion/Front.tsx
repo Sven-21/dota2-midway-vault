@@ -167,6 +167,12 @@ function ToolList({ v }: { v: VM }) {
           ))}
         </div>
         <small class="tv-reader-hint">{l('配色和字号仅在本页生效', 'Display choices reset when reloaded')}</small>
+        {!offline && (
+          <a class="tv-tool" data-action="r6-review" href="./r6/index.html" target="_blank" rel="noopener noreferrer">
+            <span>{l('逐局复盘 · R6 试玩', 'Match review · R6 preview (Chinese)')}</span>
+            <Icon id="arrow" size={16} />
+          </a>
+        )}
         {rows
           .filter(([key]) => !offline || key !== 'sync')
           .map(([k, zh, eg]) => (

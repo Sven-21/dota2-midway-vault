@@ -2,6 +2,8 @@
 
 Dota 2「迷乱奇境」的双语速查表与个人收藏册。选英雄，查本局出装，记下还没收齐的古董和纪念品。免费、非商业的玩家自制工具。
 
+**[逐局复盘 R6 试玩](https://sven-21.github.io/dota2-midway-vault/r6/index.html)** · 直接体验模拟小队，或切到「军团 N4」比较模拟回合。只有带时间的购买日志才能显示购买先后。你可以在「我的战报」选择已获授权的精简 JSON，勾选成员后在本页对照。无需登录，不上传文件，不写入收藏。文件格式和限制见试玩页说明。
+
 **[打开藏馆](https://sven-21.github.io/dota2-midway-vault/)**　·　[局内极速表](https://sven-21.github.io/dota2-midway-vault/?mode=overlay)　·　[试读一套流派](https://sven-21.github.io/dota2-midway-vault/?build=arc_warden__turret_lightning)　·　[下载 PC 离线 ZIP](https://github.com/Sven-21/dota2-midway-vault/releases/latest/download/dota2-midway-vault-offline.zip)
 
 **v1.6.0 网页入口**　[攻略雷达](https://sven-21.github.io/dota2-midway-vault/radar/index.html) · [英雄排行](https://sven-21.github.io/dota2-midway-vault/#rank) · [纪念品图鉴](https://sven-21.github.io/dota2-midway-vault/#vault) · [局内快选](https://sven-21.github.io/dota2-midway-vault/#now) · [原收藏柜](https://sven-21.github.io/dota2-midway-vault/#collection)

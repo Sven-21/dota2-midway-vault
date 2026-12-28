@@ -21,7 +21,9 @@ beforeEach(() => {
   }
   for (const name of spec.public) {
     put('public/' + name, {});
-    if (/\.(?:webp|png|svg)$/.test(name) || name.startsWith('radar/')) copyFileSync('public/' + name, join(root, 'public', name));
+    if (/\.(?:webp|png|svg)$/.test(name) || name.startsWith('radar/') || name === 'r6/index.html') {
+      copyFileSync('public/' + name, join(root, 'public', name));
+    }
   }
   for (const name of spec.probe) put('probe/' + name, {});
   expect(() => assertPublicInputs(root)).not.toThrow();
@@ -52,6 +54,13 @@ it('rejects a symlink at an approved path and a missing required input', () => {
 it('rejects a replacement image even when it has an approved name', () => {
   put('public/icons/vault-180.png', { fake: true });
   expect(() => assertPublicInputs(root)).toThrow('Unreviewed public image');
+});
+
+it('rejects an unreviewed preview and any additional report', () => {
+  put('public/r6/index.html', { unreviewed: true });
+  expect(() => assertPublicInputs(root)).toThrow('Unreviewed preview input');
+  put('public/r6/export.json', {});
+  expect(() => assertPublicInputs(root)).toThrow('Unapproved input');
 });
 
 it('blocks a recent match in a catalog even without a player name', () => {

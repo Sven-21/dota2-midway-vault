@@ -250,6 +250,13 @@ export function Build({ v }: { v: VM }) {
           <Icon id="arrow" size={15} />
         </a>
       )}
+      {!window.__MIDWAY_INLINE_BUNDLE__ && (
+        <a class="tv-link tv-radar-guide" data-action="r6-preview" href="./r6/index.html"
+          target="_blank" rel="noopener noreferrer">
+          {l('逐局复盘 · R6 试玩', 'Match review · R6 preview (Chinese)')}
+          <Icon id="arrow" size={15} />
+        </a>
+      )}
       <RecipeList v={v} slots={slots} />
       <section class="tv-box tv-inset">
         <div class="tv-line">
